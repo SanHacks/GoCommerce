@@ -3,6 +3,7 @@ package main
 import (
 	"encoding/json"
 	"fmt"
+	"github.com/gorilla/mux"
 	_ "go/ast"
 	_ "go/types"
 	"log"
@@ -16,15 +17,18 @@ func main() {
 
 	fmt.Println("Str" + stripped)
 
-	//r := mux.NewRouter()
-	//rou.HandleFunc("/api", apiHandler)
-	//r.HandleFunc("/api/{name}", apiHandler)
-	//r.HandleFunc("/api/{name}/{id}", apiHandler)
+	//r.HandleFunc("/books/{title}", CreateBook).Methods("POST")
+	//r.HandleFunc("/books/{title}", ReadBook).Methods("GET")
+	//r.HandleFunc("/books/{title}", UpdateBook).Methods("PUT")
+	//r.HandleFunc("/books/{title}", DeleteBook).Methods("DELETE")
 
-	router := http.NewServeMux()
+	router := mux.NewRouter()
 	router.HandleFunc("/", indexHandler)
-	router.HandleFunc("/api", apiHandler)
+	router.HandleFunc("/api", apiHandler).Methods("GET")
+	router.HandleFunc("/search", imageHandler).Methods("POST")
 	router.HandleFunc("/api/products", productHandler)
+	router.HandleFunc("/api/ecwid", ecwidHandler)
+	router.HandleFunc("/api/magento", magentoHandler)
 	router.HandleFunc("/api/{name}", apiHandler)
 	router.HandleFunc("/api/{name}/{id}", apiHandler)
 	router.HandleFunc("/api/{product}/{id}/{name}", productsHandler)

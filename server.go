@@ -46,3 +46,23 @@ func productHandler(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusInternalServerError)
 	}
 }
+func imageHandler(w http.ResponseWriter, r *http.Request) {
+	_, err := fmt.Fprint(w, GeneratorResponse())
+	if err != nil {
+		w.WriteHeader(http.StatusInternalServerError)
+	}
+}
+
+func ecwidHandler(w http.ResponseWriter, r *http.Request) {
+	_, err := fmt.Fprint(w, EcwidGenerator())
+	if err != nil {
+		w.WriteHeader(http.StatusInternalServerError)
+	}
+}
+
+func magentoHandler(w http.ResponseWriter, r *http.Request) {
+	_, err := fmt.Fprint(w, MagentoGenerator())
+	if err != nil {
+		w.WriteHeader(http.StatusInternalServerError)
+	}
+}
