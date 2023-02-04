@@ -60,3 +60,12 @@ func MagentoGenerator() any {
 	//save and account for 1 or more products
 	return products.TotalCount
 }
+
+func getValues() string {
+	var joke jokes
+	err := json.Unmarshal([]byte(jokesOnYou()), &joke)
+	if err != nil {
+		fmt.Println(err)
+	}
+	return "Setup: \n" + joke.Setup + " \n \n Punchline: " + joke.Punchl
+}
