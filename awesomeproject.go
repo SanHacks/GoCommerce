@@ -5,21 +5,39 @@ import (
 	"fmt"
 	_ "go/ast"
 	_ "go/types"
-	"io"
-	"io/ioutil"
 	"log"
 	"net/http"
 	"os"
-	"strings"
 )
 
 func main() {
 	var removesBob = "Bob_5352_21"
 	var stripped = removeBob(removesBob)
 
-	fmt.Println(stripped)
+	fmt.Println("Str" + stripped)
+
+	//r := mux.NewRouter()
+	//rou.HandleFunc("/api", apiHandler)
+	//r.HandleFunc("/api/{name}", apiHandler)
+	//r.HandleFunc("/api/{name}/{id}", apiHandler)
+
 	router := http.NewServeMux()
 	router.HandleFunc("/", indexHandler)
+	router.HandleFunc("/api", apiHandler)
+	router.HandleFunc("/api/products", productHandler)
+	router.HandleFunc("/api/{name}", apiHandler)
+	router.HandleFunc("/api/{name}/{id}", apiHandler)
+	router.HandleFunc("/api/{product}/{id}/{name}", productsHandler)
+	router.HandleFunc("/api/{product}/{id}/{name}/{price}", productsHandler)
+	router.HandleFunc("/api/{product}/{id}/{name}/{price}/{quantity}", productsHandler)
+	router.HandleFunc("/api/{product}/{id}/{name}/{price}/{quantity}/{description}", productsHandler)
+	router.HandleFunc("/api/{product}/{id}/{name}/{price}/{quantity}/{description}/{image}", productsHandler)
+	router.HandleFunc("/api/{product}/{id}/{name}/{price}/{quantity}/{description}/{image}/{category}", productsHandler)
+	router.HandleFunc("/api/{product}/{id}/{name}/{price}/{quantity}/{description}/{image}/{category}/{tags}", productsHandler)
+	router.HandleFunc("/api/{product}/{id}/{name}/{price}/{quantity}/{description}/{image}/{category}/{tags}/{date}", productsHandler)
+
+	//onlines stores suitable routes
+
 	http.Handle("/", router)
 	port := lookOut()
 
@@ -29,6 +47,7 @@ func main() {
 
 }
 
+// This function displays the index page
 func lookOut() string {
 
 	port := os.Getenv("PORT")
@@ -37,100 +56,6 @@ func lookOut() string {
 		log.Printf("Defaulting to port %s", port)
 	}
 	return port
-}
-
-func stuff() any {
-	//request to some api
-	//return response
-	conn := &http.Client{}
-	req, err := http.NewRequest("GET", "https://api.github.com/users/sanhacks", nil)
-	if err != nil {
-		log.Fatal(err)
-	}
-	req.Header.Set("Accept", "application/vnd.github.v3+json")
-	resp, err := conn.Do(req)
-	if err != nil {
-		log.Fatal(err)
-	}
-	defer func(Body io.ReadCloser) {
-		err := Body.Close()
-		if err != nil {
-			log.Fatal(err)
-		}
-	}(resp.Body)
-	return resp
-
-}
-func jokesOnYou() string {
-
-	url := "https://official-joke-api.appspot.com/random_joke"
-	method := "GET"
-
-	client := &http.Client{}
-	req, err := http.NewRequest(method, url, nil)
-
-	if err != nil {
-		fmt.Println(err)
-		return ""
-	}
-	res, err := client.Do(req)
-	if err != nil {
-		fmt.Println(err)
-		return ""
-	}
-	defer func(Body io.ReadCloser) {
-		err := Body.Close()
-		if err != nil {
-			fmt.Println(err)
-		}
-	}(res.Body)
-
-	body, err := ioutil.ReadAll(res.Body)
-	if err != nil {
-		fmt.Println(err)
-		return ""
-	}
-	fmt.Println(string(body))
-	return string(body)
-}
-
-type jokes struct {
-	ID     int    `json:"id"`
-	Type   string `json:"type"`
-	Setup  string `json:"setup"`
-	Punchl string `json:"punchline"`
-}
-
-type RonSwan struct {
-	Quote string `json:"quote"`
-}
-
-func ronSwanson() string {
-
-	url := "https://ron-swanson-quotes.herokuapp.com/v2/quotes"
-	method := "GET"
-
-	client := &http.Client{}
-	req, err := http.NewRequest(method, url, nil)
-
-	if err != nil {
-		fmt.Println(err)
-		return ""
-	}
-	res, err := client.Do(req)
-	if err != nil {
-		fmt.Println(err)
-		return ""
-	}
-	defer res.Body.Close()
-
-	body, err := ioutil.ReadAll(res.Body)
-	if err != nil {
-		fmt.Println(err)
-		return ""
-	}
-	fmt.Println(string(body))
-	return string(body)
 }
 
 func displayRonSwanson() string {
@@ -143,9 +68,4 @@ func displayRonSwanson() string {
 	var hisQuote = "Ron Swanson: " + ron.Quote
 
 	return hisQuote
-}
-
-// Remove the service code from the
-func removeBob(Bob string) string {
-	return strings.TrimPrefix(Bob, "Bob_")
 }
