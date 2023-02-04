@@ -23,22 +23,7 @@ func main() {
 	//r.HandleFunc("/books/{title}", DeleteBook).Methods("DELETE")
 
 	router := mux.NewRouter()
-	router.HandleFunc("/", indexHandler)
-	router.HandleFunc("/api", apiHandler).Methods("GET")
-	router.HandleFunc("/search", imageHandler).Methods("POST")
-	router.HandleFunc("/api/products", productHandler)
-	router.HandleFunc("/api/ecwid", ecwidHandler)
-	router.HandleFunc("/api/magento", magentoHandler)
-	router.HandleFunc("/api/{name}", apiHandler)
-	router.HandleFunc("/api/{name}/{id}", apiHandler)
-	router.HandleFunc("/api/{product}/{id}/{name}", productsHandler)
-	router.HandleFunc("/api/{product}/{id}/{name}/{price}", productsHandler)
-	router.HandleFunc("/api/{product}/{id}/{name}/{price}/{quantity}", productsHandler)
-	router.HandleFunc("/api/{product}/{id}/{name}/{price}/{quantity}/{description}", productsHandler)
-	router.HandleFunc("/api/{product}/{id}/{name}/{price}/{quantity}/{description}/{image}", productsHandler)
-	router.HandleFunc("/api/{product}/{id}/{name}/{price}/{quantity}/{description}/{image}/{category}", productsHandler)
-	router.HandleFunc("/api/{product}/{id}/{name}/{price}/{quantity}/{description}/{image}/{category}/{tags}", productsHandler)
-	router.HandleFunc("/api/{product}/{id}/{name}/{price}/{quantity}/{description}/{image}/{category}/{tags}/{date}", productsHandler)
+	platfomrRouter(router)
 
 	//onlines stores suitable routes
 
