@@ -11,5 +11,5 @@ func getValues() string {
 	if err != nil {
 		fmt.Println(err)
 	}
-	return joke.Setup + " Punchline: " + joke.Punchl
+	return "Setup: \n" + joke.Setup + " \n \n Punchline: " + joke.Punchl
 }
