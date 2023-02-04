@@ -9,7 +9,7 @@ import "github.com/gorilla/mux"
 func platfomrRouter(router *mux.Router) {
 	router.HandleFunc("/", indexHandler)
 	router.HandleFunc("/api", apiHandler).Methods("GET")
-	router.HandleFunc("/search", imageHandler).Methods("POST")
+	router.HandleFunc("/search", imageHandler).Methods("GET")
 	router.HandleFunc("/api/products", productHandler)
 	router.HandleFunc("/api/ecwid", ecwidHandler)
 	router.HandleFunc("/api/magento", magentoHandler)

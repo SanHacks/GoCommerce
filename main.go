@@ -1,7 +1,6 @@
 package main
 
 import (
-	"encoding/json"
 	"fmt"
 	"github.com/gorilla/mux"
 	_ "go/ast"
@@ -45,16 +44,4 @@ func lookOut() string {
 		log.Printf("Defaulting to port %s", port)
 	}
 	return port
-}
-
-func displayRonSwanson() string {
-	var ron RonSwan
-	err := json.Unmarshal([]byte(ronSwanson()), &ron)
-	if err != nil {
-		fmt.Println(err)
-	}
-	fmt.Println(ron.Quote)
-	var hisQuote = "Ron Swanson: " + ron.Quote
-
-	return hisQuote
 }

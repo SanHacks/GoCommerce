@@ -69,3 +69,15 @@ func getValues() string {
 	}
 	return "Setup: \n" + joke.Setup + " \n \n Punchline: " + joke.Punchl
 }
+
+func displayRonSwanson() string {
+	var ron RonSwan
+	err := json.Unmarshal([]byte(ronSwanson()), &ron)
+	if err != nil {
+		fmt.Println(err)
+	}
+	fmt.Println(ron.Quote)
+	var hisQuote = "Ron Swanson: " + ron.Quote
+
+	return hisQuote
+}
