@@ -192,3 +192,63 @@ func getMagentoProducts() string {
 	fmt.Println(string(body))
 	return string(body)
 }
+
+func getEcwidCode() string {
+	url := "https://my.ecwid.com/api/oauth/authorize?client_id=custom-app-82110252-1&response_type=code&scope=update_catalog%20public_storefront%20read_catalog,%20update_orders%20create_catalog%20read_store_profile%20read_orders"
+	method := "GET"
+
+	client := &http.Client{}
+	req, err := http.NewRequest(method, url, nil)
+
+	if err != nil {
+		fmt.Println(err)
+		return ""
+	}
+	req.Header.Add("Cookie", "lang=en")
+
+	res, err := client.Do(req)
+	if err != nil {
+		fmt.Println(err)
+		return ""
+	}
+	defer res.Body.Close()
+
+	body, err := ioutil.ReadAll(res.Body)
+	if err != nil {
+		fmt.Println(err)
+		return ""
+	}
+	fmt.Println(string(body))
+	return string(body)
+}
+
+// GET ECWID ACCESS TOKEN FROM CODE AND STORE IN DB FOR LATER USE
+// https://my.ecwid.com/api/oauth/token?client_id={client_id}&client_secret={client_secret}&code={code}&redirect_uri={redirect_uri}&grant_type=authorization_code
+func getAccessToken(code string) []byte {
+	//GET https://my.ecwid.com/api/oauth/token?client_id={client_id}&client_secret={client_secret}&code={code}&redirect_uri={redirect_uri}&grant_type=authorization_code
+	url := "https://my.ecwid.com/api/oauth/token?client_id=custom-app-82110252-1&client_secret=secret_SAcMg15QWLpdRHrCbgvtrngQPBvEMnME&code=" + code + "&redirect_uri=https://bobgoecwid.test&grant_type=authorization_code"
+	method := "GET"
+
+	client := &http.Client{}
+	req, err := http.NewRequest(method, url, nil)
+
+	if err != nil {
+		fmt.Println(err)
+		return []byte("")
+	}
+
+	res, err := client.Do(req)
+	if err != nil {
+		fmt.Println(err)
+		return []byte("")
+	}
+	defer res.Body.Close()
+
+	body, err := ioutil.ReadAll(res.Body)
+	if err != nil {
+		fmt.Println(err)
+		return []byte("")
+	}
+	fmt.Println(string(body))
+	return body
+}

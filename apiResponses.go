@@ -144,3 +144,26 @@ func displayRonSwanson() string {
 
 	return hisQuote
 }
+
+func getAccessedCode() string {
+	var code AccessCode
+	err := json.Unmarshal([]byte(getEcwidCode()), &code)
+	if err != nil {
+		fmt.Println(err)
+	}
+	fmt.Println(code.AccessCode)
+	var hisCode = "Code: " + code.AccessCode
+	getAccessTokens(code.AccessCode)
+	return hisCode
+}
+
+func getAccessTokens(code string) string {
+	var token storeAccessToken
+	err := json.Unmarshal(getAccessToken(code), &token)
+	if err != nil {
+		fmt.Println(err)
+	}
+	fmt.Println(token.AccessToken)
+	var hisToken = "Token: " + token.AccessToken
+	return hisToken
+}

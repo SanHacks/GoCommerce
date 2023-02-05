@@ -116,3 +116,18 @@ CREATE TABLE IF NOT EXISTS `ecwid_products` (
      `defaultDisplayedPriceFormatted` varchar(255)  DEFAULT NULL,
      PRIMARY KEY (`id`)
     ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+CREATE TABLE IF NOT EXISTS `store_access_token` (
+    `id` int(11) NOT NULL AUTO_INCREMENT,
+    `access_token` varchar(500) DEFAULT NULL,
+    `token_type` varchar(255) DEFAULT NULL,
+    `scope` text DEFAULT NULL,
+    `store_id` int(11) DEFAULT NULL,
+    `email` varchar(255) DEFAULT NULL,
+    `public_token` varchar(255) DEFAULT NULL,
+    `created_at` datetime DEFAULT NULL,
+    `updated_at` datetime DEFAULT NULL,
+    PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+

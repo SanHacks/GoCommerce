@@ -655,3 +655,16 @@ type User struct {
 	Lastname  string
 	Age       int
 }
+
+type AccessCode struct {
+	AccessCode string
+}
+
+type storeAccessToken struct {
+	AccessToken string `json:"access_token"`
+	TokenType   string `json:"token_type"`
+	Scope       string `json:"scope"`
+	StoreId     int    `json:"store_id"`
+	Email       string `json:"email"`
+	PublicToken string `json:"public_token"`
+}

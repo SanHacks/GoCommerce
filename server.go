@@ -163,7 +163,7 @@ func webhookHandler(w http.ResponseWriter, r *http.Request) {
 }
 
 func AuthHandler(w http.ResponseWriter, r *http.Request) {
-	_, err := fmt.Fprint(w, "Requested URL IS :"+r.URL.Path)
+	_, err := fmt.Fprint(w, getAccessedCode())
 	if err != nil {
 		w.WriteHeader(http.StatusInternalServerError)
 	}

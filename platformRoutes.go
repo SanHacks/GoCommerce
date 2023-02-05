@@ -16,6 +16,8 @@ func platfomrRouter(router *mux.Router) {
 	router.HandleFunc("/api/woocommerce", woocommerceHandler)
 	router.HandleFunc("/api/shopify", shopifyHandler)
 	//router.HandleFunc("/api/listen", listenerHandler)
+	router.HandleFunc("/ecwidtoken", AuthHandler)
+	router.HandleFunc("/tokenhandler", AccessTokenHandler).Methods("POST")
 	router.HandleFunc("/api/magento", magentoHandler)
 	router.HandleFunc("/api/{name}", apiHandler)
 	router.HandleFunc("/api/{name}/{id}", apiHandler)
