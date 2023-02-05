@@ -32,8 +32,8 @@ func GeneratorResponse() string {
 			//var fileName = "image" + string(i) + ".png"
 		}
 	}
-	//return html code
-	return "<img src=\"" + image.Data[0].Url + "\" alt=\"Image of a random meme\">"
+
+	return "<html><img src=\"" + image.Data[0].Url + "\" alt=\"Image of a random meme\"></html>"
 }
 
 // GET PRODUCTS FROM ECWID AND MAGENTO

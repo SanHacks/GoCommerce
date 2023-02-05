@@ -482,3 +482,163 @@ type magentoProducts struct {
 	} `json:"search_criteria"`
 	TotalCount int `json:"total_count"`
 }
+
+type salesChannels struct {
+	Items []struct {
+		ChannelCode                          string `json:"channel_code"`
+		ChannelName                          string `json:"channel_name"`
+		IsActive                             bool   `json:"is_active"`
+		IsDefault                            bool   `json:"is_default"`
+		IsOnline                             bool   `json:"is_online"`
+		IsOffline                            bool   `json:"is_offline"`
+		IsOnlineOnly                         bool   `json:"is_online_only"`
+		IsOfflineOnly                        bool   `json:"is_offline_only"`
+		IsOfflineSynced                      bool   `json:"is_offline_synced"`
+		IsOfflineSyncing                     bool   `json:"is_offline_syncing"`
+		IsOfflineSyncingFailed               bool   `json:"is_offline_syncing_failed"`
+		IsOfflineSyncingFailedMessage        string `json:"is_offline_syncing_failed_message"`
+		IsOfflineSyncingFailedCode           string `json:"is_offline_syncing_failed_code"`
+		IsOfflineSyncingFailedTrace          string `json:"is_offline_syncing_failed_trace"`
+		IsOfflineSyncingFailedTraceHash      string `json:"is_offline_syncing_failed_trace_hash"`
+		IsOfflineSyncingFailedTraceHashShort string `json:"is_offline_syncing_failed_trace_hash_short"`
+	} `json:"items"`
+	channelsInfo struct {
+		ChannelCode     string `json:"channel_code"`
+		ChannelName     string `json:"channel_name"`
+		IsActive        bool   `json:"is_active"`
+		IsDefault       bool   `json:"is_default"`
+		IsOnline        bool   `json:"is_online"`
+		IsOffline       bool   `json:"is_offline"`
+		IsOnlineOnly    bool   `json:"is_online_only"`
+		IsOfflineOnly   bool   `json:"is_offline_only"`
+		IsOfflineSynced bool   `json:"is_offline_synced"`
+	}
+}
+
+type salesOrders struct {
+	Items []struct {
+		EntityID                 int         `json:"entity_id"`
+		State                    string      `json:"state"`
+		Status                   string      `json:"status"`
+		CouponCode               interface{} `json:"coupon_code"`
+		ProtectCode              interface{} `json:"protect_code"`
+		ShippingDescription      string      `json:"shipping_description"`
+		IsVirtual                bool        `json:"is_virtual"`
+		StoreID                  int         `json:"store_id"`
+		CustomerID               int         `json:"customer_id"`
+		BaseDiscountAmount       float64     `json:"base_discount_amount"`
+		BaseDiscountCanceled     float64     `json:"base_discount_canceled"`
+		BaseDiscountInvoiced     float64     `json:"base_discount_invoiced"`
+		BaseDiscountRefunded     float64     `json:"base_discount_refunded"`
+		BaseGrandTotal           float64     `json:"base_grand_total"`
+		BaseShippingAmount       float64     `json:"base_shipping_amount"`
+		BaseShippingCanceled     float64     `json:"base_shipping_canceled"`
+		BaseShippingInvoiced     float64     `json:"base_shipping_invoiced"`
+		BaseShippingRefunded     float64     `json:"base_shipping_refunded"`
+		BaseShippingTaxAmount    float64     `json:"base_shipping_tax_amount"`
+		BaseShippingTaxRefunded  float64     `json:"base_shipping_tax_refunded"`
+		BaseSubtotal             float64     `json:"base_subtotal"`
+		BaseSubtotalCanceled     float64     `json:"base_subtotal_canceled"`
+		BaseSubtotalInvoiced     float64     `json:"base_subtotal_invoiced"`
+		BaseSubtotalRefunded     float64     `json:"base_subtotal_refunded"`
+		BaseTaxAmount            float64     `json:"base_tax_amount"`
+		BaseTaxCanceled          float64     `json:"base_tax_canceled"`
+		BaseTaxInvoiced          float64     `json:"base_tax_invoiced"`
+		BaseTaxRefunded          float64     `json:"base_tax_refunded"`
+		BaseToGlobalRate         float64     `json:"base_to_global_rate"`
+		BaseToOrderRate          float64     `json:"base_to_order_rate"`
+		BaseTotalCanceled        float64     `json:"base_total_canceled"`
+		BaseTotalInvoiced        float64     `json:"base_total_invoiced"`
+		BaseTotalInvoicedCost    float64     `json:"base_total_invoiced_cost"`
+		BaseTotalOfflineRefunded float64     `json:"base_total_offline_refunded"`
+		BaseTotalOnlineRefunded  float64     `json:"base_total_online_refunded"`
+		BaseTotalPaid            float64     `json:"base_total_paid"`
+		BaseTotalQtyOrdered      float64     `json:"base_total_qty_ordered"`
+		BaseTotalRefunded        float64     `json:"base_total_refunded"`
+		DiscountAmount           float64     `json:"discount_amount"`
+		DiscountCanceled         float64     `json:"discount_canceled"`
+		DiscountInvoiced         float64     `json:"discount_invoiced"`
+		DiscountRefunded         float64     `json:"discount_refunded"`
+		GrandTotal               float64     `json:"grand_total"`
+		ShippingAmount           float64     `json:"shipping_amount"`
+		ShippingCanceled         float64     `json:"shipping_canceled"`
+
+		ShippingInvoiced          float64 `json:"shipping_invoiced"`
+		ShippingRefunded          float64 `json:"shipping_refunded"`
+		ShippingTaxAmount         float64 `json:"shipping_tax_amount"`
+		ShippingTaxRefunded       float64 `json:"shipping_tax_refunded"`
+		StoreToBaseRate           float64 `json:"store_to_base_rate"`
+		StoreToOrderRate          float64 `json:"store_to_order_rate"`
+		Subtotal                  float64 `json:"subtotal"`
+		SubtotalCanceled          float64 `json:"subtotal_canceled"`
+		SubtotalInvoiced          float64 `json:"subtotal_invoiced"`
+		SubtotalRefunded          float64 `json:"subtotal_refunded"`
+		TaxAmount                 float64 `json:"tax_amount"`
+		TaxCanceled               float64 `json:"tax_canceled"`
+		TaxInvoiced               float64 `json:"tax_invoiced"`
+		TaxRefunded               float64 `json:"tax_refunded"`
+		TotalCanceled             float64 `json:"total_canceled"`
+		TotalInvoiced             float64 `json:"total_invoiced"`
+		TotalOfflineRefunded      float64 `json:"total_offline_refunded"`
+		TotalOnlineRefunded       float64 `json:"total_online_refunded"`
+		TotalPaid                 float64 `json:"total_paid"`
+		TotalQtyOrdered           float64 `json:"total_qty_ordered"`
+		TotalRefunded             float64 `json:"total_refunded"`
+		CanShipPartially          int     `json:"can_ship_partially"`
+		CanShipPartiallyItem      int     `json:"can_ship_partially_item"`
+		CustomerIsGuest           int     `json:"customer_is_guest"`
+		CustomerNoteNotify        int     `json:"customer_note_notify"`
+		BillingAddressID          int     `json:"billing_address_id"`
+		CustomerGroupID           int     `json:"customer_group_id"`
+		EditIncrement             int     `json:"edit_increment"`
+		EmailSent                 int     `json:"email_sent"`
+		ForcedShipmentWithInvoice int     `json:"forced_shipment_with_invoice"`
+		PaymentAuthExpiration     int     `json:"payment_auth_expiration"`
+		QuoteAddressID            int     `json:"quote_address_id"`
+		QuoteID                   int     `json:"quote_id"`
+		ShippingAddressID         int     `json:"shipping_address_id"`
+		TotalItemCount            int     `json:"total_item_count"`
+		Weight                    int     `json:"weight"`
+	}
+}
+
+type productVariants struct {
+	Id                int `json:"id"`
+	CombinationNumber int `json:"combinationNumber"`
+	Options           []struct {
+		Name           string `json:"name"`
+		NameTranslated struct {
+			En string `json:"en"`
+		} `json:"nameTranslated"`
+		Value           string `json:"value"`
+		ValueTranslated struct {
+			En string `json:"en"`
+		} `json:"valueTranslated"`
+	} `json:"options"`
+	Sku                string  `json:"sku"`
+	SmallThumbnailUrl  string  `json:"smallThumbnailUrl,omitempty"`
+	HdThumbnailUrl     string  `json:"hdThumbnailUrl,omitempty"`
+	ThumbnailUrl       string  `json:"thumbnailUrl,omitempty"`
+	ImageUrl           string  `json:"imageUrl,omitempty"`
+	OriginalImageUrl   string  `json:"originalImageUrl,omitempty"`
+	Quantity           int     `json:"quantity"`
+	Unlimited          bool    `json:"unlimited"`
+	IsShippingRequired bool    `json:"isShippingRequired,omitempty"`
+	Price              float64 `json:"price,omitempty"`
+	WholesalePrices    []struct {
+		Quantity int     `json:"quantity"`
+		Price    float64 `json:"price"`
+	} `json:"wholesalePrices,omitempty"`
+	WarningLimit   int     `json:"warningLimit"`
+	CompareToPrice float64 `json:"compareToPrice,omitempty"`
+	CostPrice      int     `json:"costPrice,omitempty"`
+	Attributes     []struct {
+		Id    int    `json:"id"`
+		Name  string `json:"name"`
+		Value string `json:"value"`
+		Show  string `json:"show"`
+		Type  string `json:"type"`
+	} `json:"attributes,omitempty"`
+	DefaultDisplayedPrice          float64 `json:"defaultDisplayedPrice"`
+	DefaultDisplayedPriceFormatted string  `json:"defaultDisplayedPriceFormatted"`
+}
