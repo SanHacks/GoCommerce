@@ -3,6 +3,7 @@ package main
 import (
 	"encoding/json"
 	"fmt"
+	_ "github.com/gorilla/websocket"
 	"log"
 	"net/http"
 )
@@ -31,9 +32,9 @@ func indexHandler(w http.ResponseWriter, r *http.Request) {
 func apiHandler(w http.ResponseWriter, r *http.Request) {
 	_, err := fmt.Fprint(w, apiResponse())
 	inStuff := User{
-		Firstname: "John",
-		Lastname:  "Doe",
-		Age:       25,
+		Firstname: "API",
+		Lastname:  "Testing",
+		Age:       27,
 	}
 
 	json.NewEncoder(w).Encode(inStuff)
@@ -84,6 +85,60 @@ func woocommerceHandler(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
+//func listenerHandler(w http.ResponseWriter, r *http.Request) {
+//	_, err := fmt.Fprint(w, ListenerGenerator())
+//	if err != nil {
+//		w.WriteHeader(http.StatusInternalServerError)
+//	}
+//}
+
+//func ListenerGenerator() any {
+//	http.HandleFunc("/echo", func(w http.ResponseWriter, r *http.Request) {
+//		conn, _ := upgrader.Upgrade(w, r, nil) // error ignored for sake of simplicity
+//
+//		for {
+//			// Read message from browser
+//			msgType, msg, err := conn.ReadMessage()
+//			if err != nil {
+//				return
+//			}
+//
+//			// Print the message to the console
+//			fmt.Printf("%s sent: %s\n", conn.RemoteAddr(), string(msg))
+//
+//			// Write message back to browser
+//			if err = conn.WriteMessage(msgType, msg); err != nil {
+//				return
+//			}
+//		}
+//	})
+//	http.HandleFunc("/echo", func(w http.ResponseWriter, r *http.Request) {
+//		conn, _ := upgrader.Upgrade(w, r, nil) // error ignored for sake of simplicity
+//
+//		for {
+//			// Read message from browser
+//			msgType, msg, err := conn.ReadMessage()
+//			if err != nil {
+//				return
+//			}
+//
+//			// Print the message to the console
+//			fmt.Printf("%s sent: %s\n", conn.RemoteAddr(), string(msg))
+//
+//			// Write message back to browser
+//			if err = conn.WriteMessage(msgType, msg); err != nil {
+//				return
+//			}
+//		}
+//	})
+//
+//	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+//		http.ServeFile(w, r, "websockets.html")
+//	})
+//
+//	return nil
+//}
+
 func WoocommerceGenerator() any {
 	return nil
 
@@ -101,6 +156,20 @@ func ShopifyGenerator() any {
 }
 
 func webhookHandler(w http.ResponseWriter, r *http.Request) {
+	_, err := fmt.Fprint(w, "Requested URL IS :"+r.URL.Path)
+	if err != nil {
+		w.WriteHeader(http.StatusInternalServerError)
+	}
+}
+
+func AuthHandler(w http.ResponseWriter, r *http.Request) {
+	_, err := fmt.Fprint(w, "Requested URL IS :"+r.URL.Path)
+	if err != nil {
+		w.WriteHeader(http.StatusInternalServerError)
+	}
+}
+
+func AccessTokenHandler(w http.ResponseWriter, r *http.Request) {
 	_, err := fmt.Fprint(w, "Requested URL IS :"+r.URL.Path)
 	if err != nil {
 		w.WriteHeader(http.StatusInternalServerError)
