@@ -12,7 +12,7 @@ func platfomrRouter(router *mux.Router) {
 	router.HandleFunc("/search", imageHandler).Methods("GET")
 	router.HandleFunc("/api/products", productHandler)
 	router.HandleFunc("/webhooks", webhookHandler).Methods("POST")
-	router.HandleFunc("/api/ecwid", ecwidHandler)
+	router.HandleFunc("/api/ecwid", EcwidHandler)
 	router.HandleFunc("/api/woocommerce", woocommerceHandler)
 	router.HandleFunc("/api/shopify", shopifyHandler)
 	//router.HandleFunc("/api/listen", listenerHandler)

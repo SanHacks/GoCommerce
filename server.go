@@ -64,7 +64,7 @@ func imageHandler(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
-func ecwidHandler(w http.ResponseWriter, r *http.Request) {
+func EcwidHandler(w http.ResponseWriter, r *http.Request) {
 	_, err := fmt.Fprint(w, EcwidGenerator())
 	if err != nil {
 		w.WriteHeader(http.StatusInternalServerError)
