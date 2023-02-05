@@ -13,7 +13,6 @@ func apiResponse() string {
 	if err != nil {
 		fmt.Println(err)
 	}
-	connectDB()
 	//Insert joke into database
 	// Inserts our data into the users table and returns with the result and a possible error.
 	// The result contains information about the last inserted id (which was auto-generated for us) and the count of rows this query affected.
@@ -96,14 +95,20 @@ func MagentoGenerator() any {
 	}
 	for i := 0; i < len(products.Items); i++ {
 		fmt.Println(products.Items[i].Name)
-		//save and account for 1 or more products
 		db, err := sql.Open("mysql", "root:root@tcp(127.0.0.1:8889)/goweb")
+		//check of the product already exists
+		//if it does, update the product
+		//if it doesn't, insert the product
+		_, err = db.Exec(`SELECT * FROM products WHERE sku = ?`, products.Items[i].Sku)
 		if err != nil {
-			panic(err.Error())
+			_, err = db.Exec(`UPDATE products SET name = ?, sku = ?, price = ?, quantity = ?, weight = ?, description = ?, image = ? WHERE sku = ?`,
+				products.Items[i].Name, products.Items[i].Sku, products.Items[i].Price, products.Items[i].Status, products.Items[i].Weight, products.Items[i].Name, products.Items[i].CreatedAt, products.Items[i].Sku, products.Items[i].Sku)
+		} else {
+			_, err = db.Exec(`INSERT INTO products (name, sku, price, quantity, weight, description, image,url_key ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+				products.Items[i].Name, products.Items[i].Sku, products.Items[i].Price, products.Items[i].Price, products.Items[i].Weight, products.Items[i].Name, products.Items[i].CreatedAt, products.Items[i].Sku)
 		}
+
 		defer db.Close()
-		_, err = db.Exec(`INSERT INTO products (id, name, sku, price, quantity, weight, description, image, url_key) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-			products.Items[i].Id, products.Items[i].Name, products.Items[i].Sku, products.Items[i].Price, products.Items[i].Status, products.Items[i].Weight, products.Items[i].Name, products.Items[i].Name, products.Items[i].Name)
 	}
 	//save and account for 1 or more products
 	return products.TotalCount

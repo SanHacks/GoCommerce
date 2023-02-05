@@ -6,25 +6,39 @@ import (
 	"github.com/gorilla/mux"
 	_ "go/ast"
 	_ "go/types"
+	"html/template"
 	"log"
 	"net/http"
 	"os"
+	"time"
 )
 
 func main() {
-	connectDB()
 	//testUtils()
-
-	//r.HandleFunc("/books/{title}", CreateBook).Methods("POST")
-	//r.HandleFunc("/books/{title}", ReadBook).Methods("GET")
-	//r.HandleFunc("/books/{title}", UpdateBook).Methods("PUT")
-	//r.HandleFunc("/books/{title}", DeleteBook).Methods("DELETE")
-
 	router := mux.NewRouter()
 	platfomrRouter(router)
+	fs := http.FileServer(http.Dir("assets/"))
+	http.Handle("/static/", http.StripPrefix("/static/", fs))
+
+	tmpl := template.Must(template.ParseFiles("home.html"))
 
 	//onlines stores suitable routes
+	http.HandleFunc("/searchin", func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodPost {
+			tmpl.Execute(w, nil)
+			return
+		}
 
+		details := search{
+			Time:    time.Time{},
+			QueryIn: r.FormValue("search"),
+		}
+
+		// do something with details
+		_ = details
+
+		tmpl.Execute(w, struct{ Success bool }{true})
+	})
 	http.Handle("/", router)
 	port := lookOut()
 

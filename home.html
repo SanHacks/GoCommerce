@@ -1,0 +1,11 @@
+<!-- forms.html -->
+{{if .Success}}
+<h1>Thanks for your message!</h1>
+{{else}}
+<h1>Contact</h1>
+<form method="POST">
+    <label>Search:</label><br />
+    <input type="text" name="search"><br />
+    <input type="submit">
+</form>
+{{end}}

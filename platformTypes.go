@@ -1,5 +1,7 @@
 package main
 
+import "time"
+
 type jokes struct {
 	ID     int    `json:"id"`
 	Type   string `json:"type"`
@@ -641,4 +643,15 @@ type productVariants struct {
 	} `json:"attributes,omitempty"`
 	DefaultDisplayedPrice          float64 `json:"defaultDisplayedPrice"`
 	DefaultDisplayedPriceFormatted string  `json:"defaultDisplayedPriceFormatted"`
+}
+
+type search struct {
+	QueryIn string
+	Time    time.Time
+}
+
+type User struct {
+	Firstname string
+	Lastname  string
+	Age       int
 }

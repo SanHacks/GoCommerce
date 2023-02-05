@@ -1,0 +1,219 @@
+.body {
+    background: #fff;
+    color: #000;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    margin: 0;
+    padding: 0;
+}
+
+.nav {
+    background: #000;
+    color: #fff;
+    font-size: 1.5em;
+    padding: 1em;
+}
+
+.nav a {
+    color: #fff;
+    text-decoration: none;
+}
+
+.nav a:hover {
+    color: #ccc;
+}
+
+.nav a:active {
+    color: #ccc;
+}
+
+.nav a:visited {
+    color: #ccc;
+}
+
+.nav a:link {
+    color: #ccc;
+}
+.sidebar {
+    background: #000;
+    color: #fff;
+    float: left;
+    padding: 1em;
+    width: 20%;
+}
+
+.sidebar a {
+    color: #fff;
+    text-decoration: none;
+}
+
+.sidebar a:hover {
+    color: #ccc;
+}
+
+.sidebar a:active {
+    color: #ccc;
+}
+
+.sidebar a:visited {
+    color: #ccc;
+}
+
+.sidebar a:link {
+    color: #ccc;
+}
+
+.content {
+    float: left;
+    padding: 1em;
+    width: 80%;
+}
+
+.footer {
+    background: #000;
+    color: #fff;
+    clear: both;
+    padding: 1em;
+}
+
+.footer a {
+    color: #fff;
+    text-decoration: none;
+}
+
+.footer a:hover {
+    color: #ccc;
+}
+
+.footer a:active {
+    color: #ccc;
+}
+
+.footer a:visited {
+    color: #ccc;
+}
+
+.footer a:link {
+    color: #ccc;
+}
+
+.card {
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-shadow: 0 0 5px #ccc;
+    margin: 1em 0;
+    padding: 1em;
+}
+
+.card h2 {
+    font-size: 1.5em;
+    margin: 0;
+}
+
+.card p {
+    margin: 0;
+}
+
+.card a {
+    color: #000;
+    text-decoration: none;
+}
+
+.card a:hover {
+    color: #ccc;
+}
+
+.card a:active {
+    color: #ccc;
+}
+
+.card a:visited {
+    color: #ccc;
+}
+
+.card a:link {
+    color: #ccc;
+}
+
+.sticky {
+    position: fixed;
+    top: 0;
+    width: 100%;
+}
+
+.bottom-sticky {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+}
+
+.icons {
+    display: inline-block;
+    margin: 0 0.5em;
+}
+
+.code {
+    background: #000;
+    color: #fff;
+    font-family: 'Inconsolata', monospace;
+    font-size: 0.8em;
+    padding: 0.5em;
+}
+
+.code a {
+    color: #fff;
+    text-decoration: none;
+}
+
+.code a:hover {
+    color: #ccc;
+}
+
+.code a:active {
+    color: #ccc;
+}
+
+.code a:visited {
+    color: #ccc;
+}
+
+.code a:link {
+    color: #ccc;
+}
+
+.photo {
+    border-radius: 50%;
+    display: inline-block;
+    height: 50px;
+    margin: 0 0.5em;
+    width: 50px;
+}
+
+.photo img {
+    border-radius: 50%;
+    height: 50px;
+    width: 50px;
+}
+
+.photo a {
+    color: #fff;
+    text-decoration: none;
+}
+
+.photo a:hover {
+    color: #ccc;
+}
+
+.photo a:active {
+    color: #ccc;
+}
+
+.photo a:visited {
+    color: #ccc;
+}
+
+.photo a:link {
+    color: #ccc;
+}
