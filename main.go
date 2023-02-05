@@ -1,6 +1,7 @@
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	_ "github.com/go-sql-driver/mysql"
 	"github.com/gorilla/mux"
@@ -21,6 +22,7 @@ func main() {
 	http.Handle("/static/", http.StripPrefix("/static/", fs))
 
 	tmpl := template.Must(template.ParseFiles("home.html"))
+	//404 page
 
 	//onlines stores suitable routes
 	http.HandleFunc("/searchin", func(w http.ResponseWriter, r *http.Request) {
@@ -35,9 +37,26 @@ func main() {
 		}
 		// do something with details
 		_ = details
-		GenerateImage(details.QueryIn)
+		//generateImage from submitted form query
+		var imageURL = GenerateImage(details.QueryIn)
+		//Log entry of all the search queries
 		log.Println("Search Query: ", details.QueryIn)
-		tmpl.Execute(w, struct{ Success bool }{true})
+		//display the image on the home page
+		var imageOut GenerateImages
+		getJsonValues := json.Unmarshal([]byte(imageURL), &imageOut)
+		if getJsonValues != nil {
+			log.Println("Error in Unmarshalling JSON")
+		}
+		//execute the template with the image
+		//	imageData := imageOut.Data[0].Url
+		//	err := tmpl.Execute(w, imageData)
+
+		tmpl.Execute(w, struct {
+			Success  bool
+			ImageURL string
+		}{Success: true, ImageURL: imageOut.Data[0].Url})
+		log.Println("Image URL: ", imageURL)
+
 	})
 	http.Handle("/", router)
 	port := lookOut()

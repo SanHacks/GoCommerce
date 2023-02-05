@@ -71,8 +71,8 @@ func GenerateImage(PromptIn string) string {
 	method := "POST"
 
 	payload := strings.NewReader(`{
-    "prompt": "` + PromptIn + `"
-    "n": 2,
+    "prompt": "` + PromptIn + `",
+    "n": 1,
     "size": "512x512"
   }`)
 
