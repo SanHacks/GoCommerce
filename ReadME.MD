@@ -1,13 +1,38 @@
 # GOLANG
 
+Simple Golang Web Application with a MySQL Database
 
-## FLOW
 
-1. APICALLS.go
-2. apiResponses.go
-3. platformTypes.go
-4. Server.go
-
+## Project Structure
+```
+    .
+    ├── Controllers
+    │   ├── APICALLS.go
+    │   ├── apiResponses.go
+    │   ├── platformTypes.go
+    │   └── Server.go
+    ├── Models
+    │   ├── APICALLS.go
+    │   ├── apiResponses.go
+    │   └── platformTypes.go
+    ├── Platform
+    │   ├── APICALLS.go
+    │   ├── apiResponses.go
+    │   ├── platformTypes.go
+    │   └── Server.go
+    ├── README.md
+    ├── Server
+    │   ├── APICALLS.go
+    │   ├── apiResponses.go
+    │   ├── platformTypes.go
+    │   └── Server.go
+    ├── Views
+    │   ├── index.html
+    │   ├── login.html
+    │   ├── register.html
+    │   └── user.html
+    └── main.go
+```
 ## Platform Requirements
 ```
     import (
