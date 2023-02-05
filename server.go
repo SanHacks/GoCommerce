@@ -1,7 +1,9 @@
 package main
 
 import (
+	"encoding/json"
 	"fmt"
+	"log"
 	"net/http"
 )
 
@@ -28,13 +30,21 @@ func indexHandler(w http.ResponseWriter, r *http.Request) {
 
 func apiHandler(w http.ResponseWriter, r *http.Request) {
 	_, err := fmt.Fprint(w, apiResponse())
+	inStuff := User{
+		Firstname: "John",
+		Lastname:  "Doe",
+		Age:       25,
+	}
+
+	json.NewEncoder(w).Encode(inStuff)
+	log.Println(json.NewEncoder(w).Encode(inStuff))
 	if err != nil {
 		w.WriteHeader(http.StatusInternalServerError)
 	}
 }
 
 func productsHandler(w http.ResponseWriter, r *http.Request) {
-	_, err := fmt.Fprint(w, "Requested URL IS :"+r.URL.Path)
+	_, err := fmt.Fprint(w, MagentoGenerator())
 	if err != nil {
 		w.WriteHeader(http.StatusInternalServerError)
 	}
@@ -62,6 +72,36 @@ func ecwidHandler(w http.ResponseWriter, r *http.Request) {
 
 func magentoHandler(w http.ResponseWriter, r *http.Request) {
 	_, err := fmt.Fprint(w, MagentoGenerator())
+	if err != nil {
+		w.WriteHeader(http.StatusInternalServerError)
+	}
+}
+
+func woocommerceHandler(w http.ResponseWriter, r *http.Request) {
+	_, err := fmt.Fprint(w, WoocommerceGenerator())
+	if err != nil {
+		w.WriteHeader(http.StatusInternalServerError)
+	}
+}
+
+func WoocommerceGenerator() any {
+	return nil
+
+}
+
+func shopifyHandler(w http.ResponseWriter, r *http.Request) {
+	_, err := fmt.Fprint(w, ShopifyGenerator())
+	if err != nil {
+		w.WriteHeader(http.StatusInternalServerError)
+	}
+}
+
+func ShopifyGenerator() any {
+	return nil
+}
+
+func webhookHandler(w http.ResponseWriter, r *http.Request) {
+	_, err := fmt.Fprint(w, "Requested URL IS :"+r.URL.Path)
 	if err != nil {
 		w.WriteHeader(http.StatusInternalServerError)
 	}
