@@ -1,7 +1,6 @@
 package main
 
 import (
-	"database/sql"
 	"fmt"
 	_ "github.com/go-sql-driver/mysql"
 	"github.com/gorilla/mux"
@@ -13,7 +12,7 @@ import (
 )
 
 func main() {
-	testDB()
+	connectDB()
 	//testUtils()
 
 	//r.HandleFunc("/books/{title}", CreateBook).Methods("POST")
@@ -33,15 +32,6 @@ func main() {
 	log.Printf("Open http://localhost:%s in the browser", port)
 	log.Fatal(http.ListenAndServe(fmt.Sprintf(":%s", port), nil))
 
-}
-
-func testDB() {
-	db, err := sql.Open("mysql", "root:root@tcp(127.0.0.1:8889)/gundo")
-	if err != nil {
-		panic(err.Error())
-	}
-	defer db.Close()
-	fmt.Println("Success!")
 }
 
 // This function displays the index page

@@ -11,6 +11,7 @@ func platfomrRouter(router *mux.Router) {
 	router.HandleFunc("/api", apiHandler).Methods("GET")
 	router.HandleFunc("/search", imageHandler).Methods("GET")
 	router.HandleFunc("/api/products", productHandler)
+	router.HandleFunc("/webhook", webhookHandler).Methods("POST")
 	router.HandleFunc("/api/ecwid", ecwidHandler)
 	router.HandleFunc("/api/magento", magentoHandler)
 	router.HandleFunc("/api/{name}", apiHandler)
