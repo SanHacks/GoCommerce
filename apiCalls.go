@@ -65,13 +65,13 @@ func stuff() any {
 
 }
 
-func GenerateImage() string {
+func GenerateImage(PromptIn string) string {
 
 	url := "https://api.openai.com/v1/images/generations"
 	method := "POST"
 
 	payload := strings.NewReader(`{
-    "prompt": "A Synthwave Psychedelic Feel In Space Realistic Fluffy",
+    "prompt": "` + PromptIn + `"
     "n": 2,
     "size": "512x512"
   }`)

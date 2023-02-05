@@ -33,10 +33,10 @@ func main() {
 			Time:    time.Time{},
 			QueryIn: r.FormValue("search"),
 		}
-
 		// do something with details
 		_ = details
-
+		GenerateImage(details.QueryIn)
+		log.Println("Search Query: ", details.QueryIn)
 		tmpl.Execute(w, struct{ Success bool }{true})
 	})
 	http.Handle("/", router)

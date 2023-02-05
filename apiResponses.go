@@ -30,9 +30,9 @@ func apiResponse() string {
 	return "Setup: \n" + joke.Setup + " \n \n Punchline: " + joke.Punchl
 }
 
-func GeneratorResponse() string {
+func GeneratorResponse(Prompt string) string {
 	var image GenerateImages
-	err := json.Unmarshal([]byte(GenerateImage()), &image)
+	err := json.Unmarshal([]byte(GenerateImage(Prompt)), &image)
 	if err != nil {
 		fmt.Println(err)
 	}

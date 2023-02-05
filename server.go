@@ -58,7 +58,7 @@ func productHandler(w http.ResponseWriter, r *http.Request) {
 	}
 }
 func imageHandler(w http.ResponseWriter, r *http.Request) {
-	_, err := fmt.Fprint(w, GeneratorResponse())
+	_, err := fmt.Fprint(w, GeneratorResponse("A product image"))
 	if err != nil {
 		w.WriteHeader(http.StatusInternalServerError)
 	}
