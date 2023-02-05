@@ -30,11 +30,11 @@ func apiResponse() string {
 	return "Setup: \n" + joke.Setup + " \n \n Punchline: " + joke.Punchl
 }
 
-func GeneratorResponse(Prompt string) string {
+func GeneratorResponse(Prompt string) any {
 	var image GenerateImages
 	err := json.Unmarshal([]byte(GenerateImage(Prompt)), &image)
 	if err != nil {
-		fmt.Println(err)
+		//	fmt.Println(err)
 	}
 
 	//save and account for 1 or more images
@@ -42,7 +42,7 @@ func GeneratorResponse(Prompt string) string {
 		return "No image found"
 	} else {
 		for i := 0; i < len(image.Data); i++ {
-			fmt.Println(image.Data[i].Url)
+			//fmt.Println(image.Data[i].Url)
 
 			db, err := sql.Open("mysql", "root:root@tcp(127.0.0.1:8889)/goweb")
 			if err != nil {
@@ -57,8 +57,8 @@ func GeneratorResponse(Prompt string) string {
 			//var fileName = "image" + string(i) + ".png"
 		}
 	}
+	return image.Data[0].Url
 
-	return "<html><img src=\"" + image.Data[0].Url + "\" alt=\"Image of a random meme\"></html>"
 }
 
 // EcwidGenerator GET PRODUCTS FROM ECWID AND MAGENTO
@@ -85,10 +85,13 @@ func EcwidGenerator() any {
 	return products.Count
 }
 
+// MagentoGenerator create a struct to hold the products,
+// Get the products from the API and unmarshal them into the struct,
+// check if the product already exists,
+// if it does, update the product
+// if it doesn't, insert the product
 func MagentoGenerator() any {
-	//create a struct to hold the products
 	var products magentoProducts
-	//Get the products from the API and unmarshal them into the struct
 	err := json.Unmarshal([]byte(getMagentoProducts()), &products)
 	if err != nil {
 		fmt.Println(err)
@@ -96,9 +99,7 @@ func MagentoGenerator() any {
 	for i := 0; i < len(products.Items); i++ {
 		fmt.Println(products.Items[i].Name)
 		db, err := sql.Open("mysql", "root:root@tcp(127.0.0.1:8889)/goweb")
-		//check of the product already exists
-		//if it does, update the product
-		//if it doesn't, insert the product
+
 		_, err = db.Exec(`SELECT * FROM products WHERE sku = ?`, products.Items[i].Sku)
 		if err != nil {
 			_, err = db.Exec(`UPDATE products SET name = ?, sku = ?, price = ?, quantity = ?, weight = ?, description = ?, image = ? WHERE sku = ?`,
