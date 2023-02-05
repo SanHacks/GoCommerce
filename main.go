@@ -21,7 +21,7 @@ func main() {
 	fs := http.FileServer(http.Dir("assets/"))
 	http.Handle("/static/", http.StripPrefix("/static/", fs))
 
-	tmpl := template.Must(template.ParseFiles("home.html"))
+	tmpl := template.Must(template.ParseFiles("index.html"))
 	//404 page
 
 	//onlines stores suitable routes
