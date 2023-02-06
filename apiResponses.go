@@ -36,19 +36,17 @@ func GeneratorResponse(Prompt string) any {
 	if err != nil {
 		//	fmt.Println(err)
 	}
-
+	db, err := sql.Open("mysql", "root:root@tcp(127.0.0.1:8889)/goweb")
+	if err != nil {
+		panic(err.Error())
+	}
+	defer db.Close()
 	//save and account for 1 or more images
 	if len(image.Data) == 0 {
 		return "No image found"
 	} else {
 		for i := 0; i < len(image.Data); i++ {
 			//fmt.Println(image.Data[i].Url)
-
-			db, err := sql.Open("mysql", "root:root@tcp(127.0.0.1:8889)/goweb")
-			if err != nil {
-				panic(err.Error())
-			}
-			defer db.Close()
 
 			_, err = db.Exec(`INSERT INTO GenerateImages (url) VALUES (?)`, image.Data[i].Url)
 			log.Fatalln(err)
@@ -96,9 +94,13 @@ func MagentoGenerator() any {
 	if err != nil {
 		fmt.Println(err)
 	}
+
+	db, err := sql.Open("mysql", "root:root@tcp(127.0.0.1:8889)/goweb")
+
+	defer db.Close()
+
 	for i := 0; i < len(products.Items); i++ {
 		fmt.Println(products.Items[i].Name)
-		db, err := sql.Open("mysql", "root:root@tcp(127.0.0.1:8889)/goweb")
 
 		_, err = db.Exec(`SELECT * FROM products WHERE sku = ?`, products.Items[i].Sku)
 		if err != nil {
@@ -109,10 +111,47 @@ func MagentoGenerator() any {
 				products.Items[i].Name, products.Items[i].Sku, products.Items[i].Price, products.Items[i].Price, products.Items[i].Weight, products.Items[i].Name, products.Items[i].CreatedAt, products.Items[i].Sku)
 		}
 
-		defer db.Close()
 	}
 	//save and account for 1 or more products
 	return products.TotalCount
+}
+
+func MagentoOrderGen() any {
+	var Order MagentoOrders
+	magentoOrders := json.Unmarshal([]byte(getMagentoOrders()), &Order)
+	if magentoOrders != nil {
+		return nil
+	}
+	//Loop Through Orders
+	for orders := 0; orders < len(Order.Items); orders++ {
+		fmt.Printf(Order.Items[orders].CustomerFirstname)
+		//Get Shipping Method
+		ShippingMethod := Order.Items[orders].ExtensionAttributes.ShippingAssignments
+		//Shipping := Order.Items[orders].ExtensionAttributes.ShippingAssignments[orders].Shipping.Method
+		//fmt.Println(Order.Items[orders].ExtensionAttributes.ShippingAssignments[orders].Shipping.Method)
+		fmt.Printf("\n")
+		//fmt.Println(removeBob(Shipping))
+		//
+		for i := 0; i < len(ShippingMethod); i++ {
+			toStrip := removeBob(ShippingMethod[i].Shipping.Method)
+			fmt.Println(toStrip)
+
+		}
+
+		//db, DatabaseConn := sql.Open("mysql", "root:root@tcp(127.0.0.1:8889)/goweb")
+		//defer db.Close()
+		//if DatabaseConn != nil {
+		//	fmt.Println(DatabaseConn)
+		//	_, _ = db.Exec(`INSERT INTO orders (store_id, customer_id, shipping_methods, status) VALUES (?, ?, ?, ?)`,
+		//		Order.Items[orders].EntityId, Order.Items[orders].CustomerId, removeBob(Shipping), Order.Items[orders].Status)
+		//}
+		//_, OrderExists := db.Exec(`SELECT * FROM orders WHERE store_id = ?`, Order.Items[orders].EntityId)
+		//if OrderExists != nil {
+		//	return nil
+		//}
+
+	}
+	return Order.TotalCount
 }
 
 func getValues() string {
@@ -146,6 +185,7 @@ func displayRonSwanson() string {
 	return hisQuote
 }
 
+// Step 1: Get Access Code
 func getAccessedCode() string {
 	var code AccessCode
 	err := json.Unmarshal([]byte(getEcwidCode()), &code)
@@ -158,6 +198,7 @@ func getAccessedCode() string {
 	return hisCode
 }
 
+// Step 2: Get Access Token from Access Code That Was Just Received and Return It
 func getAccessTokens(code string) string {
 	var token storeAccessToken
 	err := json.Unmarshal(getAccessToken(code), &token)

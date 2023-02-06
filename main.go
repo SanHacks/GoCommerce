@@ -21,11 +21,11 @@ func main() {
 	fs := http.FileServer(http.Dir("assets/"))
 	http.Handle("/static/", http.StripPrefix("/static/", fs))
 
-	tmpl := template.Must(template.ParseFiles("index.html"))
+	tmpl := template.Must(template.ParseFiles("frontend/index.html"))
 	//404 page
 
 	//onlines stores suitable routes
-	http.HandleFunc("/searchin", func(w http.ResponseWriter, r *http.Request) {
+	http.HandleFunc("/aigen", func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodPost {
 			tmpl.Execute(w, nil)
 			return
@@ -62,6 +62,7 @@ func main() {
 	port := lookOut()
 
 	log.Printf("Listening on port %s", port)
+	log.Printf("🚀🚀🚀🚀Gundo🚀🚀🚀🚀")
 	log.Printf("Open http://localhost:%s in the browser", port)
 	log.Fatal(http.ListenAndServe(fmt.Sprintf(":%s", port), nil))
 
@@ -73,7 +74,7 @@ func lookOut() string {
 	port := os.Getenv("PORT")
 	if port == "" {
 		port = "8085"
-		log.Printf("Defaulting to port %s", port)
+		log.Printf("Enojoy! %s", port)
 	}
 	return port
 }
