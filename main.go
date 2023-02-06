@@ -21,11 +21,11 @@ func main() {
 	fs := http.FileServer(http.Dir("assets/"))
 	http.Handle("/static/", http.StripPrefix("/static/", fs))
 
-	tmpl := template.Must(template.ParseFiles("index.html"))
+	tmpl := template.Must(template.ParseFiles("frontend/index.html"))
 	//404 page
 
 	//onlines stores suitable routes
-	http.HandleFunc("/searchin", func(w http.ResponseWriter, r *http.Request) {
+	http.HandleFunc("/aigen", func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodPost {
 			tmpl.Execute(w, nil)
 			return

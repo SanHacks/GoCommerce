@@ -1023,7 +1023,7 @@ type MagentoOrders struct {
 	} `json:"search_criteria"`
 	TotalCount int `json:"total_count"`
 }
-type T struct {
+type WixInventory struct {
 	InventoryItem struct {
 		Id            string `json:"id"`
 		ExternalId    string `json:"externalId"`
