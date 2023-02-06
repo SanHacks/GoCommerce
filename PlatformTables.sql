@@ -21,7 +21,7 @@ CREATE TABLE IF NOT EXISTS `RonSwan` (
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
 
 CREATE TABLE IF NOT EXISTS `products` (
-    `id` int(11)  NOT NULL,
+    `id` int(11)  DEFAULT NULL,
     `sku` varchar(255)  DEFAULT NULL,
     `name` varchar(255)  DEFAULT NULL,
     `attribute_set_id` int(11)  DEFAULT NULL,
@@ -50,6 +50,7 @@ CREATE TABLE IF NOT EXISTS `products` (
     `timestamp` varchar(255)  DEFAULT NULL,
                                       primary key (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
 
 
 CREATE TABLE IF NOT EXISTS `ecwid_products` (
@@ -94,7 +95,7 @@ CREATE TABLE IF NOT EXISTS `ecwid_products` (
 
 
     CREATE TABLE IF NOT EXISTS `productVariants` (
-     `id` int(11) NOT NULL,
+     `id` int(11) DEFAULT NULL,
      `combinationNumber` int(11)  DEFAULT NULL,
      `options` text  DEFAULT NULL,
      `sku` varchar(255)  DEFAULT NULL,
@@ -130,4 +131,42 @@ CREATE TABLE IF NOT EXISTS `store_access_token` (
     PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
-
+CREATE TABLE IF NOT EXISTS `orders` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `increment_id` varchar(50) DEFAULT NULL,
+  `state` varchar(50) DEFAULT NULL,
+  `status` varchar(50) DEFAULT NULL,
+  `coupon_code` varchar(50) DEFAULT NULL,
+  `protect_code` varchar(50) DEFAULT NULL,
+  `shipping_description` varchar(255) DEFAULT NULL,
+  `is_virtual` int(11) DEFAULT NULL,
+  `store_id` int(11) DEFAULT NULL,
+  `customer_id` int(11) DEFAULT NULL,
+  `base_discount_amount` decimal(12,4) DEFAULT NULL,
+  `base_discount_canceled` decimal(12,4) DEFAULT NULL,
+  `base_discount_invoiced` decimal(12,4) DEFAULT NULL,
+  `base_discount_refunded` decimal(12,4) DEFAULT NULL,
+  `base_grand_total` decimal(12,4) DEFAULT NULL,
+  `base_discount_tax_compensation_amount` decimal(12,4) DEFAULT NULL,
+  `base_discount_tax_compensation_invoiced` decimal(12,4) DEFAULT NULL,
+  `base_discount_tax_compensation_refunded` decimal(12,4) DEFAULT NULL,
+  `base_shipping_amount` decimal(12,4) DEFAULT NULL,
+  `base_shipping_canceled` decimal(12,4) DEFAULT NULL,
+  `base_shipping_discount_amount` decimal(12,4) DEFAULT NULL,
+  `base_shipping_discount_tax_compensation_amnt` decimal(12,4) DEFAULT NULL,
+  `base_shipping_incl_tax` decimal(12,4) DEFAULT NULL,
+  `base_shipping_invoiced` decimal(12,4) DEFAULT NULL,
+  `base_shipping_refunded` decimal(12,4) DEFAULT NULL,
+  `base_shipping_tax_amount` decimal(12,4) DEFAULT NULL,
+  `base_shipping_tax_refunded` decimal(12,4) DEFAULT NULL,
+  `base_subtotal` decimal(12,4) DEFAULT NULL,
+  `base_subtotal_canceled` decimal(12,4) DEFAULT NULL,
+  `base_subtotal_incl_tax` decimal(12,4) DEFAULT NULL,
+  `base_subtotal_invoiced` decimal(12,4) DEFAULT NULL,
+  `base_subtotal_refunded` decimal(12,4) DEFAULT NULL,
+  `base_tax_amount` decimal(12,4) DEFAULT NULL,
+  `shipping_methods` varchar(255) DEFAULT NULL,
+  `base_tax_canceled` decimal(12,4) DEFAULT NULL,
+  `base_tax_invoiced` decimal(12,4) DEFAULT NULL,
+  primary key (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
