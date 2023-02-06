@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"log"
+	"time"
 )
 
 func apiResponse() string {
@@ -30,25 +31,23 @@ func apiResponse() string {
 	return "Setup: \n" + joke.Setup + " \n \n Punchline: " + joke.Punchl
 }
 
-func GeneratorResponse(Prompt string) string {
+func GeneratorResponse(Prompt string) any {
 	var image GenerateImages
 	err := json.Unmarshal([]byte(GenerateImage(Prompt)), &image)
 	if err != nil {
-		fmt.Println(err)
+		//	fmt.Println(err)
 	}
-
+	db, err := sql.Open("mysql", "root:root@tcp(127.0.0.1:8889)/goweb")
+	if err != nil {
+		panic(err.Error())
+	}
+	defer db.Close()
 	//save and account for 1 or more images
 	if len(image.Data) == 0 {
 		return "No image found"
 	} else {
 		for i := 0; i < len(image.Data); i++ {
-			fmt.Println(image.Data[i].Url)
-
-			db, err := sql.Open("mysql", "root:root@tcp(127.0.0.1:8889)/goweb")
-			if err != nil {
-				panic(err.Error())
-			}
-			defer db.Close()
+			//fmt.Println(image.Data[i].Url)
 
 			_, err = db.Exec(`INSERT INTO GenerateImages (url) VALUES (?)`, image.Data[i].Url)
 			log.Fatalln(err)
@@ -57,8 +56,8 @@ func GeneratorResponse(Prompt string) string {
 			//var fileName = "image" + string(i) + ".png"
 		}
 	}
+	return image.Data[0].Url
 
-	return "<html><img src=\"" + image.Data[0].Url + "\" alt=\"Image of a random meme\"></html>"
 }
 
 // EcwidGenerator GET PRODUCTS FROM ECWID AND MAGENTO
@@ -70,48 +69,139 @@ func EcwidGenerator() any {
 	if err != nil {
 		fmt.Println(err)
 	}
-	db, err := sql.Open("mysql", "root:root@tcp(127.0.0.1:8889)/goweb")
-	if err != nil {
+	db, connect := sql.Open("mysql", "root:root@tcp(127.0.0.1:8889)/goweb")
+	defer func(db *sql.DB) {
+		err := db.Close()
+		if err != nil {
+
+		}
+	}(db)
+	if connect != nil {
 		panic(err.Error())
 	}
-	defer db.Close()
+
 	//Insert products into database
 	for i := 0; i < len(products.Items); i++ {
-		_, err := db.Exec(`INSERT INTO ecwid_products (id, name, sku, price, quantity, weight, description, image, url) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-			products.Items[i].Id, products.Items[i].Name, products.Items[i].Sku, products.Items[i].Price, products.Items[i].Quantity, products.Items[i].Weight, products.Items[i].Description, products.Items[i].ThumbnailUrl, products.Items[i].Url)
-		fmt.Println(err)
+		//Check if the product already exists
+		//If it does, update the product
+		//If it doesn't, insert the product
+		Stuff := db.QueryRow(`SELECT sku FROM products WHERE sku = ?`, products.Items[i].Sku)
+
+		var sku string
+		// Defining t in UTC for Unix method
+		t := time.Now().UTC()
+
+		// Calling Unix method
+		currentTime := t.Unix()
+
+		FoundStuff := Stuff.Scan(&sku)
+
+		fmt.Println("FoundStuff", FoundStuff)
+
+		if FoundStuff == nil {
+			fmt.Println("Product already exists")
+
+			_, err = db.Exec(`UPDATE products SET name = ?, sku = ?, price = ?, quantity = ?, weight = ?, description = ?, updated_at = ? WHERE sku = ?`,
+				products.Items[i].Name, products.Items[i].Sku, products.Items[i].Price, products.Items[i].Enabled, products.Items[i].Weight, products.Items[i].Name, currentTime, products.Items[i].Sku)
+
+		} else {
+			_, err = db.Exec(`INSERT INTO products (name, sku, price, quantity, weight, description,  updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)`,
+				products.Items[i].Name, products.Items[i].Sku, products.Items[i].Price, products.Items[i].Enabled, products.Items[i].Weight, products.Items[i].Name, currentTime)
+			fmt.Println("Product added", products.Items[i].Name, " ", products.Items[i].Sku)
+		}
+
 	}
-	//save and account for 1 or more products
+
 	return products.Count
 }
 
+// MagentoGenerator create a struct to hold the products,
+// Get the products from the API and unmarshal them into the struct,
+// check if the product already exists,
+// if it does, update the product
+// if it doesn't, insert the product
 func MagentoGenerator() any {
-	//create a struct to hold the products
 	var products magentoProducts
-	//Get the products from the API and unmarshal them into the struct
 	err := json.Unmarshal([]byte(getMagentoProducts()), &products)
 	if err != nil {
 		fmt.Println(err)
 	}
+
+	db, err := sql.Open("mysql", "root:root@tcp(127.0.0.1:8889)/goweb")
+
+	defer db.Close()
+
 	for i := 0; i < len(products.Items); i++ {
 		fmt.Println(products.Items[i].Name)
-		db, err := sql.Open("mysql", "root:root@tcp(127.0.0.1:8889)/goweb")
-		//check of the product already exists
-		//if it does, update the product
-		//if it doesn't, insert the product
-		_, err = db.Exec(`SELECT * FROM products WHERE sku = ?`, products.Items[i].Sku)
-		if err != nil {
-			_, err = db.Exec(`UPDATE products SET name = ?, sku = ?, price = ?, quantity = ?, weight = ?, description = ?, image = ? WHERE sku = ?`,
-				products.Items[i].Name, products.Items[i].Sku, products.Items[i].Price, products.Items[i].Status, products.Items[i].Weight, products.Items[i].Name, products.Items[i].CreatedAt, products.Items[i].Sku, products.Items[i].Sku)
+		//Check if the product already exists
+		//If it does, update the product
+		//If it doesn't, insert the product
+		Stuff := db.QueryRow(`SELECT sku FROM products WHERE sku = ?`, products.Items[i].Sku)
+
+		var sku string
+		// Defining t in UTC for Unix method
+		t := time.Now().UTC()
+
+		// Calling Unix method
+		currentTime := t.Unix()
+
+		FoundStuff := Stuff.Scan(&sku)
+
+		fmt.Println("FoundStuff", FoundStuff)
+
+		if FoundStuff == nil {
+			fmt.Println("Product already exists")
+
+			_, err = db.Exec(`UPDATE products SET name = ?, sku = ?, price = ?, quantity = ?, weight = ?, description = ?, updated_at = ? WHERE sku = ?`,
+				products.Items[i].Name, products.Items[i].Sku, products.Items[i].Price, products.Items[i].Status, products.Items[i].Weight, products.Items[i].Name, currentTime, products.Items[i].Sku)
+
 		} else {
 			_, err = db.Exec(`INSERT INTO products (name, sku, price, quantity, weight, description, image,url_key ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
 				products.Items[i].Name, products.Items[i].Sku, products.Items[i].Price, products.Items[i].Price, products.Items[i].Weight, products.Items[i].Name, products.Items[i].CreatedAt, products.Items[i].Sku)
+			fmt.Println("Product added", products.Items[i].Name, " ", products.Items[i].Sku)
 		}
 
-		defer db.Close()
 	}
 	//save and account for 1 or more products
 	return products.TotalCount
+}
+
+func MagentoOrderGen() any {
+	var Order MagentoOrders
+	magentoOrders := json.Unmarshal([]byte(getMagentoOrders()), &Order)
+	if magentoOrders != nil {
+		return nil
+	}
+	//Loop Through Orders
+	for orders := 0; orders < len(Order.Items); orders++ {
+		fmt.Printf(Order.Items[orders].CustomerFirstname)
+		//Get Shipping Method
+		ShippingMethod := Order.Items[orders].ExtensionAttributes.ShippingAssignments
+		//Shipping := Order.Items[orders].ExtensionAttributes.ShippingAssignments[orders].Shipping.Method
+		//fmt.Println(Order.Items[orders].ExtensionAttributes.ShippingAssignments[orders].Shipping.Method)
+		fmt.Printf("\n")
+		//fmt.Println(removeBob(Shipping))
+		//
+		for i := 0; i < len(ShippingMethod); i++ {
+			toStrip := removeBob(ShippingMethod[i].Shipping.Method)
+			fmt.Println(toStrip)
+
+		}
+
+		//db, DatabaseConn := sql.Open("mysql", "root:root@tcp(127.0.0.1:8889)/goweb")
+		//defer db.Close()
+		//if DatabaseConn != nil {
+		//	fmt.Println(DatabaseConn)
+		//	_, _ = db.Exec(`INSERT INTO orders (store_id, customer_id, shipping_methods, status) VALUES (?, ?, ?, ?)`,
+		//		Order.Items[orders].EntityId, Order.Items[orders].CustomerId, removeBob(Shipping), Order.Items[orders].Status)
+		//}
+		//_, OrderExists := db.Exec(`SELECT * FROM orders WHERE store_id = ?`, Order.Items[orders].EntityId)
+		//if OrderExists != nil {
+		//	return nil
+		//}
+
+	}
+	return Order.TotalCount
 }
 
 func getValues() string {
@@ -145,6 +235,7 @@ func displayRonSwanson() string {
 	return hisQuote
 }
 
+// Step 1: Get Access Code
 func getAccessedCode() string {
 	var code AccessCode
 	err := json.Unmarshal([]byte(getEcwidCode()), &code)
@@ -157,6 +248,7 @@ func getAccessedCode() string {
 	return hisCode
 }
 
+// Step 2: Get Access Token from Access Code That Was Just Received and Return It
 func getAccessTokens(code string) string {
 	var token storeAccessToken
 	err := json.Unmarshal(getAccessToken(code), &token)

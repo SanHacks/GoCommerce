@@ -169,6 +169,13 @@ func AuthHandler(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
+func MagentoOrderHandler(w http.ResponseWriter, r *http.Request) {
+	_, err := fmt.Fprint(w, MagentoOrderGen())
+	if err != nil {
+		w.WriteHeader(http.StatusInternalServerError)
+	}
+}
+
 func AccessTokenHandler(w http.ResponseWriter, r *http.Request) {
 	_, err := fmt.Fprint(w, "Requested URL IS :"+r.URL.Path)
 	if err != nil {

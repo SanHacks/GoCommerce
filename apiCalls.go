@@ -71,8 +71,8 @@ func GenerateImage(PromptIn string) string {
 	method := "POST"
 
 	payload := strings.NewReader(`{
-    "prompt": "` + PromptIn + `"
-    "n": 2,
+    "prompt": "` + PromptIn + `",
+    "n": 1,
     "size": "512x512"
   }`)
 
@@ -91,7 +91,12 @@ func GenerateImage(PromptIn string) string {
 		fmt.Println(err)
 		return ""
 	}
-	defer res.Body.Close()
+	defer func(Body io.ReadCloser) {
+		err := Body.Close()
+		if err != nil {
+
+		}
+	}(res.Body)
 
 	body, err := ioutil.ReadAll(res.Body)
 	if err != nil {
@@ -120,7 +125,12 @@ func ronSwanson() string {
 		fmt.Println(err)
 		return ""
 	}
-	defer res.Body.Close()
+	defer func(Body io.ReadCloser) {
+		err := Body.Close()
+		if err != nil {
+
+		}
+	}(res.Body)
 
 	body, err := ioutil.ReadAll(res.Body)
 	if err != nil {
@@ -150,7 +160,12 @@ func getEcwidProducts() string {
 		fmt.Println(err)
 		return ""
 	}
-	defer res.Body.Close()
+	defer func(Body io.ReadCloser) {
+		err := Body.Close()
+		if err != nil {
+
+		}
+	}(res.Body)
 
 	body, err := ioutil.ReadAll(res.Body)
 	if err != nil {
@@ -161,6 +176,7 @@ func getEcwidProducts() string {
 	return string(body)
 }
 
+// GET PRODUCTS FROM MAGENTO
 func getMagentoProducts() string {
 
 	url := "https://bobgomagento.test/rest/default/V1/products?searchCriteria%5BpageSize%5D=100"
@@ -182,7 +198,12 @@ func getMagentoProducts() string {
 		fmt.Println(err)
 		return ""
 	}
-	defer res.Body.Close()
+	defer func(Body io.ReadCloser) {
+		err := Body.Close()
+		if err != nil {
+
+		}
+	}(res.Body)
 
 	body, err := ioutil.ReadAll(res.Body)
 	if err != nil {
@@ -193,6 +214,41 @@ func getMagentoProducts() string {
 	return string(body)
 }
 
+func getMagentoOrders() string {
+
+	url := "https://bobgomagento.test/rest/default/V1/orders?searchCriteria%5BpageSize%5D=100"
+	method := "GET"
+
+	client := &http.Client{}
+	req, err := http.NewRequest(method, url, nil)
+
+	if err != nil {
+		fmt.Println(err)
+		return ""
+	}
+	req.Header.Add("Accept-Encoding", "application/json")
+	req.Header.Add("Authorization", "Bearer lrdjqwvmumcihd6qoz2ws2pc9mcozuf4")
+
+	res, err := client.Do(req)
+	if err != nil {
+		fmt.Println(err)
+		return ""
+	}
+	defer func(Body io.ReadCloser) {
+		err := Body.Close()
+		if err != nil {
+
+		}
+	}(res.Body)
+
+	body, err := ioutil.ReadAll(res.Body)
+	if err != nil {
+		fmt.Println(err)
+		return ""
+	}
+	fmt.Println(string(body))
+	return string(body)
+}
 func getEcwidCode() string {
 	url := "https://my.ecwid.com/api/oauth/authorize?client_id=custom-app-82110252-1&response_type=code&scope=update_catalog%20public_storefront%20read_catalog,%20update_orders%20create_catalog%20read_store_profile%20read_orders"
 	method := "GET"
@@ -211,7 +267,12 @@ func getEcwidCode() string {
 		fmt.Println(err)
 		return ""
 	}
-	defer res.Body.Close()
+	defer func(Body io.ReadCloser) {
+		err := Body.Close()
+		if err != nil {
+
+		}
+	}(res.Body)
 
 	body, err := ioutil.ReadAll(res.Body)
 	if err != nil {
@@ -242,7 +303,12 @@ func getAccessToken(code string) []byte {
 		fmt.Println(err)
 		return []byte("")
 	}
-	defer res.Body.Close()
+	defer func(Body io.ReadCloser) {
+		err := Body.Close()
+		if err != nil {
+
+		}
+	}(res.Body)
 
 	body, err := ioutil.ReadAll(res.Body)
 	if err != nil {
