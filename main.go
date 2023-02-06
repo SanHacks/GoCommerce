@@ -72,10 +72,11 @@ func main() {
 		var platformId = details.QueryIn
 		//Log entry of all the search queries
 		log.Println("Search Query: ", details.QueryIn)
+		//get products from the platform
 
+		//getAllProducts := GetProducts(platformId)
 		//Check For Platform ID and pull products from the platform
 		if platformId == "Ecwid" {
-
 			//fmt.Println(EcwidGenerator())
 			var ecwidURL = EcwidGenerator()
 			if ecwidURL != "" {
@@ -91,12 +92,13 @@ func main() {
 			WoocommerceGenerator()
 		} else if platformId == "shopify" {
 			ShopifyGenerator()
-		} else if platformId == "magento" {
+		} else if platformId == "Magento" {
 			var MagentoData = MagentoGenerator()
 			if MagentoData != "" {
 				//log count and store id
 				fmt.Println("Store ID: ", MagentoData)
 			}
+
 			platform.Execute(w, struct {
 				Success     bool
 				ChannelData any

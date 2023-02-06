@@ -105,8 +105,10 @@ func EcwidGenerator() any {
 				products.Items[i].Name, products.Items[i].Sku, products.Items[i].Price, products.Items[i].Enabled, products.Items[i].Weight, products.Items[i].Name, currentTime, products.Items[i].Sku)
 
 		} else {
-			_, err = db.Exec(`INSERT INTO products (name, sku, price, quantity, weight, description,  updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)`,
-				products.Items[i].Name, products.Items[i].Sku, products.Items[i].Price, products.Items[i].Enabled, products.Items[i].Weight, products.Items[i].Name, currentTime)
+			channelID := "Ecwid"
+
+			_, err = db.Exec(`INSERT INTO products (name, sku, price, quantity, weight, description,  updated_at,channel) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+				products.Items[i].Name, products.Items[i].Sku, products.Items[i].Price, products.Items[i].Enabled, products.Items[i].Weight, products.Items[i].Name, currentTime, channelID)
 			fmt.Println("Product added", products.Items[i].Name, " ", products.Items[i].Sku)
 		}
 
@@ -156,8 +158,9 @@ func MagentoGenerator() any {
 				products.Items[i].Name, products.Items[i].Sku, products.Items[i].Price, products.Items[i].Status, products.Items[i].Weight, products.Items[i].Name, currentTime, products.Items[i].Sku)
 
 		} else {
-			_, err = db.Exec(`INSERT INTO products (name, sku, price, quantity, weight, description, image,url_key ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-				products.Items[i].Name, products.Items[i].Sku, products.Items[i].Price, products.Items[i].Price, products.Items[i].Weight, products.Items[i].Name, products.Items[i].CreatedAt, products.Items[i].Sku)
+			MagentoID := "Magento"
+			_, err = db.Exec(`INSERT INTO products (name, sku, price, quantity, weight, description, image,url_key,channel ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+				products.Items[i].Name, products.Items[i].Sku, products.Items[i].Price, products.Items[i].Price, products.Items[i].Weight, products.Items[i].Name, products.Items[i].CreatedAt, products.Items[i].Sku, MagentoID)
 			fmt.Println("Product added", products.Items[i].Name, " ", products.Items[i].Sku)
 		}
 
