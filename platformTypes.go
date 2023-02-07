@@ -1043,3 +1043,8 @@ type WixInventory struct {
 		NumericId   string    `json:"numericId"`
 	} `json:"inventoryItem"`
 }
+
+type Products struct {
+	Time    time.Time
+	QueryIn string
+}
