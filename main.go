@@ -136,7 +136,7 @@ func lookOut() string {
 	port := os.Getenv("PORT")
 	if port == "" {
 		port = "8085"
-		log.Printf("Enojoy! %s", port)
+		log.Printf("Enojy! %s", port)
 	}
 	return port
 }
