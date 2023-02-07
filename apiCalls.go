@@ -179,7 +179,7 @@ func getEcwidProducts() string {
 // GET PRODUCTS FROM MAGENTO
 func getMagentoProducts() string {
 
-	url := "https://bobgomagento.test/rest/default/V1/products?searchCriteria%5BpageSize%5D=100"
+	url := "https://bobgomagento.test/rest/default/V1/products?searchCriteria%5BpageSize%5D=1000"
 	method := "GET"
 
 	client := &http.Client{}
@@ -216,7 +216,7 @@ func getMagentoProducts() string {
 
 func getMagentoOrders() string {
 
-	url := "https://bobgomagento.test/rest/default/V1/orders?searchCriteria%5BpageSize%5D=100"
+	url := "https://bobgomagento.test/rest/default/V1/orders?searchCriteria%5BpageSize%5D=1000"
 	method := "GET"
 
 	client := &http.Client{}

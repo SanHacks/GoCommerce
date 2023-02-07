@@ -101,15 +101,15 @@ func EcwidGenerator() any {
 		if FoundStuff == nil {
 			fmt.Println("Product already exists")
 
-			_, err = db.Exec(`UPDATE products SET name = ?, sku = ?, price = ?, quantity = ?, weight = ?, description = ?, updated_at = ? WHERE sku = ?`,
-				products.Items[i].Name, products.Items[i].Sku, products.Items[i].Price, products.Items[i].Enabled, products.Items[i].Weight, products.Items[i].Name, currentTime, products.Items[i].Sku)
+			_, err = db.Exec(`UPDATE products SET name = ?, sku = ?, price = ?, quantity = ?, weight = ?, description = ?, updated_at = ?, image = WHERE sku = ?`,
+				products.Items[i].Name, products.Items[i].Sku, products.Items[i].Price, products.Items[i].Enabled, products.Items[i].Weight, products.Items[i].Name, currentTime, products.Items[i].Sku, products.Items[i].ImageUrl)
 
 		} else {
 			channelID := "Ecwid"
 
-			_, err = db.Exec(`INSERT INTO products (name, sku, price, quantity, weight, description,  updated_at,channel) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-				products.Items[i].Name, products.Items[i].Sku, products.Items[i].Price, products.Items[i].Enabled, products.Items[i].Weight, products.Items[i].Name, currentTime, channelID)
-			fmt.Println("Product added", products.Items[i].Name, " ", products.Items[i].Sku)
+			_, err = db.Exec(`INSERT INTO products (name, sku, price, quantity, weight, description,  updated_at,	channel, image) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+				products.Items[i].Name, products.Items[i].Sku, products.Items[i].Price, products.Items[i].Enabled, products.Items[i].Weight, products.Items[i].Name, currentTime, channelID, products.Items[i].ImageUrl)
+			fmt.Println("Product added", products.Items[i].Name, " ", products.Items[i].Sku, " ", products.Items[i].Price, " ", products.Items[i].Enabled, " ", products.Items[i].Weight, " ", products.Items[i].Name, " ", currentTime, " ", channelID, " ", products.Items[i].ImageUrl)
 		}
 
 	}
@@ -242,28 +242,14 @@ func MagentoOrderGen() any {
 		fmt.Printf(Order.Items[orders].CustomerFirstname)
 		//Get Shipping Method
 		ShippingMethod := Order.Items[orders].ExtensionAttributes.ShippingAssignments
-		//Shipping := Order.Items[orders].ExtensionAttributes.ShippingAssignments[orders].Shipping.Method
-		//fmt.Println(Order.Items[orders].ExtensionAttributes.ShippingAssignments[orders].Shipping.Method)
+
 		fmt.Printf("\n")
-		//fmt.Println(removeBob(Shipping))
-		//
+
 		for i := 0; i < len(ShippingMethod); i++ {
 			toStrip := removeBob(ShippingMethod[i].Shipping.Method)
 			fmt.Println(toStrip)
 
 		}
-
-		//db, DatabaseConn := sql.Open("mysql", "root:root@tcp(127.0.0.1:8889)/goweb")
-		//defer db.Close()
-		//if DatabaseConn != nil {
-		//	fmt.Println(DatabaseConn)
-		//	_, _ = db.Exec(`INSERT INTO orders (store_id, customer_id, shipping_methods, status) VALUES (?, ?, ?, ?)`,
-		//		Order.Items[orders].EntityId, Order.Items[orders].CustomerId, removeBob(Shipping), Order.Items[orders].Status)
-		//}
-		//_, OrderExists := db.Exec(`SELECT * FROM orders WHERE store_id = ?`, Order.Items[orders].EntityId)
-		//if OrderExists != nil {
-		//	return nil
-		//}
 
 	}
 	return Order.TotalCount
