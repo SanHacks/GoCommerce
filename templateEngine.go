@@ -76,8 +76,7 @@ func templateHandler(tmpl *template.Template, platform *template.Template, produ
 			//fmt.Println(EcwidGenerator())
 			var ecwidURL = EcwidGenerator()
 			if ecwidURL != "" {
-				//log count and store id
-				fmt.Println("Store ID: ", ecwidURL)
+				log.Printf("Product Count: %s", ecwidURL)
 			}
 			platform.Execute(w, struct {
 				Success     bool
@@ -92,15 +91,26 @@ func templateHandler(tmpl *template.Template, platform *template.Template, produ
 			var MagentoData = MagentoGenerator()
 			if MagentoData != "" {
 				//log count and store id
-				fmt.Println("Store ID: ", MagentoData)
+				log.Printf("Product Count: %s", MagentoData)
 			}
 
 			platform.Execute(w, struct {
 				Success     bool
 				ChannelData any
 			}{Success: true, ChannelData: MagentoData})
-		} else if platformId == "wix" {
-			WoocommerceGenerator()
+
+		} else if platformId == "Wix" {
+			var wixData = WixGenerator()
+			if wixData != "" {
+				//log count and store id
+				log.Printf("Product Count: %s", wixData)
+			}
+
+			platform.Execute(w, struct {
+				Success     bool
+				ChannelData any
+			}{Success: true, ChannelData: wixData})
+
 		} else {
 			log.Println("No Platform Selected")
 		}
