@@ -19,9 +19,9 @@ func main() {
 	http.Handle("/static/", http.StripPrefix("/static/", fs))
 
 	//TEMPLATES FOR THE FRONTEND
-	tmpl, platform, products := templates()
+	tmpl, platform, products, inventory := templates()
 
-	templateHandler(tmpl, platform, products)
+	templateHandler(tmpl, platform, products, inventory)
 
 	http.Handle("/", router)
 	port := lookOut()

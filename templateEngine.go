@@ -1,6 +1,7 @@
 package main
 
 import (
+	"database/sql"
 	"encoding/json"
 	"fmt"
 	"html/template"
@@ -9,15 +10,16 @@ import (
 	"time"
 )
 
-func templates() (*template.Template, *template.Template, *template.Template) {
+func templates() (*template.Template, *template.Template, *template.Template, *template.Template) {
 	tmpl := template.Must(template.ParseFiles("frontend/index.html"))
 	platform := template.Must(template.ParseFiles("frontend/channels.html"))
 	products := template.Must(template.ParseFiles("frontend/products.html"))
-	return tmpl, platform, products
+	inventory := template.Must(template.ParseFiles("frontend/inventory.html"))
+	return tmpl, platform, products, inventory
 }
 
 // Execute the templates functions and push the data to the to templates
-func templateHandler(tmpl *template.Template, platform *template.Template, products *template.Template) {
+func templateHandler(tmpl *template.Template, platform *template.Template, products *template.Template, inventory *template.Template) {
 	//AIGEN HOMEPAGE ROUTER
 	http.HandleFunc("/aigen", func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodPost {
@@ -163,5 +165,53 @@ func templateHandler(tmpl *template.Template, platform *template.Template, produ
 				ChannelData any
 			}{Success: true, ChannelData: MagentoData})
 		}
+	})
+
+	http.HandleFunc("/inventory", func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodPost {
+
+			db, _ := sql.Open("mysql", "root:root@tcp(127.0.0.1:8889)/goweb")
+
+			productsData, _ := db.Query("SELECT id, name, price, channel, quantity, sku, description FROM products") // WHERE id = ?", id)
+			var id int
+			var name string
+			var price int
+			var channel string
+			var sku string
+			var quantity int
+			var description string
+			for productsData.Next() {
+
+				productData := productsData.Scan(&id, &name, &price, &channel, &quantity, &sku, &description)
+				if productData != nil {
+					panic(productData.Error())
+				}
+				fmt.Println(id)
+				fmt.Println(name)
+				fmt.Println(price)
+				fmt.Println(channel)
+				fmt.Println(sku)
+				fmt.Println(quantity)
+				fmt.Println(description)
+			}
+			//execute data to template/HTML image , name, price, channel, quantity, sku, description
+			inventory.Execute(w, struct {
+				Data any
+			}{Data: productsData})
+			return
+		}
+
+		details := Products{
+			Time:    time.Time{},
+			QueryIn: r.FormValue("channel"),
+		}
+
+		// do something with details
+		_ = details
+		//generateImage from submitted form query
+		//var productId = details.QueryIn
+		//Log entry of all the search queries
+		log.Println("Search Query: ", details.QueryIn)
+
 	})
 }
