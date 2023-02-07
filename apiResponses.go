@@ -117,6 +117,63 @@ func EcwidGenerator() any {
 	return products.Count
 }
 
+// WixGenerator :Get products from Wix and insert them into the database
+// Get the products from the API and unmarshal them into the struct
+// check if the product already exists
+// if it does, update the product
+// if it doesn't, insert the product
+func WixGenerator() any {
+	var products wixProducts
+	err := json.Unmarshal([]byte(getWixInventory()), &products)
+	if err != nil {
+		fmt.Println(err)
+	}
+	//Insert products into database
+	db, err := sql.Open("mysql", "root:root@tcp(127.0.0.1:8889)/goweb")
+	defer func(db *sql.DB) {
+		err := db.Close()
+		if err != nil {
+
+		}
+	}(db)
+
+	for i := 0; i < len(products.Products); i++ {
+		//Check if the product already exists
+		//If it does, update the product
+		//If it doesn't, insert the product
+		Stuff := db.QueryRow(`SELECT sku FROM products WHERE sku = ?`, products.Products[i].Sku)
+
+		var sku string
+		// Defining t in UTC for Unix method
+		t := time.Now().UTC()
+
+		// Calling Unix method
+		currentTime := t.Unix()
+
+		FoundStuff := Stuff.Scan(&sku)
+
+		fmt.Println("FoundStuff", FoundStuff)
+
+		if FoundStuff == nil {
+			fmt.Println("Product already exists")
+
+			_, err = db.Exec(`UPDATE products SET name = ?, sku = ?, price = ?, quantity = ?, weight = ?, description = ?, updated_at = ?, image = ? WHERE sku = ?`,
+				products.Products[i].Name, products.Products[i].Sku, products.Products[i].Price.Price, len(products.Products[i].ProductOptions), products.Products[i].Weight,
+				products.Products[i].Description, currentTime, products.Products[i].Media.MainMedia.Image.Url, products.Products[i].Sku)
+		} else {
+			channelID := "Wix"
+
+			_, err = db.Exec(`INSERT INTO products (name, sku, price, quantity, weight, description,  updated_at,channel, image) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+				products.Products[i].Name, products.Products[i].Sku, products.Products[i].Price.Price, len(products.Products[i].ProductOptions), products.Products[i].Weight,
+				products.Products[i].Description, currentTime, channelID, products.Products[i].Media.MainMedia.Image.Url)
+			fmt.Println("Product added", products.Products[i].Name, " ", products.Products[i].Sku)
+		}
+
+	}
+
+	return products.TotalResults
+}
+
 // MagentoGenerator create a struct to hold the products,
 // Get the products from the API and unmarshal them into the struct,
 // check if the product already exists,
@@ -131,7 +188,12 @@ func MagentoGenerator() any {
 
 	db, err := sql.Open("mysql", "root:root@tcp(127.0.0.1:8889)/goweb")
 
-	defer db.Close()
+	defer func(db *sql.DB) {
+		err := db.Close()
+		if err != nil {
+
+		}
+	}(db)
 
 	for i := 0; i < len(products.Items); i++ {
 		fmt.Println(products.Items[i].Name)

@@ -401,6 +401,189 @@ type ecwidProducts struct {
 		OutOfStockVisibilityBehaviour string `json:"outOfStockVisibilityBehaviour"`
 	} `json:"items"`
 }
+type wixInventory struct {
+	InventoryItems []struct {
+		Id            string `json:"id"`
+		ExternalId    string `json:"externalId"`
+		ProductId     string `json:"productId"`
+		TrackQuantity bool   `json:"trackQuantity"`
+		Variants      []struct {
+			VariantId            string `json:"variantId"`
+			InStock              bool   `json:"inStock"`
+			AvailableForPreorder bool   `json:"availableForPreorder"`
+		} `json:"variants"`
+		LastUpdated  time.Time `json:"lastUpdated"`
+		NumericId    string    `json:"numericId"`
+		PreorderInfo struct {
+			Enabled bool `json:"enabled"`
+		} `json:"preorderInfo"`
+	} `json:"inventoryItems"`
+	Metadata struct {
+		Items  int `json:"items"`
+		Offset int `json:"offset"`
+	} `json:"metadata"`
+	TotalResults int `json:"totalResults"`
+}
+type wixProducts struct {
+	Products []struct {
+		Id          string  `json:"id"`
+		Name        string  `json:"name"`
+		Slug        string  `json:"slug"`
+		Visible     bool    `json:"visible"`
+		ProductType string  `json:"productType"`
+		Description string  `json:"description"`
+		Sku         string  `json:"sku"`
+		Weight      float64 `json:"weight"`
+		WeightRange struct {
+			MinValue float64 `json:"minValue"`
+			MaxValue float64 `json:"maxValue"`
+		} `json:"weightRange"`
+		Stock struct {
+			TrackInventory  bool   `json:"trackInventory"`
+			InStock         bool   `json:"inStock"`
+			InventoryStatus string `json:"inventoryStatus"`
+		} `json:"stock"`
+		Price struct {
+			Currency        string  `json:"currency"`
+			Price           float64 `json:"price"`
+			DiscountedPrice float64 `json:"discountedPrice"`
+			Formatted       struct {
+				Price           string `json:"price"`
+				DiscountedPrice string `json:"discountedPrice"`
+			} `json:"formatted"`
+		} `json:"price"`
+		PriceData struct {
+			Currency        string  `json:"currency"`
+			Price           float64 `json:"price"`
+			DiscountedPrice float64 `json:"discountedPrice"`
+			Formatted       struct {
+				Price           string `json:"price"`
+				DiscountedPrice string `json:"discountedPrice"`
+			} `json:"formatted"`
+		} `json:"priceData"`
+		ConvertedPriceData struct {
+			Currency        string  `json:"currency"`
+			Price           float64 `json:"price"`
+			DiscountedPrice float64 `json:"discountedPrice"`
+			Formatted       struct {
+				Price           string `json:"price"`
+				DiscountedPrice string `json:"discountedPrice"`
+			} `json:"formatted"`
+		} `json:"convertedPriceData"`
+		PriceRange struct {
+			MinValue float64 `json:"minValue"`
+			MaxValue float64 `json:"maxValue"`
+		} `json:"priceRange"`
+		CostRange struct {
+			MinValue float64 `json:"minValue"`
+			MaxValue float64 `json:"maxValue"`
+		} `json:"costRange"`
+		AdditionalInfoSections []struct {
+			Title       string `json:"title"`
+			Description string `json:"description"`
+		} `json:"additionalInfoSections"`
+		Ribbons []struct {
+			Text string `json:"text"`
+		} `json:"ribbons"`
+		Media struct {
+			MainMedia struct {
+				Thumbnail struct {
+					Url    string `json:"url"`
+					Width  int    `json:"width"`
+					Height int    `json:"height"`
+				} `json:"thumbnail"`
+				MediaType string `json:"mediaType"`
+				Title     string `json:"title"`
+				Image     struct {
+					Url    string `json:"url"`
+					Width  int    `json:"width"`
+					Height int    `json:"height"`
+				} `json:"image"`
+				Id string `json:"id"`
+			} `json:"mainMedia"`
+			Items []struct {
+				Thumbnail struct {
+					Url    string `json:"url"`
+					Width  int    `json:"width"`
+					Height int    `json:"height"`
+				} `json:"thumbnail"`
+				MediaType string `json:"mediaType"`
+				Title     string `json:"title"`
+				Image     struct {
+					Url    string `json:"url"`
+					Width  int    `json:"width"`
+					Height int    `json:"height"`
+				} `json:"image"`
+				Id string `json:"id"`
+			} `json:"items"`
+		} `json:"media"`
+		CustomTextFields []interface{} `json:"customTextFields"`
+		ManageVariants   bool          `json:"manageVariants"`
+		ProductOptions   []struct {
+			OptionType string `json:"optionType"`
+			Name       string `json:"name"`
+			Choices    []struct {
+				Value       string `json:"value"`
+				Description string `json:"description"`
+				Media       struct {
+					MainMedia struct {
+						Thumbnail struct {
+							Url    string `json:"url"`
+							Width  int    `json:"width"`
+							Height int    `json:"height"`
+						} `json:"thumbnail"`
+						MediaType string `json:"mediaType"`
+						Title     string `json:"title"`
+						Image     struct {
+							Url    string `json:"url"`
+							Width  int    `json:"width"`
+							Height int    `json:"height"`
+						} `json:"image"`
+						Id string `json:"id"`
+					} `json:"mainMedia,omitempty"`
+					Items []struct {
+						Thumbnail struct {
+							Url    string `json:"url"`
+							Width  int    `json:"width"`
+							Height int    `json:"height"`
+						} `json:"thumbnail"`
+						MediaType string `json:"mediaType"`
+						Title     string `json:"title"`
+						Image     struct {
+							Url    string `json:"url"`
+							Width  int    `json:"width"`
+							Height int    `json:"height"`
+						} `json:"image"`
+						Id string `json:"id"`
+					} `json:"items"`
+				} `json:"media,omitempty"`
+				InStock bool `json:"inStock"`
+				Visible bool `json:"visible"`
+			} `json:"choices"`
+		} `json:"productOptions"`
+		ProductPageUrl struct {
+			Base string `json:"base"`
+			Path string `json:"path"`
+		} `json:"productPageUrl"`
+		NumericId       string `json:"numericId"`
+		InventoryItemId string `json:"inventoryItemId"`
+		Discount        struct {
+			Type  string  `json:"type"`
+			Value float64 `json:"value"`
+		} `json:"discount"`
+		CollectionIds   []string      `json:"collectionIds"`
+		Variants        []interface{} `json:"variants"`
+		LastUpdated     time.Time     `json:"lastUpdated"`
+		CreatedDate     time.Time     `json:"createdDate"`
+		Ribbon          string        `json:"ribbon"`
+		ExportProductId string        `json:"exportProductId"`
+	} `json:"products"`
+	Metadata struct {
+		Items  int `json:"items"`
+		Offset int `json:"offset"`
+	} `json:"metadata"`
+	TotalResults int `json:"totalResults"`
+}
 
 type magentoProducts struct {
 	Items []struct {

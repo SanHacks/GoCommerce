@@ -5,6 +5,26 @@
     <title>Title</title>
 </head>
 <body>
+{{if .Success}}
+<h1>Channel has been successfully synced</h1>
+{{end}}
+{{if .Error}}
+<h1>Channel has not been synced</h1>
+{{end}}
+<div class="d-grid gap-2">
+    <form method="POST">
+        <input type="submit" class="btn btn-lg" value="Ecwid" name="channel" style="background-image:linear-gradient(90deg, rgba(36,155,93,0.57) 0%, #5fb913 100%, rgba(62,124,72,0.41) 100%); width: 100%">
+    </form>
+    <form method="POST">
+        <input type="submit" class="btn btn-lg" value="Magento" name="channel" style="background-image:linear-gradient(90deg, rgba(36,155,93,0.57) 0%, #5fb913 100%, rgba(62,124,72,0.41) 100%); width: 100%">
+    </form>
+    <form method="POST">
+        <input type="submit" class="btn btn-lg" value="Wix" name="channel" style="background-image:linear-gradient(90deg, rgba(36,155,93,0.57) 0%, #5fb913 100%, rgba(62,124,72,0.41) 100%); width: 100%">
+    </form>
+    <!--  <form method="POST">
+        <input type="submit" class="btn btn-lg" value="Shopify" name="channel" style="background-image:linear-gradient(90deg, rgba(36,155,93,0.57) 0%, #5fb913 100%, rgba(62,124,72,0.41) 100%); width: 100%">
+     </form>-->
 
+</div>
 </body>
 </html>

@@ -162,6 +162,13 @@ func webhookHandler(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
+func wixHandler(w http.ResponseWriter, r *http.Request) {
+	_, err := fmt.Fprint(w, WixGenerator())
+	if err != nil {
+		w.WriteHeader(http.StatusInternalServerError)
+	}
+}
+
 func AuthHandler(w http.ResponseWriter, r *http.Request) {
 	_, err := fmt.Fprint(w, getAccessedCode())
 	if err != nil {

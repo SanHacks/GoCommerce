@@ -249,6 +249,41 @@ func getMagentoOrders() string {
 	fmt.Println(string(body))
 	return string(body)
 }
+
+func getWixInventory() string {
+	url := "https://www.wixapis.com/stores/v1/products/query"
+	method := "POST"
+
+	payload := strings.NewReader(`{}`)
+
+	client := &http.Client{}
+	req, err := http.NewRequest(method, url, payload)
+
+	if err != nil {
+		fmt.Println(err)
+		return ""
+	}
+	req.Header.Add("Content-Type", "application/json")
+	req.Header.Add("Authorization", "bCJC0YhUIfiQRaiHGDxLNZbLJp25wXEVFFY33Rp4-WE.eyJpbnN0YW5jZUlkIjoiZGU3ZTQ1Y2QtNjNhYi00MWFhLWE1ODgtMTRlYTJmYjBkZmNiIiwiYXBwRGVmSWQiOiIyMmJlZjM0NS0zYzViLTRjMTgtYjc4Mi03NGQ0MDg1MTEyZmYiLCJtZXRhU2l0ZUlkIjoiZGU3ZTQ1Y2QtNjNhYi00MWFhLWE1ODgtMTRlYTJmYjBkZmNiIiwic2lnbkRhdGUiOiIyMDIzLTAyLTA3VDE4OjUxOjA3LjY1M1oiLCJ1aWQiOiJmMjY2OTdmMC0zYjBiLTQ2Y2EtYThkYi1lMDkwODM2ZGE5NTAiLCJwZXJtaXNzaW9ucyI6Ik9XTkVSIiwiZGVtb01vZGUiOmZhbHNlLCJzaXRlT3duZXJJZCI6ImYyNjY5N2YwLTNiMGItNDZjYS1hOGRiLWUwOTA4MzZkYTk1MCIsInNpdGVNZW1iZXJJZCI6ImYyNjY5N2YwLTNiMGItNDZjYS1hOGRiLWUwOTA4MzZkYTk1MCIsImV4cGlyYXRpb25EYXRlIjoiMjAyMy0wMi0wN1QyMjo1MTowNy42NTNaIiwibG9naW5BY2NvdW50SWQiOiJmMjY2OTdmMC0zYjBiLTQ2Y2EtYThkYi1lMDkwODM2ZGE5NTAifQ")
+	req.Header.Add("Cookie", "XSRF-TOKEN=1675796066|GdCAx78xhYpk")
+
+	res, err := client.Do(req)
+	if err != nil {
+		fmt.Println(err)
+		return ""
+	}
+	defer res.Body.Close()
+
+	body, err := ioutil.ReadAll(res.Body)
+	if err != nil {
+		fmt.Println(err)
+		return ""
+	}
+	fmt.Println(string(body))
+
+	return string(body)
+}
+
 func getEcwidCode() string {
 	url := "https://my.ecwid.com/api/oauth/authorize?client_id=custom-app-82110252-1&response_type=code&scope=update_catalog%20public_storefront%20read_catalog,%20update_orders%20create_catalog%20read_store_profile%20read_orders"
 	method := "GET"

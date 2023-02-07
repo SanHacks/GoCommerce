@@ -20,4 +20,6 @@ func platfomrRouter(router *mux.Router) {
 	router.HandleFunc("/tokenhandler", AccessTokenHandler).Methods("POST")
 	router.HandleFunc("/api/magento", magentoHandler)
 	router.HandleFunc("/api/magento/orders", MagentoOrderHandler)
+	//wix
+	router.HandleFunc("/api/wix", wixHandler)
 }
