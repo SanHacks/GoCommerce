@@ -172,6 +172,12 @@
 
   <section class="py-5 text-center container">
     <div class="row py-lg-5">
+      {{if .Success}}
+      <h1>Channel has been successfully synced</h1>
+      {{end}}
+      {{if .Error}}
+        <h1>Channel has not been synced</h1>
+        {{end}}
 
       <div class="col-lg-6 col-md-8 mx-auto">
         <h1 class="fw-light">Choose your channel</h1>
@@ -199,8 +205,6 @@
 
         </div>
 
-      </div>
-    </div>
   </section>
 
   <div class="album py-5 bg-light">

@@ -16,6 +16,7 @@ func templates() (*template.Template, *template.Template, *template.Template) {
 	return tmpl, platform, products
 }
 
+// Execute the templates functions and push the data to the to templates
 func templateHandler(tmpl *template.Template, platform *template.Template, products *template.Template) {
 	//AIGEN HOMEPAGE ROUTER
 	http.HandleFunc("/aigen", func(w http.ResponseWriter, r *http.Request) {
@@ -121,7 +122,7 @@ func templateHandler(tmpl *template.Template, platform *template.Template, produ
 
 		details := Products{
 			Time:    time.Time{},
-			QueryIn: r.FormValue("product"),
+			QueryIn: r.FormValue("channel"),
 		}
 		// do something with details
 		_ = details

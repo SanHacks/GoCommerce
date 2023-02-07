@@ -447,26 +447,23 @@
                  Rules
                 </a>
               </li>
-
-
-              <li class="nav-item">
-                <a class="nav-link" href="powersearch.php"><i class="fa-solid fa-search"></i>
-                  <span data-feather="file-text" class="align-text-bottom"></span>
-                  Power Search
-                </a>
-              </li>
-
-
-
             </ul>
           </div>
         </nav>
       </div>
   </div>
 
+
   <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+    {{if .Success}}
+    <div class="alert alert-success" role="alert">
+      Channel successfully synced with, {{.ChannelData}} Products
+    </div>
+    {{else}}
+<!--    <h1>Channel has not been synced</h1>-->
+    {{end}}
     <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
-      <h1 class="h2">Send Whatsapp Message</h1>
+      <h1 class="h2">Channels</h1>
       <div class="btn-toolbar mb-2 mb-md-0">
         <div class="btn-group me-2">
           <button type="button" class="btn btn-sm btn-outline-secondary">Share</button>
@@ -479,40 +476,32 @@
       </div>
     </div>
     <div class="card-body">
-      <form action="sendMedia.php" method="post">
-        <!--mark box to chose to sent to bulk or single-->
-        <!--                    <div class="form-check form-switch">
-                                <input class="form-check input" type="checkbox" id="flexSwitchCheckDefault" name="bulk">
-                                <label class="form-check label" for="flexSwitchCheckDefault">Bulk</label>
-                            </div>-->
-        <div class="form-group mb-3">
-          <label for="number">Number</label>
-          <input type="text" class="form-control" id="number" name="number" placeholder="Enter number">
-        </div>
-        <!-- Media Url field  -->
-        <div class="form-group row">
-          <label for="mediaUrl" class="col-sm-2 col-form-label">Media Url</label>
-          <div class="col-sm-10">
-            <input type="text" class="form-control" id="mediaUrl" name="mediaUrl" placeholder="Media Url">
-          </div>
-        </div>
+      <div class="d-grid gap-2">
+        <form method="POST">
+          <input type="submit" class="btn btn-lg" value="Ecwid" name="channel" style="width: 100%">
+        </form>
+        <form method="POST">
+          <input type="submit" class="btn btn-lg" value="Magento" name="channel" style="background-image:linear-gradient(90deg, rgba(36,155,93,0.57) 0%, #5fb913 100%, rgba(62,124,72,0.41) 100%); width: 100%">
+        </form>
+        <form method="POST">
+          <input type="submit" class="btn btn-lg" value="Wix" name="channel" style="background-image:linear-gradient(90deg, rgba(36,155,93,0.57) 0%, #5fb913 100%, rgba(62,124,72,0.41) 100%); width: 100%">
+        </form>
+          <form method="POST">
+            <input type="submit" class="btn btn-lg" value="Shopify" name="channel" style="width: 100%">
+         </form>
 
-        <div class="form-group row">
-          <label for="message" class="col-sm-2 col-form-label">Message</label>
-          <div class="col-sm-10">
-            <textarea class="form-control" id="message" name="message" rows="3"></textarea>
-          </div>
-        </div>
-
-        <div class="form-group row">
-          <div class="col-sm-10">
-            <button type="submit" class="btn btn-primary">Send Message</button>
-          </div>
-        </div>
-      </form>
+      </div>
     </div>
     <!--- Main Content -->
   </main>
 </div>
+
+<footer class="text-muted py-5">
+  <div class="container">
+    <p class="float-end mb-1">
+      <a href="#">Back to top</a>
+    </p>
+    <p class="mb-1">Gundo &copy;</p></div>
+</footer>
 </body>
 </html>
