@@ -101,7 +101,7 @@ func EcwidGenerator() any {
 		if FoundStuff == nil {
 			fmt.Println("Product already exists")
 
-			_, err = db.Exec(`UPDATE products SET name = ?, sku = ?, price = ?, quantity = ?, weight = ?, description = ?, updated_at = ?, image = WHERE sku = ?`,
+			_, err = db.Exec(`UPDATE products SET name = ?, sku = ?, price = ?, quantity = ?, weight = ?, description = ?, updated_at = ?, image = ? WHERE sku = ?`,
 				products.Items[i].Name, products.Items[i].Sku, products.Items[i].Price, products.Items[i].Enabled, products.Items[i].Weight, products.Items[i].Name, currentTime, products.Items[i].Sku, products.Items[i].ImageUrl)
 
 		} else {

@@ -264,7 +264,13 @@ func getWixInventory() string {
 		return ""
 	}
 	req.Header.Add("Content-Type", "application/json")
-	req.Header.Add("Authorization", "bCJC0YhUIfiQRaiHGDxLNZbLJp25wXEVFFY33Rp4-WE.eyJpbnN0YW5jZUlkIjoiZGU3ZTQ1Y2QtNjNhYi00MWFhLWE1ODgtMTRlYTJmYjBkZmNiIiwiYXBwRGVmSWQiOiIyMmJlZjM0NS0zYzViLTRjMTgtYjc4Mi03NGQ0MDg1MTEyZmYiLCJtZXRhU2l0ZUlkIjoiZGU3ZTQ1Y2QtNjNhYi00MWFhLWE1ODgtMTRlYTJmYjBkZmNiIiwic2lnbkRhdGUiOiIyMDIzLTAyLTA3VDE4OjUxOjA3LjY1M1oiLCJ1aWQiOiJmMjY2OTdmMC0zYjBiLTQ2Y2EtYThkYi1lMDkwODM2ZGE5NTAiLCJwZXJtaXNzaW9ucyI6Ik9XTkVSIiwiZGVtb01vZGUiOmZhbHNlLCJzaXRlT3duZXJJZCI6ImYyNjY5N2YwLTNiMGItNDZjYS1hOGRiLWUwOTA4MzZkYTk1MCIsInNpdGVNZW1iZXJJZCI6ImYyNjY5N2YwLTNiMGItNDZjYS1hOGRiLWUwOTA4MzZkYTk1MCIsImV4cGlyYXRpb25EYXRlIjoiMjAyMy0wMi0wN1QyMjo1MTowNy42NTNaIiwibG9naW5BY2NvdW50SWQiOiJmMjY2OTdmMC0zYjBiLTQ2Y2EtYThkYi1lMDkwODM2ZGE5NTAifQ")
+	req.Header.Add("Authorization", "bCJC0YhUIfiQRaiHGDxLNZbLJp25wXEVFFY33Rp4-WE.eyJpbnN0YW5jZUlkIjoiZGU3ZTQ1"+
+		"Y2QtNjNhYi00MWFhLWE1ODgtMTRlYTJmYjBkZmNiIiwiYXBwRGVmSWQiOiIyMmJlZjM0NS0zYzViLTRjMTgtYjc4Mi03NGQ0MDg1MTEyZmYiLCJ"+
+		"tZXRhU2l0ZUlkIjoiZGU3ZTQ1Y2QtNjNhYi00MWFhLWE1ODgtMTRlYTJmYjBkZmNiIiwic2lnbkRhdGUiOiIyMDIzLTAyLTA3VDE4OjUxOjA3Lj"+
+		"Y1M1oiLCJ1aWQiOiJmMjY2OTdmMC0zYjBiLTQ2Y2EtYThkYi1lMDkwODM2ZGE5NTAiLCJwZXJtaXNzaW9ucyI6Ik9XTkVSIiwiZGVtb01vZGUiO"+
+		"mZhbHNlLCJzaXRlT3duZXJJZCI6ImYyNjY5N2YwLTNiMGItNDZjYS1hOGRiLWUwOTA4MzZkYTk1MCIsInNpdGVNZW1iZXJJZCI6ImYyNjY5N2YwL"+
+		"TNiMGItNDZjYS1hOGRiLWUwOTA4MzZkYTk1MCIsImV4cGlyYXRpb25EYXRlIjoiMjAyMy0wMi0wN1QyMjo1MTowNy42NTNaIiwibG9naW5BY2Nv"+
+		"dW50SWQiOiJmMjY2OTdmMC0zYjBiLTQ2Y2EtYThkYi1lMDkwODM2ZGE5NTAifQ")
 	req.Header.Add("Cookie", "XSRF-TOKEN=1675796066|GdCAx78xhYpk")
 
 	res, err := client.Do(req)
@@ -352,4 +358,53 @@ func getAccessToken(code string) []byte {
 	}
 	fmt.Println(string(body))
 	return body
+}
+
+// GET Wix Authorization Code
+// token (required during installation from Wix only): The token you received as a query parameter to the App URL. We use it to keep track of users as they go through the OAuth flow.
+// appId: Your App ID, as defined in the Wix Developers Center.
+// redirectUrl: One of the redirect URLs you defined in the Wix Developers Center. You may define a separate redirect URL for each workflow (e.g., from the App Market and from your platform).
+// state (optional): You can add a unique string to identify users that were authenticated in the previous step. This is how you'll identify the user when we send them to your redirect URL.
+//func getWixGrantCode() {
+//
+//}
+
+func getWixTokens(wixCode string) interface{} {
+	url := "https://www.wixapis.com/oauth/access"
+	method := "POST"
+
+	payload := strings.NewReader(`{
+    "grant_type": "authorization_code",
+    "client_id": 250142eb-051f-44c2-a209-43229b74c05e,
+    "client_secret": b78bd781-ffaa-4baf-952e-5df62f396304,
+    "code": "` + wixCode + `",
+}`)
+	//convert payload to json
+
+	log.Println("PAYLOAD: ", any(payload))
+	client := &http.Client{}
+	req, err := http.NewRequest(method, url, payload)
+
+	if err != nil {
+		fmt.Println(err)
+		return nil
+	}
+	req.Header.Add("Content-Type", "application/json")
+
+	res, err := client.Do(req)
+
+	if err != nil {
+		fmt.Println(err)
+		return nil
+	}
+	defer res.Body.Close()
+
+	body, err := ioutil.ReadAll(res.Body)
+	if err != nil {
+		fmt.Println(err)
+		return nil
+	}
+	fmt.Println(string(body))
+	log.Println("REQ: ", any(req))
+	return string(body)
 }

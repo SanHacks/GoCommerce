@@ -1228,6 +1228,7 @@ type WixInventory struct {
 }
 
 type Products struct {
-	Time    time.Time
-	QueryIn string
+	Time     time.Time
+	QueryIn  string
+	Products []Product
 }

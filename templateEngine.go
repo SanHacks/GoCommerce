@@ -10,16 +10,27 @@ import (
 	"time"
 )
 
-func templates() (*template.Template, *template.Template, *template.Template, *template.Template) {
+func templates() (*template.Template, *template.Template, *template.Template, *template.Template, *template.Template) {
 	tmpl := template.Must(template.ParseFiles("frontend/index.html"))
 	platform := template.Must(template.ParseFiles("frontend/channels.html"))
-	products := template.Must(template.ParseFiles("frontend/products.html"))
+	products := template.Must(template.ParseFiles("frontend/sync.html"))
 	inventory := template.Must(template.ParseFiles("frontend/inventory.html"))
-	return tmpl, platform, products, inventory
+	integration := template.Must(template.ParseFiles("frontend/authentication.html"))
+	return tmpl, platform, products, inventory, integration
+}
+
+type Product struct {
+	Id          int
+	Name        string
+	Price       string
+	Channel     string
+	Quantity    string
+	Sku         string
+	Description string
 }
 
 // Execute the templates functions and push the data to the to templates
-func templateHandler(tmpl *template.Template, platform *template.Template, products *template.Template, inventory *template.Template) {
+func templateHandler(tmpl *template.Template, platform *template.Template, products *template.Template, inventory *template.Template, integration *template.Template) {
 	//AIGEN HOMEPAGE ROUTER
 	http.HandleFunc("/aigen", func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodPost {
@@ -103,7 +114,7 @@ func templateHandler(tmpl *template.Template, platform *template.Template, produ
 			var wixData = WixGenerator()
 			if wixData != "" {
 				//log count and store id
-				log.Printf("Product Count: %s", wixData)
+				log.Println("Product Count: ", wixData)
 			}
 
 			platform.Execute(w, struct {
@@ -183,31 +194,36 @@ func templateHandler(tmpl *template.Template, platform *template.Template, produ
 			db, _ := sql.Open("mysql", "root:root@tcp(127.0.0.1:8889)/goweb")
 
 			productsData, _ := db.Query("SELECT id, name, price, channel, quantity, sku, description FROM products") // WHERE id = ?", id)
-			var id int
-			var name string
-			var price int
-			var channel string
-			var sku string
-			var quantity int
-			var description string
-			for productsData.Next() {
-
-				productData := productsData.Scan(&id, &name, &price, &channel, &quantity, &sku, &description)
-				if productData != nil {
-					panic(productData.Error())
-				}
-				fmt.Println(id)
-				fmt.Println(name)
-				fmt.Println(price)
-				fmt.Println(channel)
-				fmt.Println(sku)
-				fmt.Println(quantity)
-				fmt.Println(description)
+			products := Products{
+				Products: []Product{},
 			}
-			//execute data to template/HTML image , name, price, channel, quantity, sku, description
-			inventory.Execute(w, struct {
-				Data any
-			}{Data: productsData})
+			for productsData.Next() {
+				var id int
+				var name string
+				var price string
+				var channel string
+				var quantity string
+				var sku string
+				var description string
+
+				err := productsData.Scan(&id, &name, &price, &channel, &quantity, &sku, &description)
+				if err != nil {
+					panic(err.Error())
+				}
+				log.Println("ID: ", id, "Name: ", name, "Price: ", price, "Channel: ", channel, "Quantity: ", quantity, "SKU: ", sku, "Description: ", description)
+				products.Products = append(products.Products, Product{
+					Id:          id,
+					Name:        name,
+					Price:       price,
+					Channel:     channel,
+					Quantity:    quantity,
+					Sku:         sku,
+					Description: description,
+				})
+
+			}
+			log.Println("Products: ", products)
+			inventory.Execute(w, products)
 			return
 		}
 
@@ -222,6 +238,93 @@ func templateHandler(tmpl *template.Template, platform *template.Template, produ
 		//var productId = details.QueryIn
 		//Log entry of all the search queries
 		log.Println("Search Query: ", details.QueryIn)
+
+	})
+
+	http.HandleFunc("/integration", func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodPost {
+			integration.Execute(w, nil)
+			return
+		}
+
+		details := Products{
+			Time:    time.Time{},
+			QueryIn: r.FormValue("channel"),
+		}
+		// do something with details
+		_ = details
+		//generateImage from submitted form query
+		var productId = details.QueryIn
+		//Log entry of all the search queries
+		log.Println("Search Query: ", details.QueryIn)
+		//Get Authoization Code from 3rd Party Platform based on the platform selected from the form
+		if productId == "Ecwid" {
+			//fmt.Println(EcwidGenerator())
+			var ecwidURL = EcwidGenerator()
+			if ecwidURL != "" {
+				//log count and store id
+				fmt.Println("Store ID: ", ecwidURL)
+			}
+			integration.Execute(w, struct {
+				Success     bool
+				ChannelData any
+			}{Success: true, ChannelData: ecwidURL})
+
+			//redict to the ecwid url
+
+		} else if productId == "woocommerce" {
+			WoocommerceGenerator()
+
+		} else if productId == "shopify" {
+			ShopifyGenerator()
+		} else if productId == "Magento" {
+			var MagentoData = MagentoGenerator()
+			if MagentoData != "" {
+				//log count and store id
+				fmt.Println("Store ID: ", MagentoData)
+			}
+
+			integration.Execute(w, struct {
+				Success     bool
+				ChannelData any
+			}{Success: true, ChannelData: MagentoData})
+		} else if productId == "Wix" {
+			//var WixData = WixGenerator()
+			//if WixData != "" {
+			//	//log count and store id
+			//	fmt.Println("Store ID: ", WixData)
+			//}
+
+			redirectURL := "https://www.wix.com/installer/install?appId=250142eb-051f-44c2-a209-43229b74c05e&redirectUrl=https://48e2d498510d.in.ngrok.io/wix/auth"
+			http.Redirect(w, r, redirectURL, http.StatusSeeOther)
+
+			integration.Execute(w, struct {
+				Success     bool
+				ChannelData any
+			}{Success: true, ChannelData: redirectURL})
+		} else {
+			fmt.Println("No Platform Selected")
+		}
+	})
+
+	http.HandleFunc("/wix/auth", func(w http.ResponseWriter, r *http.Request) {
+		fmt.Println("Wix Auth")
+		fmt.Println(r.URL.Query())
+
+		fmt.Println(r.URL.Query().Get("code"))
+		fmt.Println(r.URL.Query().Get("state"))
+		//fmt.Println(r.URL.Query().Get("code"))
+		//fmt.Println(r.URL.Query().Get("state"))
+
+		var WixCode = r.URL.Query().Get("code")
+
+		//fmt.Println("Wix Code: ", WixCode)
+		//fmt.Println("Wix State: ", WixState)
+
+		println("Wix Code: ", WixCode)
+
+		getWixTokens(WixCode)
+		//fmt.Println("Access Token: ", AccessToken)
 
 	})
 }

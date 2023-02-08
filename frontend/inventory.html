@@ -476,28 +476,45 @@
       </div>
     </div>
     <div class="card-body">
-        <div class="table-responsive">
-            <table class="table table-striped table-sm">
+<!--      //	Id          int-->
+<!--      Name        string-->
+<!--      Price       int-->
+<!--      Channel     string-->
+<!--      Sku         string-->
+<!--      Quantity    int-->
+<!--      Description string-->
+<!--      Image       string-->
+        <table class="table table-striped table-sm">
             <thead>
             <tr>
-                <th>Channel</th>
-                <th>Products</th>
-                <th>Synced</th>
-                <th>Sync</th>
+            <th>#</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Channel</th>
+            <th>Sku</th>
+            <th>Quantity</th>
+            <th>Description</th>
+            <th>Image</th>
             </tr>
             </thead>
             <tbody>
-
+            {{range .products}}
             <tr>
-                <td>{{.Name}}</td>
-                <td>{{.Price}}</td>
-                <td>{{.Description}}</td>
-                <td><a href="/sync/{{.Name}}">Sync</a></td>
-            </tr>
+              {{ .products }}
 
+            <td>{{.Id}}</td>
+            <td>{{.Name}}</td>
+            <td>{{.Price}}</td>
+            <td>{{.Channel}}</td>
+            <td>{{.Sku}}</td>
+            <td>{{.Quantity}}</td>
+            <td>{{.Description}}</td>
+            </tr>
             </tbody>
-            </table>
-        </div>
+        </table>
+        {{else}}
+        <h1>No data</h1>
+        {{end}}
     </div>
     <!--- Main Content -->
   </main>
