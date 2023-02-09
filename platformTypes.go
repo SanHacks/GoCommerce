@@ -1,6 +1,15 @@
 package main
 
-import "time"
+import (
+	"bytes"
+	"database/sql"
+	"encoding/json"
+	"fmt"
+	"io/ioutil"
+	"log"
+	"net/http"
+	"time"
+)
 
 type jokes struct {
 	ID     int    `json:"id"`
@@ -1231,4 +1240,89 @@ type Products struct {
 	Time     time.Time
 	QueryIn  string
 	Products []Product
+}
+
+type WixOauth struct {
+	RefreshToken string `json:"refresh_token"`
+	AccessToken  string `json:"access_token"`
+}
+
+func getWixTokens(wixCode string) string {
+	url := "https://www.wixapis.com/oauth/access"
+	method := "POST"
+
+	//Json payload for POST request
+
+	type bodyPayload struct {
+		GrantType    string `json:"grant_type"`
+		ClientId     string `json:"client_id"`
+		Code         string `json:"code"`
+		ClientSecret string `json:"client_secret"`
+	}
+
+	payload := bodyPayload{
+		GrantType:    "authorization_code",
+		ClientId:     "250142eb-051f-44c2-a209-43229b74c05e",
+		Code:         wixCode,
+		ClientSecret: "b78bd781-ffaa-4baf-952e-5df62f396304",
+	}
+
+	//payload := strings.NewReader(`{
+	//   "grant_type": "authorization_code",
+	//   "client_id": 250142eb-051f-44c2-a209-43229b74c05e,
+	//   "client_secret": b78bd781-ffaa-4baf-952e-5df62f396304,
+	//   "code": "` + wixCode + `",
+	//}`)
+	//convert payload to json
+	bodyLoaded, err := json.Marshal(payload)
+
+	log.Println("PAYLOAD: ", bodyLoaded)
+	client := &http.Client{}
+	req, err := http.NewRequest(method, url, bytes.NewReader(bodyLoaded))
+
+	if err != nil {
+		fmt.Println(err)
+		return ""
+	}
+	req.Header.Add("Content-Type", "application/json")
+
+	res, err := client.Do(req)
+
+	if err != nil {
+		fmt.Println(err)
+		return ""
+	}
+	defer res.Body.Close()
+
+	body, err := ioutil.ReadAll(res.Body)
+	if err != nil {
+		fmt.Println(err)
+		return ""
+	}
+	fmt.Println("BODY: ", string(body))
+	log.Println("REQ: ", req)
+
+	var Tokens WixOauth
+	err = json.Unmarshal(body, &Tokens)
+	if err != nil {
+		log.Println("ERROR: ", err)
+		return ""
+	}
+	db, err := sql.Open("mysql", "root:root@tcp(127.0.0.1:8889)/goweb")
+	if err != nil {
+		panic(err.Error())
+	}
+	defer db.Close()
+
+	//Prepare statement for inserting data
+
+	_, err = db.Exec(`INSERT INTO access_tokens (access_token, refresh_token) VALUES (?, ?)`, Tokens.AccessToken, Tokens.RefreshToken)
+	if err != nil {
+		panic(err.Error())
+	} else {
+		log.Println("Tokens stored in database")
+		log.Println("Tokens: ", Tokens)
+	}
+
+	return string(body)
 }

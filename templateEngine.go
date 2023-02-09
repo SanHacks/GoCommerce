@@ -289,13 +289,7 @@ func templateHandler(tmpl *template.Template, platform *template.Template, produ
 				ChannelData any
 			}{Success: true, ChannelData: MagentoData})
 		} else if productId == "Wix" {
-			//var WixData = WixGenerator()
-			//if WixData != "" {
-			//	//log count and store id
-			//	fmt.Println("Store ID: ", WixData)
-			//}
-
-			redirectURL := "https://www.wix.com/installer/install?appId=250142eb-051f-44c2-a209-43229b74c05e&redirectUrl=https://48e2d498510d.in.ngrok.io/wix/auth"
+			redirectURL := "https://www.wix.com/installer/install?appId=250142eb-051f-44c2-a209-43229b74c05e&redirectUrl=https://cbc78689981f.in.ngrok.io/wix/auth"
 			http.Redirect(w, r, redirectURL, http.StatusSeeOther)
 
 			integration.Execute(w, struct {
@@ -313,18 +307,19 @@ func templateHandler(tmpl *template.Template, platform *template.Template, produ
 
 		fmt.Println(r.URL.Query().Get("code"))
 		fmt.Println(r.URL.Query().Get("state"))
-		//fmt.Println(r.URL.Query().Get("code"))
-		//fmt.Println(r.URL.Query().Get("state"))
 
 		var WixCode = r.URL.Query().Get("code")
 
-		//fmt.Println("Wix Code: ", WixCode)
-		//fmt.Println("Wix State: ", WixState)
-
 		println("Wix Code: ", WixCode)
 
-		getWixTokens(WixCode)
-		//fmt.Println("Access Token: ", AccessToken)
+		goGetTokens := getWixTokens(WixCode)
+		if goGetTokens != "" {
+			redirectURL := "/integration"
+			http.Redirect(w, r, redirectURL, http.StatusSeeOther)
+
+		} else {
+			fmt.Println("No Store ID")
+		}
 
 	})
 }

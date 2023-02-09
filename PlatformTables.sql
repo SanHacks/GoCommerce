@@ -421,3 +421,16 @@ CREATE TABLE IF NOT EXISTS `variants` (
     primary key (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
+CREATE TABLE IF NOT EXISTS `access_tokens` (
+    `id` int(11) NOT NULL AUTO_INCREMENT,
+    `access_token` text DEFAULT NULL,
+    `refresh_token` text DEFAULT NULL,
+    `expires_in` varchar(255) DEFAULT NULL,
+    `scope` varchar(255) DEFAULT NULL,
+    `token_type` varchar(255) DEFAULT NULL,
+    `created_at` varchar(255) DEFAULT NULL,
+    `updated_at` varchar(255) DEFAULT NULL,
+    `deleted_at` varchar(255) DEFAULT NULL,
+
+    primary key (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
