@@ -213,50 +213,25 @@ func templateHandler(tmpl *template.Template, platform *template.Template, produ
 			db, _ := sql.Open("mysql", "root:root@tcp(127.0.0.1:8889)/goweb")
 
 			productsData, _ := db.Query("SELECT id, name, price, channel, quantity, sku, description FROM products") // WHERE id = ?", id)
-			products := Products{
-				Products: []Product{},
-			}
+			//Display all the products in the database to .html page for inventory management
+			products := []Product{}
 			for productsData.Next() {
-				var id int
-				var name string
-				var price string
-				var channel string
-				var quantity string
-				var sku string
-				var description string
-
-				err := productsData.Scan(&id, &name, &price, &channel, &quantity, &sku, &description)
-				if err != nil {
-					panic(err.Error())
-				}
-				log.Println("ID: ", id, "Name: ", name, "Price: ", price, "Channel: ", channel, "Quantity: ", quantity, "SKU: ", sku, "Description: ", description)
-				products.Products = append(products.Products, Product{
-					Id:          id,
-					Name:        name,
-					Price:       price,
-					Channel:     channel,
-					Quantity:    quantity,
-					Sku:         sku,
-					Description: description,
-				})
-
+				var product Product
+				productsData.Scan(&product.Id, &product.Name, &product.Price, &product.Channel, &product.Quantity, &product.Sku, &product.Description)
+				products = append(products, product)
 			}
+
+			//inventory.Execute(w, products)
+			log.Println("Inventory Page Loaded")
 			log.Println("Products: ", products)
-			inventory.Execute(w, products)
+
+			inventory.Execute(w, struct {
+				Success     bool
+				ChannelData any
+			}{Success: true, ChannelData: products})
+
 			return
 		}
-
-		details := Products{
-			Time:    time.Time{},
-			QueryIn: r.FormValue("channel"),
-		}
-
-		// do something with details
-		_ = details
-		//generateImage from submitted form query
-		//var productId = details.QueryIn
-		//Log entry of all the search queries
-		log.Println("Search Query: ", details.QueryIn)
 
 	})
 
