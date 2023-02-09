@@ -96,8 +96,17 @@ func templateHandler(tmpl *template.Template, platform *template.Template, produ
 
 		} else if platformId == "woocommerce" {
 			WoocommerceGenerator()
-		} else if platformId == "shopify" {
-			shopifyGenerator()
+		} else if platformId == "Shopify" {
+			var shopifyData = shopifyGenerator()
+			if shopifyData != "" {
+				//log count and store id
+				log.Println("Number Of Products Synced: ", shopifyData)
+			}
+
+			integration.Execute(w, struct {
+				Success     bool
+				ChannelData any
+			}{Success: true, ChannelData: shopifyData})
 		} else if platformId == "Magento" {
 			var MagentoData = MagentoGenerator()
 			if MagentoData != "" {
@@ -172,7 +181,7 @@ func templateHandler(tmpl *template.Template, platform *template.Template, produ
 		} else if productId == "woocommerce" {
 			WoocommerceGenerator()
 
-		} else if productId == "shopify" {
+		} else if productId == "Shopify" {
 			var shopifyData = shopifyGenerator()
 			if shopifyData != "" {
 				//log count and store id
@@ -268,6 +277,8 @@ func templateHandler(tmpl *template.Template, platform *template.Template, produ
 		//Log entry of all the search queries
 		log.Println("Search Query: ", details.QueryIn)
 		//Get Authoization Code from 3rd Party Platform based on the platform selected from the form
+
+		//Check For Platform ID and pull products from the platform
 		if productId == "Ecwid" {
 			//fmt.Println(EcwidGenerator())
 			var ecwidURL = EcwidGenerator()
@@ -285,7 +296,8 @@ func templateHandler(tmpl *template.Template, platform *template.Template, produ
 		} else if productId == "woocommerce" {
 			WoocommerceGenerator()
 
-		} else if productId == "shopify" {
+		} else if productId == "Shopify" {
+
 			var shopifyData = shopifyGenerator()
 			if shopifyData != "" {
 				//log count and store id
@@ -296,6 +308,7 @@ func templateHandler(tmpl *template.Template, platform *template.Template, produ
 				Success     bool
 				ChannelData any
 			}{Success: true, ChannelData: shopifyData})
+
 		} else if productId == "Magento" {
 			var MagentoData = MagentoGenerator()
 			if MagentoData != "" {
@@ -307,6 +320,7 @@ func templateHandler(tmpl *template.Template, platform *template.Template, produ
 				Success     bool
 				ChannelData any
 			}{Success: true, ChannelData: MagentoData})
+
 		} else if productId == "Wix" {
 			redirectURL := "https://www.wix.com/installer/install?appId=250142eb-051f-44c2-a209-43229b74c05e&redirectUrl=https://cbc78689981f.in.ngrok.io/wix/auth"
 			http.Redirect(w, r, redirectURL, http.StatusSeeOther)
@@ -315,6 +329,7 @@ func templateHandler(tmpl *template.Template, platform *template.Template, produ
 				Success     bool
 				ChannelData any
 			}{Success: true, ChannelData: redirectURL})
+
 		} else {
 			fmt.Println("No Platform Selected")
 		}

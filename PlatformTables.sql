@@ -23,6 +23,7 @@ CREATE TABLE IF NOT EXISTS `RonSwan` (
 CREATE TABLE IF NOT EXISTS `products` (
     `id` int(11)  NOT NULL AUTO_INCREMENT,
     `sku` varchar(255)  DEFAULT NULL,
+    `parent_sku` varchar(255)  DEFAULT NULL,
     `name` varchar(255)  DEFAULT NULL,
     `channel` varchar(255)  DEFAULT NULL,
     `channelID` int(11)  DEFAULT NULL,

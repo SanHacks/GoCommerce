@@ -334,23 +334,35 @@ func shopifyGenerator() string {
 		// Defining t in UTC for Unix method
 		currentTime := currentTime()
 		FoundProducts := collection.Scan(&sku)
+
 		if FoundProducts == nil {
 			fmt.Println("Product already exists")
+			//Update product
 			_, err = db.Exec(`UPDATE products SET name = ?, price = ?, quantity = ?, weight = ?, description = ?, image = ?, updated_at = ? WHERE sku = ?`,
 				products.Products[i].Title, products.Products[i].Variants[0].Price, products.Products[i].Variants[0].InventoryQuantity, products.Products[i].Variants[0].Weight, products.Products[i].BodyHtml, products.Products[i].Image, currentTime, products.Products[i].Id)
+			//Update variants as well if they exist
+			if len(products.Products[i].Variants) > 1 {
+				//Loop through variants
+				for j := 0; j < len(products.Products[i].Variants); j++ {
+					//if product already exists with variant, update it
+					_, err = db.Exec(`UPDATE products SET name = ?, price = ?, quantity = ?, weight = ?, updated_at = ? WHERE sku = ?`,
+						products.Products[i].Variants[j].Title, products.Products[i].Variants[j].Price, products.Products[i].Variants[j].InventoryQuantity, products.Products[i].Variants[j].Weight, currentTime, products.Products[i].Variants[j].Id)
+				}
+			}
 
 		} else {
+			//If product doesn't exist, insert it
 			_, err = db.Exec(`INSERT INTO products (name, sku, price, quantity, weight, description, image,url_key,channel ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
 				products.Products[i].Title, products.Products[i].Id, products.Products[i].Variants[0].Price, products.Products[i].Variants[0].InventoryQuantity, products.Products[i].Variants[0].Weight, products.Products[i].BodyHtml, products.Products[i].Image, products.Products[i].Handle, "Shopify")
 		}
-
+		//If there are variants, insert them as well
 		for j := 0; j < len(products.Products[i].Variants); j++ {
 			fmt.Println(products.Products[i].Variants[j].Title)
 			fmt.Println(products.Products[i].Variants[j].Price)
-			_, err = db.Exec(`INSERT INTO products (name, sku, price, quantity, weight, description, image,url_key,channel ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-				products.Products[i].Variants[j].Title, products.Products[i].Variants[j].Id, products.Products[i].Variants[j].Price, products.Products[i].Variants[j].InventoryQuantity, products.Products[i].Variants[j].Weight, products.Products[i].BodyHtml, products.Products[i].Image, products.Products[i].Handle, "Shopify")
+			_, err = db.Exec(`INSERT INTO products (name, sku, price, quantity, weight, description, image,url_key,channel, parent_sku ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+				products.Products[i].Variants[j].Title, products.Products[i].Variants[j].Id, products.Products[i].Variants[j].Price, products.Products[i].Variants[j].InventoryQuantity, products.Products[i].Variants[j].Weight, products.Products[i].BodyHtml, products.Products[i].Image, products.Products[i].Id, "Shopify", products.Products[i].Id)
 		}
 	}
-	return "Products Added" + strconv.Itoa(len(products.Products))
+	return strconv.Itoa(len(products.Products))
 
 }
