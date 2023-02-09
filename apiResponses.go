@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"log"
+	"strconv"
 	"time"
 )
 
@@ -309,4 +310,47 @@ func getAccessTokens(code string) string {
 	fmt.Println(token.AccessToken)
 	var hisToken = "Token: " + token.AccessToken
 	return hisToken
+}
+
+func shopifyGenerator() string {
+	var products shopifyProducts
+	err := json.Unmarshal([]byte(getShopifyProducts()), &products)
+	if err != nil {
+		fmt.Println(err)
+	}
+	//Loop Through Products
+	for i := 0; i < len(products.Products); i++ {
+		fmt.Println(products.Products[i].Title)
+		db, err := sql.Open("mysql", "root:root@tcp(127.0.0.1:8889)/goweb")
+		if err != nil {
+			panic(err.Error())
+		}
+		defer db.Close()
+		//Instert Product into database
+		// Inserts our data into the users table and returns with the result and a possible error.
+		//Check if product already exists. If it does, update it
+		collection := db.QueryRow(`SELECT sku FROM products WHERE sku = ?`, products.Products[i].Id)
+		var sku string
+		// Defining t in UTC for Unix method
+		currentTime := currentTime()
+		FoundProducts := collection.Scan(&sku)
+		if FoundProducts == nil {
+			fmt.Println("Product already exists")
+			_, err = db.Exec(`UPDATE products SET name = ?, price = ?, quantity = ?, weight = ?, description = ?, image = ?, updated_at = ? WHERE sku = ?`,
+				products.Products[i].Title, products.Products[i].Variants[0].Price, products.Products[i].Variants[0].InventoryQuantity, products.Products[i].Variants[0].Weight, products.Products[i].BodyHtml, products.Products[i].Image, currentTime, products.Products[i].Id)
+
+		} else {
+			_, err = db.Exec(`INSERT INTO products (name, sku, price, quantity, weight, description, image,url_key,channel ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+				products.Products[i].Title, products.Products[i].Id, products.Products[i].Variants[0].Price, products.Products[i].Variants[0].InventoryQuantity, products.Products[i].Variants[0].Weight, products.Products[i].BodyHtml, products.Products[i].Image, products.Products[i].Handle, "Shopify")
+		}
+
+		for j := 0; j < len(products.Products[i].Variants); j++ {
+			fmt.Println(products.Products[i].Variants[j].Title)
+			fmt.Println(products.Products[i].Variants[j].Price)
+			_, err = db.Exec(`INSERT INTO products (name, sku, price, quantity, weight, description, image,url_key,channel ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+				products.Products[i].Variants[j].Title, products.Products[i].Variants[j].Id, products.Products[i].Variants[j].Price, products.Products[i].Variants[j].InventoryQuantity, products.Products[i].Variants[j].Weight, products.Products[i].BodyHtml, products.Products[i].Image, products.Products[i].Handle, "Shopify")
+		}
+	}
+	return "Products Added" + strconv.Itoa(len(products.Products))
+
 }

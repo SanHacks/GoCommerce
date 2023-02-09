@@ -15,7 +15,7 @@ func main() {
 	//testUtils()
 	router := mux.NewRouter()
 	platfomrRouter(router)
-	fs := http.FileServer(http.Dir("assets/"))
+	fs := http.FileServer(http.Dir("css/"))
 	http.Handle("/static/", http.StripPrefix("/static/", fs))
 
 	//TEMPLATES FOR THE FRONTEND

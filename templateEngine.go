@@ -97,7 +97,7 @@ func templateHandler(tmpl *template.Template, platform *template.Template, produ
 		} else if platformId == "woocommerce" {
 			WoocommerceGenerator()
 		} else if platformId == "shopify" {
-			ShopifyGenerator()
+			shopifyGenerator()
 		} else if platformId == "Magento" {
 			var MagentoData = MagentoGenerator()
 			if MagentoData != "" {
@@ -173,12 +173,22 @@ func templateHandler(tmpl *template.Template, platform *template.Template, produ
 			WoocommerceGenerator()
 
 		} else if productId == "shopify" {
-			ShopifyGenerator()
+			var shopifyData = shopifyGenerator()
+			if shopifyData != "" {
+				//log count and store id
+				fmt.Println("Number Of Products Synced: ", shopifyData)
+			}
+
+			products.Execute(w, struct {
+				Success     bool
+				ChannelData any
+			}{Success: true, ChannelData: shopifyData})
+
 		} else if productId == "Magento" {
 			var MagentoData = MagentoGenerator()
 			if MagentoData != "" {
 				//log count and store id
-				fmt.Println("Store ID: ", MagentoData)
+				fmt.Println("Number Of Products Synced: ", MagentoData)
 			}
 
 			products.Execute(w, struct {
@@ -276,12 +286,21 @@ func templateHandler(tmpl *template.Template, platform *template.Template, produ
 			WoocommerceGenerator()
 
 		} else if productId == "shopify" {
-			ShopifyGenerator()
+			var shopifyData = shopifyGenerator()
+			if shopifyData != "" {
+				//log count and store id
+				log.Println("Number Of Products Synced: ", shopifyData)
+			}
+
+			integration.Execute(w, struct {
+				Success     bool
+				ChannelData any
+			}{Success: true, ChannelData: shopifyData})
 		} else if productId == "Magento" {
 			var MagentoData = MagentoGenerator()
 			if MagentoData != "" {
 				//log count and store id
-				fmt.Println("Store ID: ", MagentoData)
+				log.Println("Number Of Products: ", MagentoData)
 			}
 
 			integration.Execute(w, struct {

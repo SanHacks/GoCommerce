@@ -264,13 +264,7 @@ func getWixInventory() string {
 		return ""
 	}
 	req.Header.Add("Content-Type", "application/json")
-	req.Header.Add("Authorization", "bCJC0YhUIfiQRaiHGDxLNZbLJp25wXEVFFY33Rp4-WE.eyJpbnN0YW5jZUlkIjoiZGU3ZTQ1"+
-		"Y2QtNjNhYi00MWFhLWE1ODgtMTRlYTJmYjBkZmNiIiwiYXBwRGVmSWQiOiIyMmJlZjM0NS0zYzViLTRjMTgtYjc4Mi03NGQ0MDg1MTEyZmYiLCJ"+
-		"tZXRhU2l0ZUlkIjoiZGU3ZTQ1Y2QtNjNhYi00MWFhLWE1ODgtMTRlYTJmYjBkZmNiIiwic2lnbkRhdGUiOiIyMDIzLTAyLTA3VDE4OjUxOjA3Lj"+
-		"Y1M1oiLCJ1aWQiOiJmMjY2OTdmMC0zYjBiLTQ2Y2EtYThkYi1lMDkwODM2ZGE5NTAiLCJwZXJtaXNzaW9ucyI6Ik9XTkVSIiwiZGVtb01vZGUiO"+
-		"mZhbHNlLCJzaXRlT3duZXJJZCI6ImYyNjY5N2YwLTNiMGItNDZjYS1hOGRiLWUwOTA4MzZkYTk1MCIsInNpdGVNZW1iZXJJZCI6ImYyNjY5N2YwL"+
-		"TNiMGItNDZjYS1hOGRiLWUwOTA4MzZkYTk1MCIsImV4cGlyYXRpb25EYXRlIjoiMjAyMy0wMi0wN1QyMjo1MTowNy42NTNaIiwibG9naW5BY2Nv"+
-		"dW50SWQiOiJmMjY2OTdmMC0zYjBiLTQ2Y2EtYThkYi1lMDkwODM2ZGE5NTAifQ")
+	req.Header.Add("Authorization", "g7gfhH8UgGXYfVTAypAr08ytMWcc2NCj7MrL7htCCwE.eyJpbnN0YW5jZUlkIjoiZGU3ZTQ1Y2QtNjNhYi00MWFhLWE1ODgtMTRlYTJmYjBkZmNiIiwiYXBwRGVmSWQiOiIyMmJlZjM0NS0zYzViLTRjMTgtYjc4Mi03NGQ0MDg1MTEyZmYiLCJtZXRhU2l0ZUlkIjoiZGU3ZTQ1Y2QtNjNhYi00MWFhLWE1ODgtMTRlYTJmYjBkZmNiIiwic2lnbkRhdGUiOiIyMDIzLTAyLTA5VDA5OjI1OjA4LjU4M1oiLCJ1aWQiOiJmMjY2OTdmMC0zYjBiLTQ2Y2EtYThkYi1lMDkwODM2ZGE5NTAiLCJwZXJtaXNzaW9ucyI6Ik9XTkVSIiwiZGVtb01vZGUiOmZhbHNlLCJzaXRlT3duZXJJZCI6ImYyNjY5N2YwLTNiMGItNDZjYS1hOGRiLWUwOTA4MzZkYTk1MCIsInNpdGVNZW1iZXJJZCI6ImYyNjY5N2YwLTNiMGItNDZjYS1hOGRiLWUwOTA4MzZkYTk1MCIsImV4cGlyYXRpb25EYXRlIjoiMjAyMy0wMi0wOVQxMzoyNTowOC41ODNaIiwibG9naW5BY2NvdW50SWQiOiJmMjY2OTdmMC0zYjBiLTQ2Y2EtYThkYi1lMDkwODM2ZGE5NTAifQ")
 	req.Header.Add("Cookie", "XSRF-TOKEN=1675796066|GdCAx78xhYpk")
 
 	res, err := client.Do(req)
@@ -368,3 +362,33 @@ func getAccessToken(code string) []byte {
 //func getWixGrantCode() {
 //
 //}
+
+func getShopifyProducts() string {
+	url := "https://2b4dfe.myshopify.com/admin/api/2022-07/products.json"
+	method := "GET"
+
+	client := &http.Client{}
+	req, err := http.NewRequest(method, url, nil)
+
+	if err != nil {
+		fmt.Println(err)
+		return ""
+	}
+	req.Header.Add("X-Shopify-Access-Token", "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")
+
+	res, err := client.Do(req)
+	if err != nil {
+		fmt.Println(err)
+		return ""
+	}
+	defer res.Body.Close()
+
+	body, err := ioutil.ReadAll(res.Body)
+	if err != nil {
+		fmt.Println(err)
+		return ""
+	}
+	fmt.Println(string(body))
+
+	return string(body)
+}

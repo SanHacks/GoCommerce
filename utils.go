@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"strings"
+	"time"
 )
 
 func removeBob(Bob string) string {
@@ -14,4 +15,13 @@ func testUtils() {
 	var stripped = removeBob(removesBob)
 
 	fmt.Println("Str" + stripped)
+}
+
+func currentTime() int64 {
+	t := time.Now().UTC()
+
+	// Calling Unix method
+	currentTime := t.Unix()
+
+	return currentTime
 }

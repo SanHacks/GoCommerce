@@ -145,14 +145,10 @@ func WoocommerceGenerator() any {
 }
 
 func shopifyHandler(w http.ResponseWriter, r *http.Request) {
-	_, err := fmt.Fprint(w, ShopifyGenerator())
+	_, err := fmt.Fprint(w, shopifyGenerator())
 	if err != nil {
 		w.WriteHeader(http.StatusInternalServerError)
 	}
-}
-
-func ShopifyGenerator() any {
-	return nil
 }
 
 func webhookHandler(w http.ResponseWriter, r *http.Request) {
