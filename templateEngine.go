@@ -218,9 +218,54 @@ func templateHandler(tmpl *template.Template, platform *template.Template, produ
 			inventory.Execute(w, struct {
 				Success     bool
 				ChannelData any
-			}{Success: true, ChannelData: products})
+			}{Success: false, ChannelData: products})
 
 			return
+		}
+
+		if r.Method == http.MethodPost {
+			db, _ := sql.Open("mysql", "root:root@tcp(127.0.0.1:8889)/goweb")
+
+			productsData, _ := db.Query("SELECT id, name, price, channel, quantity, sku, description FROM products") // WHERE id = ?", id)
+			//Display all the products in the database to .html page for inventory management
+			products := []Product{}
+			for productsData.Next() {
+				var product Product
+				productsData.Scan(&product.Id, &product.Name, &product.Price, &product.Channel, &product.Quantity, &product.Sku, &product.Description)
+				products = append(products, product)
+			}
+
+			details := Products{
+				Time:    time.Time{},
+				QueryIn: r.FormValue("action"),
+			}
+			// do something with details
+			_ = details
+			//generateImage from submitted form query
+			var productId = details.QueryIn
+			//Log entry of all the search queries
+			log.Println("Search Query: ", details.QueryIn)
+			var GeneratePush = ""
+			if productId == "push" {
+				var GeneratePush = pushGenerator(w)
+				if GeneratePush != "" {
+					log.Println(GeneratePush)
+					log.Println()
+				}
+			}
+
+			//inventory.Execute(w, products)
+			log.Println("Inventory Page Loaded")
+			log.Println("Products: ", products)
+
+			inventory.Execute(w, struct {
+				Success     bool
+				Channel     any
+				ChannelData any
+			}{Success: true, Channel: GeneratePush, ChannelData: products})
+
+			return
+
 		}
 
 	})
