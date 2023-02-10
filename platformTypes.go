@@ -838,9 +838,15 @@ type productVariants struct {
 }
 
 type pushVariants struct {
-	ID   int
-	Name string
+	Id          int
+	Name        string
+	Price       float64
+	Channel     string
+	Quantity    int
+	Sku         string
+	Description string
 }
+
 type search struct {
 	Time    time.Time
 	QueryIn string

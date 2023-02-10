@@ -375,42 +375,21 @@ func pushGenerator(w http.ResponseWriter) any {
 		panic(err.Error())
 	}
 
+	//Request Products Information From the DB
 	productsData, _ := db.Query("SELECT id, name, price, channel, quantity, sku, description FROM products") // WHERE id = ?", id)
 	//Display all the products in the database to .html page for inventory management
 	products := []bobSync{}
 
+	//Loop through products and get variants
 	for productsData.Next() {
 		var product bobSync
 		productsData.Scan(&product.Id, &product.Name, &product.Price, &product.Channel, &product.Quantity, &product.Sku, &product.Description)
 		products = append(products, product)
-		//LOop and search for variants
-		variantsData, _ := db.Query("SELECT id, name, price, channel, quantity, sku, description FROM products WHERE parent_sku = ?", product.Sku)
-		variants := []pushVariants{}
-		for variantsData.Next() {
-			var variant pushVariants
-			variantsData.Scan(&variant.ID, &variant.Name)
-			variants = append(variants, variant)
-
-			//fmt.log(variant)
-		}
 	}
-
-	//variants := pushVariants{
-	//	ID:   0,
-	//	Name: "Gundo",
-	//}
-	//inStuff := bobSync{
-	//	Id:          1,
-	//	Name:        "This",
-	//	Price:       "224",
-	//	Channel:     "Wix",
-	//	Quantity:    "100",
-	//	Sku:         "42425",
-	//	Description: "This is the fucking this you are looking for right and I am going to serve it for you right now.",
-	//	Image:       "http://somedummyshit.com/dummu.jpg",
-	//	Variants:    variants,
-	//}
-
+	//add headers to the response
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(http.StatusOK)
+	w.WriteHeader(http.StatusCreated)
 	productsReadyPush := json.NewEncoder(w).Encode(products)
 
 	return productsReadyPush
