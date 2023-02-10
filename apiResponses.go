@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"log"
+	"net/http"
 	"strconv"
 	"time"
 )
@@ -365,4 +366,75 @@ func shopifyGenerator() string {
 	}
 	return strconv.Itoa(len(products.Products))
 
+}
+
+func pushGenerator(w http.ResponseWriter) any {
+	//TODO: get data from database and push to responder
+	db, err := sql.Open("mysql", "root:root@tcp(127.0.0.1:8889)/goweb")
+	if err != nil {
+		panic(err.Error())
+	}
+
+	productsData, _ := db.Query("SELECT id, name, price, channel, quantity, sku, description FROM products") // WHERE id = ?", id)
+	//Display all the products in the database to .html page for inventory management
+	products := []bobSync{}
+
+	for productsData.Next() {
+		var product bobSync
+		productsData.Scan(&product.Id, &product.Name, &product.Price, &product.Channel, &product.Quantity, &product.Sku, &product.Description)
+		products = append(products, product)
+		//LOop and search for variants
+		variantsData, _ := db.Query("SELECT id, name, price, channel, quantity, sku, description FROM products WHERE parent_sku = ?", product.Sku)
+		variants := []pushVariants{}
+		for variantsData.Next() {
+			var variant pushVariants
+			variantsData.Scan(&variant.ID, &variant.Name)
+			variants = append(variants, variant)
+
+			//fmt.log(variant)
+		}
+	}
+
+	//variants := pushVariants{
+	//	ID:   0,
+	//	Name: "Gundo",
+	//}
+	//inStuff := bobSync{
+	//	Id:          1,
+	//	Name:        "This",
+	//	Price:       "224",
+	//	Channel:     "Wix",
+	//	Quantity:    "100",
+	//	Sku:         "42425",
+	//	Description: "This is the fucking this you are looking for right and I am going to serve it for you right now.",
+	//	Image:       "http://somedummyshit.com/dummu.jpg",
+	//	Variants:    variants,
+	//}
+
+	productsReadyPush := json.NewEncoder(w).Encode(products)
+
+	return productsReadyPush
+}
+
+func apiOut(w http.ResponseWriter) {
+
+	inStuff := User{
+		Firstname: "API",
+		Lastname:  "Testing",
+		Age:       27,
+	}
+
+	json.NewEncoder(w).Encode(inStuff)
+	log.Println(json.NewEncoder(w).Encode(inStuff))
+}
+
+func productsPush(w http.ResponseWriter) {
+	inStuff := User{
+		Firstname: "API",
+		Lastname:  "Testing",
+		Age:       27,
+	}
+
+	json.NewEncoder(w).Encode(inStuff)
+	log.Println(json.NewEncoder(w).Encode(inStuff))
 }

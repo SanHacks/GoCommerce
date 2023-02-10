@@ -837,6 +837,10 @@ type productVariants struct {
 	DefaultDisplayedPriceFormatted string  `json:"defaultDisplayedPriceFormatted"`
 }
 
+type pushVariants struct {
+	ID   int
+	Name string
+}
 type search struct {
 	Time    time.Time
 	QueryIn string
@@ -1381,4 +1385,27 @@ type shopifyProducts struct {
 		Images []interface{} `json:"images"`
 		Image  interface{}   `json:"image"`
 	} `json:"products"`
+}
+
+type bobSync struct {
+	Id          int
+	Name        string
+	Price       string
+	Channel     string
+	Quantity    string
+	Sku         string
+	Description string
+	Image       string
+	Variants    pushVariants
+}
+
+type Product struct {
+	Id          int
+	Name        string
+	Price       string
+	Channel     string
+	Quantity    string
+	Sku         string
+	Description string
+	Image       string
 }

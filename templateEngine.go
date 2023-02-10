@@ -19,16 +19,6 @@ func templates() (*template.Template, *template.Template, *template.Template, *t
 	return tmpl, platform, products, inventory, integration
 }
 
-type Product struct {
-	Id          int
-	Name        string
-	Price       string
-	Channel     string
-	Quantity    string
-	Sku         string
-	Description string
-}
-
 // Execute the templates functions and push the data to the to templates
 func templateHandler(tmpl *template.Template, platform *template.Template, products *template.Template, inventory *template.Template, integration *template.Template) {
 	//AIGEN HOMEPAGE ROUTER

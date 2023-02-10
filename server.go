@@ -1,10 +1,8 @@
 package main
 
 import (
-	"encoding/json"
 	"fmt"
 	_ "github.com/gorilla/websocket"
-	"log"
 	"net/http"
 )
 
@@ -31,14 +29,7 @@ func indexHandler(w http.ResponseWriter, r *http.Request) {
 
 func apiHandler(w http.ResponseWriter, r *http.Request) {
 	_, err := fmt.Fprint(w, apiResponse())
-	inStuff := User{
-		Firstname: "API",
-		Lastname:  "Testing",
-		Age:       27,
-	}
-
-	json.NewEncoder(w).Encode(inStuff)
-	log.Println(json.NewEncoder(w).Encode(inStuff))
+	apiOut(w)
 	if err != nil {
 		w.WriteHeader(http.StatusInternalServerError)
 	}
@@ -181,6 +172,14 @@ func MagentoOrderHandler(w http.ResponseWriter, r *http.Request) {
 
 func AccessTokenHandler(w http.ResponseWriter, r *http.Request) {
 	_, err := fmt.Fprint(w, "Requested URL IS :"+r.URL.Path)
+	if err != nil {
+		w.WriteHeader(http.StatusInternalServerError)
+	}
+}
+
+func pushHandler(w http.ResponseWriter, r *http.Request) {
+	_, err := fmt.Fprint(w, pushGenerator(w))
+
 	if err != nil {
 		w.WriteHeader(http.StatusInternalServerError)
 	}
