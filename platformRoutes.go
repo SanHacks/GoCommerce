@@ -335,7 +335,7 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 			return
 		}
 		//If Request is post, check for user input
-		if r.Method == http.MethodPost {
+		if r.Method == http.MethodGet {
 			//Get Data From Form
 			details := Products{
 				Time:    time.Time{},
@@ -361,7 +361,7 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 			}
 
 			//Log entry of all the search queries
-			log.Println("Search Query: ", details.QueryIn)
+			log.Println("Search Query: ", actionInput+" "+inputData)
 			var GeneratePush = ""
 			if actionInput == "push" {
 				var GeneratePush = pushGenerator(w)

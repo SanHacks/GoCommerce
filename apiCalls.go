@@ -86,7 +86,7 @@ func GenerateImage(PromptIn string) string {
 		return ""
 	}
 	req.Header.Add("Content-Type", "application/json")
-	req.Header.Add("Authorization", "Bearer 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")
+	req.Header.Add("Authorization", "Bearer "+OpenAIkey)
 
 	res, err := client.Do(req)
 	if err != nil {
@@ -436,9 +436,9 @@ func getWixTokens(wixCode string) string {
 
 	payload := bodyPayload{
 		GrantType:    "authorization_code",
-		ClientId:     "250142eb-051f-44c2-a209-43229b74c05e",
+		ClientId:     WixClientId,
 		Code:         wixCode,
-		ClientSecret: "b78bd781-ffaa-4baf-952e-5df62f396304",
+		ClientSecret: WixClientSecret,
 	}
 
 	//payload := strings.NewReader(`{
