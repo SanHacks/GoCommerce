@@ -1402,6 +1402,7 @@ type bobSync struct {
 	Sku         string
 	Description string
 	Image       string
+	parent_sku  string
 	Variants    pushVariants
 }
 

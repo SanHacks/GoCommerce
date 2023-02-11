@@ -16,6 +16,19 @@ func platfomrRouter(router *mux.Router) {
 	router.HandleFunc("/api/products", productHandler)
 	router.HandleFunc("/webhooks", webhookHandler).Methods("POST")
 	router.HandleFunc("/api/push", pushHandler)
+	//TODO: Handle New Routes
+	router.HandleFunc("/platform/login", mainHandler).Methods("POST")
+	router.HandleFunc("/platform/logout", mainHandler)
+	router.HandleFunc("/platform/home", mainHandler)
+	router.HandleFunc("/platform/channels", mainHandler)
+	router.HandleFunc("/platform/channel", mainHandler)
+	router.HandleFunc("/platform/settings", mainHandler)
+	router.HandleFunc("/platform/signup", mainHandler)
+	router.HandleFunc("/platform/channels/ecwid", mainHandler)
+	router.HandleFunc("/platform/channels/magento", mainHandler)
+	router.HandleFunc("/platform/channels/shopify", mainHandler)
+	router.HandleFunc("/platform/channels/wix", mainHandler)
+	router.HandleFunc("/platform/channels/template/{id}/{channel}", mainHandler)
 
 	//ECWID
 	router.HandleFunc("/api/ecwid", EcwidHandler)
@@ -33,4 +46,5 @@ func platfomrRouter(router *mux.Router) {
 
 	//WIX
 	router.HandleFunc("/api/wix", wixHandler)
+
 }

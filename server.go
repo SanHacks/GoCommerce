@@ -26,7 +26,17 @@ func indexHandler(w http.ResponseWriter, r *http.Request) {
 	//http.Handle("/static/", http.StripPrefix("/static/", fs))
 
 }
+func mainHandler(w http.ResponseWriter, r *http.Request) {
 
+	_, err := fmt.Fprint(w, getValues(), "\n"+"Requested URL IS :"+r.URL.Path)
+	if err != nil {
+		w.WriteHeader(http.StatusInternalServerError)
+	}
+
+	//fs := http.FileServer(http.Dir("static/"))
+	//http.Handle("/static/", http.StripPrefix("/static/", fs))
+
+}
 func apiHandler(w http.ResponseWriter, r *http.Request) {
 	_, err := fmt.Fprint(w, apiResponse())
 	apiOut(w)

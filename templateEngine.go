@@ -213,7 +213,7 @@ func templateHandler(tmpl *template.Template, platform *template.Template, produ
 
 			//inventory.Execute(w, products)
 			log.Println("Inventory Page Loaded")
-			log.Println("Products: ", products)
+			//log.Println("Products: ", products)
 
 			inventory.Execute(w, struct {
 				Success     bool
@@ -250,13 +250,12 @@ func templateHandler(tmpl *template.Template, platform *template.Template, produ
 				var GeneratePush = pushGenerator(w)
 				if GeneratePush != "" {
 					log.Println(GeneratePush)
-					log.Println()
 				}
 			}
 
 			//inventory.Execute(w, products)
 			log.Println("Inventory Page Loaded")
-			log.Println("Products: ", products)
+			//log.Println("Products: ", products)
 
 			inventory.Execute(w, struct {
 				Success     bool
@@ -265,7 +264,6 @@ func templateHandler(tmpl *template.Template, platform *template.Template, produ
 			}{Success: true, Channel: GeneratePush, ChannelData: products})
 
 			return
-
 		}
 
 	})
@@ -296,6 +294,7 @@ func templateHandler(tmpl *template.Template, platform *template.Template, produ
 				//log count and store id
 				fmt.Println("Store ID: ", ecwidURL)
 			}
+			//OUTPUT TO TEMPLATE
 			integration.Execute(w, struct {
 				Success     bool
 				ChannelData any

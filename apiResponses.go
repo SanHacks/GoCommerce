@@ -369,7 +369,6 @@ func shopifyGenerator() string {
 }
 
 func pushGenerator(w http.ResponseWriter) any {
-	//TODO: get data from database and push to responder
 	db, err := sql.Open("mysql", "root:root@tcp(127.0.0.1:8889)/goweb")
 	if err != nil {
 		panic(err.Error())
@@ -384,21 +383,23 @@ func pushGenerator(w http.ResponseWriter) any {
 	for productsData.Next() {
 		var product bobSync
 		productsData.Scan(&product.Id, &product.Name, &product.Price, &product.Channel, &product.Quantity, &product.Sku, &product.Description)
-		for variants := 0; variants < variants; variants++ {
-			variantInfo, err := db.Query("SELECT id, name, price, channel, quantity, sku, description,parent_sku FROM products WHERE parent_sku != nil")
+		/*		for variants := 0; variants < variants; variants++ {
+				variantInfo, err := db.Query("SELECT id, name, price, channel, quantity, sku, description,parent_sku FROM products WHERE parent_sku != nil")
 
-			if err != nil {
-				log.Println(err)
-			} else {
-				for variantInfo.Next() {
-					var storeStuff bobSync
+				if err != nil {
+					log.Println(err)
+				} else {
+					for variantInfo.Next() {
+						var storeStuff bobSync
 
-					variantInfo.Scan(&storeStuff.Variants.Sku, &storeStuff.Variants.Id, &storeStuff.Variants.Price, &storeStuff.Variants.Quantity, &storeStuff.Variants.Description, &storeStuff.Variants.Channel)
+						variantInfo.Scan(&storeStuff.Variants.Sku, &storeStuff.Variants.Id, &storeStuff.Variants.Price, &storeStuff.Variants.Quantity, &storeStuff.Variants.Description, &storeStuff.Variants.Channel)
+						products = append(products, product, storeStuff)
+
+					}
 				}
 
-			}
+			}*/
 
-		}
 		products = append(products, product)
 	}
 	//add headers to the response
@@ -406,7 +407,7 @@ func pushGenerator(w http.ResponseWriter) any {
 	w.WriteHeader(http.StatusOK)
 	w.WriteHeader(http.StatusCreated)
 	productsReadyPush := json.NewEncoder(w).Encode(products)
-
+	pushToParty(products)
 	return productsReadyPush
 }
 
