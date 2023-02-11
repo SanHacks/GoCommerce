@@ -37,8 +37,18 @@ func mainHandler(w http.ResponseWriter, r *http.Request) {
 	//http.Handle("/static/", http.StripPrefix("/static/", fs))
 
 }
+
+func searchHandler(w http.ResponseWriter, r *http.Request) {
+	_, err := fmt.Fprint(w, searchResponse())
+	apiOut(w)
+	if err != nil {
+		w.WriteHeader(http.StatusInternalServerError)
+	}
+}
+
 func apiHandler(w http.ResponseWriter, r *http.Request) {
 	_, err := fmt.Fprint(w, apiResponse())
+	//Send Requested Data As JSON
 	apiOut(w)
 	if err != nil {
 		w.WriteHeader(http.StatusInternalServerError)
@@ -166,6 +176,7 @@ func wixHandler(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
+// AuthHandler Get Requested Access Tokens :: Step 1
 func AuthHandler(w http.ResponseWriter, r *http.Request) {
 	_, err := fmt.Fprint(w, getAccessedCode())
 	if err != nil {
@@ -173,6 +184,7 @@ func AuthHandler(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
+// MagentoOrderHandler Get orders from Magento and Store To DB
 func MagentoOrderHandler(w http.ResponseWriter, r *http.Request) {
 	_, err := fmt.Fprint(w, MagentoOrderGen())
 	if err != nil {
@@ -187,6 +199,7 @@ func AccessTokenHandler(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
+// Push products as requested from endpoint as JSON
 func pushHandler(w http.ResponseWriter, r *http.Request) {
 	_, err := fmt.Fprint(w, pushGenerator(w))
 

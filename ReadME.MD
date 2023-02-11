@@ -3,6 +3,10 @@
 
 Simple Golang Web Application with a MySQL Database
 
+### External Libraries Used:
+* bootstrap 5
+* fontawesome 5
+* Go SDK 1.19.4
 
 ## Project Structure
 ```

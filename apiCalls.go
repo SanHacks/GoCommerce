@@ -1,6 +1,8 @@
 package main
 
 import (
+	"bytes"
+	"encoding/json"
 	"fmt"
 	"io"
 	"io/ioutil"
@@ -285,17 +287,13 @@ func getWixInventory() string {
 }
 
 func pushToParty(Payload any) any {
-	url := "http://localhost:8085/api"
+	url := "https://8390956f-c00b-497d-8742-87b1d6305bd2.mock.pstmn.io/api/push"
 	method := "POST"
 
-	payload := strings.NewReader(`{
-		Payload
-	}`)
-
-	log.Println(payload)
+	bodyLoaded, err := json.Marshal(Payload)
 
 	client := &http.Client{}
-	req, err := http.NewRequest(method, url, payload)
+	req, err := http.NewRequest(method, url, bytes.NewReader(bodyLoaded))
 
 	if err != nil {
 		fmt.Println(err)
@@ -427,6 +425,70 @@ func getShopifyProducts() string {
 		return ""
 	}
 	fmt.Println(string(body))
+
+	return string(body)
+}
+
+// TODO:: Step 3, Now Get and Map all the payload required data. Final Stage
+func getWixTokens(wixCode string) string {
+	url := "https://www.wixapis.com/oauth/access"
+	method := "POST"
+
+	payload := bodyPayload{
+		GrantType:    "authorization_code",
+		ClientId:     "250142eb-051f-44c2-a209-43229b74c05e",
+		Code:         wixCode,
+		ClientSecret: "b78bd781-ffaa-4baf-952e-5df62f396304",
+	}
+
+	//payload := strings.NewReader(`{
+	//   "grant_type": "authorization_code",
+	//   "client_id": 250142eb-051f-44c2-a209-43229b74c05e,
+	//   "client_secret": b78bd781-ffaa-4baf-952e-5df62f396304,
+	//   "code": "` + wixCode + `",
+	//}`)
+	//convert payload to json
+	bodyLoaded, err := json.Marshal(payload)
+
+	log.Println("PAYLOAD: ", bodyLoaded)
+	client := &http.Client{}
+	req, err := http.NewRequest(method, url, bytes.NewReader(bodyLoaded))
+
+	if err != nil {
+		fmt.Println(err)
+		return ""
+	}
+	req.Header.Add("Content-Type", "application/json")
+
+	res, err := client.Do(req)
+
+	if err != nil {
+		fmt.Println(err)
+		return ""
+	}
+	defer res.Body.Close()
+
+	body, err := ioutil.ReadAll(res.Body)
+	if err != nil {
+		fmt.Println(err)
+		return ""
+	}
+	fmt.Println("BODY: ", string(body))
+	log.Println("REQ: ", req)
+
+	var Tokens WixOauth
+	err = json.Unmarshal(body, &Tokens)
+	if err != nil {
+		log.Println("ERROR: ", err)
+		return ""
+	}
+	err = saveTokens(err, Tokens)
+	if err != nil {
+		panic(err.Error())
+	} else {
+		log.Println("Tokens stored in database")
+		log.Println("Tokens: ", Tokens)
+	}
 
 	return string(body)
 }
