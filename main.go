@@ -25,7 +25,7 @@ func main() {
 	templateHandler(tmpl, platform, products, inventory, integration, searchEngine)
 
 	http.Handle("/", router)
-	port := lookOut()
+	port := openPort()
 
 	log.Printf("Listening on port %s", port)
 	log.Printf("🚀🚀🚀🚀Gundo🚀🚀🚀🚀")
@@ -34,13 +34,14 @@ func main() {
 
 }
 
-// This function displays the index page
-func lookOut() string {
+// Opens Up The Port 8085, although it can get changed by the PORT env variable
+func openPort() string {
 
 	port := os.Getenv("PORT")
 	if port == "" {
 		port = "8085"
 		log.Printf("Enojy! %s", port)
 	}
+
 	return port
 }

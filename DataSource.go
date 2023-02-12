@@ -10,6 +10,10 @@ func connectDB() {
 	if err != nil {
 		panic(err.Error())
 	}
-	defer db.Close()
+	defer func(db *sql.DB) {
+		err := db.Close()
+		if err != nil {
+		}
+	}(db)
 	fmt.Println("Success!")
 }
