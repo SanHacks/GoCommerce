@@ -435,3 +435,10 @@ CREATE TABLE IF NOT EXISTS `access_tokens` (
 
     primary key (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+CREATE TABLE IF NOT EXISTS `PlatformLogs`   (
+    `id` int(11) AUTO_INCREMENT NOT NULL,
+    `request` text DEFAULT NULL,
+    `timestamp` int(11) DEFAULT NULL,
+    primary key (`id`)
+)

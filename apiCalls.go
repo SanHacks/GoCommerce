@@ -274,7 +274,11 @@ func getWixInventory() string {
 		fmt.Println(err)
 		return ""
 	}
-	defer res.Body.Close()
+	defer func(Body io.ReadCloser) {
+		err := Body.Close()
+		if err != nil {
+		}
+	}(res.Body)
 
 	body, err := ioutil.ReadAll(res.Body)
 	if err != nil {
@@ -308,7 +312,11 @@ func pushToParty(Payload any) any {
 		fmt.Println(err)
 		return ""
 	}
-	defer res.Body.Close()
+	defer func(Body io.ReadCloser) {
+		err := Body.Close()
+		if err != nil {
+		}
+	}(res.Body)
 
 	body, err := ioutil.ReadAll(res.Body)
 	if err != nil {
@@ -417,7 +425,11 @@ func getShopifyProducts() string {
 		fmt.Println(err)
 		return ""
 	}
-	defer res.Body.Close()
+	defer func(Body io.ReadCloser) {
+		err := Body.Close()
+		if err != nil {
+		}
+	}(res.Body)
 
 	body, err := ioutil.ReadAll(res.Body)
 	if err != nil {
@@ -441,13 +453,6 @@ func getWixTokens(wixCode string) string {
 		ClientSecret: WixClientSecret,
 	}
 
-	//payload := strings.NewReader(`{
-	//   "grant_type": "authorization_code",
-	//   "client_id": 250142eb-051f-44c2-a209-43229b74c05e,
-	//   "client_secret": b78bd781-ffaa-4baf-952e-5df62f396304,
-	//   "code": "` + wixCode + `",
-	//}`)
-	//convert payload to json
 	bodyLoaded, err := json.Marshal(payload)
 
 	log.Println("PAYLOAD: ", bodyLoaded)
@@ -466,7 +471,11 @@ func getWixTokens(wixCode string) string {
 		fmt.Println(err)
 		return ""
 	}
-	defer res.Body.Close()
+	defer func(Body io.ReadCloser) {
+		err := Body.Close()
+		if err != nil {
+		}
+	}(res.Body)
 
 	body, err := ioutil.ReadAll(res.Body)
 	if err != nil {

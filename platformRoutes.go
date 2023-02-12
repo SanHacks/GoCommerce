@@ -19,7 +19,6 @@ func platfomrRouter(router *mux.Router) {
 	//PLATFORM
 	router.HandleFunc("/", indexHandler)
 	router.HandleFunc("/api", apiHandler).Methods("GET")
-	router.HandleFunc("/search", imageHandler).Methods("GET")
 	router.HandleFunc("platform/search", searchHandler).Methods("GET")
 	router.HandleFunc("/api/products", productHandler)
 	router.HandleFunc("/webhooks", webhookHandler).Methods("POST")
@@ -166,13 +165,6 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 			log.Println("No Platform Selected")
 		}
 
-		//display the image on the home page
-		//var imageOut GenerateImages
-		//getJsonValues := json.Unmarshal([]byte(imageURL), &imageOut)
-		//if getJsonValues != nil {
-		//	log.Println("Error in Unmarshalling JSON")
-		//}
-
 		log.Println("Channel Synced: ", platformId)
 
 	})
@@ -245,7 +237,7 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 
 			productsData, _ := db.Query("SELECT id, name, price, channel, quantity, sku, description FROM products") // WHERE id = ?", id)
 			//Display all the products in the database to .html page for inventory management
-			products := []Product{}
+			var products []Product
 			for productsData.Next() {
 				var product Product
 				productsData.Scan(&product.Id, &product.Name, &product.Price, &product.Channel, &product.Quantity, &product.Sku, &product.Description)
@@ -269,7 +261,7 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 
 			productsData, _ := db.Query("SELECT id, name, price, channel, quantity, sku, description FROM products") // WHERE id = ?", id)
 			//Display all the products in the database to .html page for inventory management
-			products := []Product{}
+			var products []Product
 			for productsData.Next() {
 				var product Product
 				productsData.Scan(&product.Id, &product.Name, &product.Price, &product.Channel, &product.Quantity, &product.Sku, &product.Description)
@@ -287,7 +279,7 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 			//Log entry of all the search queries
 			log.Println("Search Query: ", details.QueryIn)
 			var GeneratePush = ""
-			if productId == "push" {
+			if productId == SYNC {
 				var GeneratePush = pushGenerator(w)
 				if GeneratePush != "" {
 					log.Println(GeneratePush)
@@ -309,13 +301,20 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 
 	})
 	http.HandleFunc("/search", func(w http.ResponseWriter, r *http.Request) {
-		if r.Method != http.MethodPost {
+
+		//log.Println(r)
+		//Log and store request to mysql database
+		db, _ := startDB()
+		//Insert the request into the database
+		db.Exec("INSERT INTO PlatformLogs (request, timestamp) VALUES (?, ?)", r, time.Now())
+		log.Println("Request Logged")
+		if r.Method == http.MethodGet {
 
 			db, _ := startDB()
 
 			productsData, _ := db.Query("SELECT id, name, price, channel, quantity, sku, description FROM products limit 20") // WHERE id = ?", id)
 			//Display all the products in the database to .html page for inventory management
-			products := []Product{}
+			var products []Product
 			for productsData.Next() {
 				var product Product
 				productsData.Scan(&product.Id, &product.Name, &product.Price, &product.Channel, &product.Quantity, &product.Sku, &product.Description)
@@ -327,7 +326,7 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 			log.Println("Inventory Page Loaded")
 			//log.Println("Products: ", products)
 
-			inventory.Execute(w, struct {
+			searchEngine.Execute(w, struct {
 				Success     bool
 				ChannelData any
 			}{Success: false, ChannelData: products})
@@ -335,13 +334,14 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 			return
 		}
 		//If Request is post, check for user input
-		if r.Method == http.MethodGet {
+		if r.Method == http.MethodPost {
 			//Get Data From Form
 			details := Products{
 				Time:    time.Time{},
 				QueryIn: r.FormValue("seachContext"),
-				Action:  r.FormValue("action"),
+				//Action:  r.FormValue("action"),
 			}
+
 			// do something with the data
 			//
 			_ = details
@@ -351,9 +351,9 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 
 			db, _ := startDB()
 
-			productsData, _ := db.Query("SELECT id, name, price, channel, quantity, sku, description FROM products WHERE  name like ?", inputData+"%") // WHERE id = ?", id)
+			productsData, _ := db.Query("SELECT id, name, price, channel, quantity, sku, description FROM products limit 10") // WHERE id = ?", id)
 			//Display all the products in the database to .html page for inventory management
-			products := []Product{}
+			var products []Product
 			for productsData.Next() {
 				var product Product
 				productsData.Scan(&product.Id, &product.Name, &product.Price, &product.Channel, &product.Quantity, &product.Sku, &product.Description)
@@ -363,8 +363,8 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 			//Log entry of all the search queries
 			log.Println("Search Query: ", actionInput+" "+inputData)
 			var GeneratePush = ""
-			if actionInput == "push" {
-				var GeneratePush = pushGenerator(w)
+			if actionInput == SYNC {
+				var GeneratePush = pushToParty(products)
 				if GeneratePush != "" {
 					log.Println(GeneratePush)
 				}
@@ -373,13 +373,19 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 			//inventory.Execute(w, products)
 			log.Println("Search Query for " + inputData + " Loaded")
 			//log.Println("Products: ", products)
-
-			inventory.Execute(w, struct {
-				Success     bool
-				Channel     any
-				ChannelData any
-			}{Success: true, Channel: GeneratePush, ChannelData: products})
-
+			if actionInput == SYNC {
+				searchEngine.Execute(w, struct {
+					Success     bool
+					Channel     any
+					ChannelData any
+				}{Success: true, Channel: GeneratePush, ChannelData: products})
+			} else {
+				searchEngine.Execute(w, struct {
+					Success     bool
+					Channel     any
+					ChannelData any
+				}{Success: false, Channel: GeneratePush, ChannelData: products})
+			}
 			return
 		}
 

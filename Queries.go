@@ -14,7 +14,6 @@ func pullProducts(products shopifyProducts) {
 		if err != nil {
 			panic(err.Error())
 		}
-		defer db.Close()
 		//Instert Product into database
 		// Inserts our data into the users table and returns with the result and a possible error.
 		//Check if product already exists. If it does, update it
@@ -94,7 +93,11 @@ func saveTokens(err error, Tokens WixOauth) error {
 	if err != nil {
 		panic(err.Error())
 	}
-	defer db.Close()
+	defer func(db *sql.DB) {
+		err := db.Close()
+		if err != nil {
+		}
+	}(db)
 
 	//Prepare statement for inserting data
 

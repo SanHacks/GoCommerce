@@ -7,11 +7,9 @@ import (
 )
 
 func TestEcwidGenerator(t *testing.T) {
-	tests := []struct {
+	var tests []struct {
 		name string
 		want any
-	}{
-		// TODO: Add test cases.
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -26,12 +24,10 @@ func TestGeneratorResponse(t *testing.T) {
 	type args struct {
 		Prompt string
 	}
-	tests := []struct {
+	var tests []struct {
 		name string
 		args args
 		want any
-	}{
-		// TODO: Add test cases.
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -43,11 +39,9 @@ func TestGeneratorResponse(t *testing.T) {
 }
 
 func TestMagentoGenerator(t *testing.T) {
-	tests := []struct {
+	var tests []struct {
 		name string
 		want any
-	}{
-		// TODO: Add test cases.
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -59,11 +53,9 @@ func TestMagentoGenerator(t *testing.T) {
 }
 
 func TestMagentoOrderGen(t *testing.T) {
-	tests := []struct {
+	var tests []struct {
 		name string
 		want any
-	}{
-		// TODO: Add test cases.
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -75,11 +67,9 @@ func TestMagentoOrderGen(t *testing.T) {
 }
 
 func TestWixGenerator(t *testing.T) {
-	tests := []struct {
+	var tests []struct {
 		name string
 		want any
-	}{
-		// TODO: Add test cases.
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -94,11 +84,9 @@ func Test_apiOut(t *testing.T) {
 	type args struct {
 		w http.ResponseWriter
 	}
-	tests := []struct {
+	var tests []struct {
 		name string
 		args args
-	}{
-		// TODO: Add test cases.
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -108,11 +96,9 @@ func Test_apiOut(t *testing.T) {
 }
 
 func Test_apiResponse(t *testing.T) {
-	tests := []struct {
+	var tests []struct {
 		name string
 		want string
-	}{
-		// TODO: Add test cases.
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -124,11 +110,9 @@ func Test_apiResponse(t *testing.T) {
 }
 
 func Test_displayRonSwanson(t *testing.T) {
-	tests := []struct {
+	var tests []struct {
 		name string
 		want string
-	}{
-		// TODO: Add test cases.
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -140,11 +124,9 @@ func Test_displayRonSwanson(t *testing.T) {
 }
 
 func Test_getValues(t *testing.T) {
-	tests := []struct {
+	var tests []struct {
 		name string
 		want string
-	}{
-		// TODO: Add test cases.
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -159,11 +141,9 @@ func Test_productsPush(t *testing.T) {
 	type args struct {
 		w http.ResponseWriter
 	}
-	tests := []struct {
+	var tests []struct {
 		name string
 		args args
-	}{
-		// TODO: Add test cases.
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -176,12 +156,10 @@ func Test_pushGenerator(t *testing.T) {
 	type args struct {
 		w http.ResponseWriter
 	}
-	tests := []struct {
+	var tests []struct {
 		name string
 		args args
 		want any
-	}{
-		// TODO: Add test cases.
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -193,11 +171,9 @@ func Test_pushGenerator(t *testing.T) {
 }
 
 func Test_shopifyGenerator(t *testing.T) {
-	tests := []struct {
+	var tests []struct {
 		name string
 		want string
-	}{
-		// TODO: Add test cases.
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {

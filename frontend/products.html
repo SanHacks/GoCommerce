@@ -120,7 +120,7 @@
       background: linear-gradient(90deg, rgb(30, 5, 91), rgb(148, 116, 36), rgb(148, 116, 36), rgb(21, 7, 60));
 
       width:99.99%;
-      border-radius: 0px;
+      border-radius: 0;
       padding-left: calc(1em + 0.25em);
       padding-right: calc(1em + 0.25em);
       margin-bottom: 10px;
@@ -478,69 +478,216 @@
       </div>
     </div>
     <div class="card-body">
-<!--      //	Id          int-->
-<!--      Name        string-->
-<!--      Price       int-->
-<!--      Channel     string-->
-<!--      Sku         string-->
-<!--      Quantity    int-->
-<!--      Description string-->
-<!--      Image       string-->
       {{if .ChannelData}}
+      <div class="accordion" id="accordionExample">
+        <!-- Shopify inventory products -->
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="headingOne">
 
-        <div class="accordion" id="accordionExample">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+
+              Shopify Products
+              <span class="badge bg-primary">12</span>
 
 
-       {{range .ChannelData}}
-<!--       {{if eq .Channel "Magento"}}-->
-          <div class="accordion-item">
-            <h2 class="accordion-header" id="headingOne">
-              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
-                Accordion Item #1
-              </button>
-            </h2>
-            <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
-              <div class="accordion-body">
-                <table class="table table-striped table-sm">
-                  <thead>
-                  <tr>
-                    <th>#</th>
-                    <th>Name</th>
-                    <th>Price</th>
-                    <th>Channel</th>
-                    <th>Sku</th>
-                    <th>Quantity</th>
-                    <th>Description</th>
-                    <th>Image</th>
-                  </tr>
-                  </thead>
-                  <tbody>
-        <tr>
+            </button>
 
-            <td>{{.Id}}</td>
-            <td>{{.Name}}</td>
-            <td>{{.Price}}</td>
-            <td>{{.Channel}}</td>
-            <td>{{.Sku}}</td>
-            <td>{{.Quantity}}</td>
-            <td>{{.Description}}</td>
-            <td>{{.Image}}</td>
-            </tr>
-              </tbody>
-               </table>
-                 </div>
-                  </div>
-                   </div>
-<!--          {{end}}-->
+          </h2>
+          <!--- Shopify inventory proudcts --->
+          <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
+            <div class="accordion-body">
+              <table class="table table-striped table-sm">
+                <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Name</th>
+                  <th>Price</th>
+                  <th>Channel</th>
+                  <th>Sku</th>
+                  <th>Quantity</th>
+                  <th>Description</th>
+                  <th>Image</th>
+                </tr>
+                </thead>
+                <tbody>
+                <!-- loop through all the products  -->
+                {{range .ChannelData}}
+                {{if(eq .Channel "Shopify")}}
+                <!-- if channel is shopify, woocommerce, etc, order by channel , give each accordion a unique id -->
+                <td>{{.Id}}</td>
+                <td>{{.Name}}</td>
+                <td>{{.Price}}</td>
+                <td>{{.Channel}}</td>
+                <td>{{.Sku}}</td>
+                <td>{{.Quantity}}</td>
+                <td>{{.Description}}</td>
+                <td><a href="/edit/{.Id}/products"> <button class="btn-link" value="Edit"></button></a></td>
+                </tr>
+                {{end}}
 
-        {{end}}
+                {{end}}
+                <!--- End of Loop -->
+                </tbody>
+              </table>
+            </div>
+          </div>
 
-          <!--- if shopify order all products under aaccordion, if shopify, ecwid, woocommerce, etc, order by channel -->
         </div>
+        <!--- EO Shopify -->
+
+        <!-- Wix inventory products -->
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="wixOne">
+
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#wixCollapse" aria-expanded="true" aria-controls="wixCollapse">
+              Wix Channel Products <span class="badge bg-primary">12</span>
+            </button>
+
+          </h2>
+          <div id="wixCollapse" class="accordion-collapse collapse " aria-labelledby="wixOne" data-bs-parent="#accordionExample">
+            <div class="accordion-body">
+              <table class="table table-striped table-sm">
+                <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Name</th>
+                  <th>Price</th>
+                  <th>Channel</th>
+                  <th>Sku</th>
+                  <th>Quantity</th>
+                  <th>Description</th>
+                  <th>Image</th>
+                </tr>
+                </thead>
+                <tbody>
+                <!-- loop through all the products  -->
+                {{range .ChannelData}}
+                {{if(eq .Channel "Wix")}}
+                <!-- if channel is shopify, woocommerce, etc, order by channel , give each accordion a unique id -->
+                <td>{{.Id}}</td>
+                <td>{{.Name}}</td>
+                <td>{{.Price}}</td>
+                <td>{{.Channel}}</td>
+                <td>{{.Sku}}</td>
+                <td>{{.Quantity}}</td>
+                <td>{{.Description}}</td>
+                <td><a href="/template/{.Id}/products" >Template</a></td>
+                </tr>
+                {{end}}
+
+                {{end}}
+                <!--- End of Loop -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+        <!--- EO Wix -->
+
+        <!-- Ecwid inventory products -->
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="ecwidOne">
+
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#ecwidCollapse" aria-expanded="true" aria-controls="ecwidCollapse">
+              Ecwid Channel Products <span class="badge bg-primary">12</span>
+            </button>
+          </h2>
+
+          <div id="ecwidCollapse" class="accordion-collapse collapse" aria-labelledby="ecwidOne" data-bs-parent="#accordionExample">
+            <div class="accordion-body">
+              <table class="table table-striped table-sm">
+                <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Name</th>
+                  <th>Price</th>
+                  <th>Channel</th>
+                  <th>Sku</th>
+                  <th>Quantity</th>
+                  <th>Description</th>
+                  <th>Image</th>
+                </tr>
+                </thead>
+                <tbody>
+                <!-- loop through all the products  -->
+                {{range .ChannelData}}
+                {{if(eq .Channel "Ecwid")}}
+                <!-- if channel is shopify, woocommerce, etc, order by channel , give each accordion a unique id -->
+                <td>{{.Id}}</td>
+                <td>{{.Name}}</td>
+                <td>{{.Price}}</td>
+                <td>{{.Channel}}</td>
+                <td>{{.Sku}}</td>
+                <td>{{.Quantity}}</td>
+                <td>{{.Description}}</td>
+                <td><a href="/template/{.Id}/products" >Template</a></td>
+                </tr>
+                <!--                                <p>Channels no synchronized by account or not permitted</p>-->
+                {{end}}
+
+                {{end}}
+                <!--- End of Loop -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+        <!--- EO Ecwid -->
+
+        <!-- Magento inventory products -->
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="magentoOne">
+
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#magentoCollapse" aria-expanded="true" aria-controls="magentoCollapse">
+              Magento Channel Products <span class="badge bg-primary">12</span>
+            </button>
+
+          </h2>
+          <div id="magentoCollapse" class="accordion-collapse collapse " aria-labelledby="magentoOne" data-bs-parent="#accordionExample">
+            <div class="accordion-body">
+              <table class="table table-striped table-sm">
+                <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Name</th>
+                  <th>Price</th>
+                  <th>Channel</th>
+                  <th>Sku</th>
+                  <th>Quantity</th>
+                  <th>Description</th>
+                  <th>Image</th>
+                </tr>
+                </thead>
+                <tbody>
+                <!-- loop through all the products  -->
+                {{range .ChannelData}}
+                {{if(eq .Channel "Magento")}}
+                <td>{{.Id}}</td>
+                <td>{{.Name}}</td>
+                <td>{{.Price}}</td>
+                <td>{{.Channel}}</td>
+                <td>{{.Sku}}</td>
+                <td>{{.Quantity}}</td>
+                <td>{{.Description}}</td>
+                <td><a href="/template/{.Id}/products" >Template</a></td>
+                </tr>
+                {{end}}
+
+                {{end}}
+                <!--- End of Loop -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+        <!--- EO Magento -->
+      </div>
       {{else}}
-        <h1>Channel has not been synced</h1>
-        {{end}}
-    </div>
+      <h1>Channel has not been synced</h1>
+      {{end}}
     <!--- Main Content -->
   </main>
 </div>

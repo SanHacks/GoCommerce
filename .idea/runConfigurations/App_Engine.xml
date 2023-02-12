@@ -1,5 +1,5 @@
 <component name="ProjectRunConfigurationManager">
-  <configuration default="false" name="App Engine" type="GoApplicationRunConfiguration" factoryName="Go Application">
+  <configuration default="false" name="App Engine" type="GoApplicationRunConfiguration" factoryName="Go Application" singleton="false">
     <module name="awesomeProject" />
     <working_directory value="$PROJECT_DIR$" />
     <kind value="FILE" />

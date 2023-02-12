@@ -38,7 +38,7 @@ func mainHandler(w http.ResponseWriter, r *http.Request) {
 
 }
 
-func searchHandler(w http.ResponseWriter, r *http.Request) {
+func searchHandler(w http.ResponseWriter, _ *http.Request) {
 	_, err := fmt.Fprint(w, searchResponse())
 	apiOut(w)
 	if err != nil {
@@ -46,7 +46,7 @@ func searchHandler(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
-func apiHandler(w http.ResponseWriter, r *http.Request) {
+func apiHandler(w http.ResponseWriter, _ *http.Request) {
 	_, err := fmt.Fprint(w, apiResponse())
 	//Send Requested Data As JSON
 	apiOut(w)
@@ -55,7 +55,7 @@ func apiHandler(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
-func productsHandler(w http.ResponseWriter, r *http.Request) {
+func productsHandler(w http.ResponseWriter) {
 	_, err := fmt.Fprint(w, MagentoGenerator())
 	if err != nil {
 		w.WriteHeader(http.StatusInternalServerError)
@@ -68,28 +68,28 @@ func productHandler(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusInternalServerError)
 	}
 }
-func imageHandler(w http.ResponseWriter, r *http.Request) {
+func imageHandler(w http.ResponseWriter, _ *http.Request) {
 	_, err := fmt.Fprint(w, GeneratorResponse("A product image"))
 	if err != nil {
 		w.WriteHeader(http.StatusInternalServerError)
 	}
 }
 
-func EcwidHandler(w http.ResponseWriter, r *http.Request) {
+func EcwidHandler(w http.ResponseWriter, _ *http.Request) {
 	_, err := fmt.Fprint(w, EcwidGenerator())
 	if err != nil {
 		w.WriteHeader(http.StatusInternalServerError)
 	}
 }
 
-func magentoHandler(w http.ResponseWriter, r *http.Request) {
+func magentoHandler(w http.ResponseWriter, _ *http.Request) {
 	_, err := fmt.Fprint(w, MagentoGenerator())
 	if err != nil {
 		w.WriteHeader(http.StatusInternalServerError)
 	}
 }
 
-func woocommerceHandler(w http.ResponseWriter, r *http.Request) {
+func woocommerceHandler(w http.ResponseWriter, _ *http.Request) {
 	_, err := fmt.Fprint(w, WoocommerceGenerator())
 	if err != nil {
 		w.WriteHeader(http.StatusInternalServerError)
@@ -155,7 +155,7 @@ func WoocommerceGenerator() any {
 
 }
 
-func shopifyHandler(w http.ResponseWriter, r *http.Request) {
+func shopifyHandler(w http.ResponseWriter, _ *http.Request) {
 	_, err := fmt.Fprint(w, shopifyGenerator())
 	if err != nil {
 		w.WriteHeader(http.StatusInternalServerError)
@@ -169,7 +169,7 @@ func webhookHandler(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
-func wixHandler(w http.ResponseWriter, r *http.Request) {
+func wixHandler(w http.ResponseWriter, _ *http.Request) {
 	_, err := fmt.Fprint(w, WixGenerator())
 	if err != nil {
 		w.WriteHeader(http.StatusInternalServerError)
@@ -177,7 +177,7 @@ func wixHandler(w http.ResponseWriter, r *http.Request) {
 }
 
 // AuthHandler Get Requested Access Tokens :: Step 1
-func AuthHandler(w http.ResponseWriter, r *http.Request) {
+func AuthHandler(w http.ResponseWriter, _ *http.Request) {
 	_, err := fmt.Fprint(w, getAccessedCode())
 	if err != nil {
 		w.WriteHeader(http.StatusInternalServerError)
@@ -185,7 +185,7 @@ func AuthHandler(w http.ResponseWriter, r *http.Request) {
 }
 
 // MagentoOrderHandler Get orders from Magento and Store To DB
-func MagentoOrderHandler(w http.ResponseWriter, r *http.Request) {
+func MagentoOrderHandler(w http.ResponseWriter, _ *http.Request) {
 	_, err := fmt.Fprint(w, MagentoOrderGen())
 	if err != nil {
 		w.WriteHeader(http.StatusInternalServerError)
@@ -200,7 +200,7 @@ func AccessTokenHandler(w http.ResponseWriter, r *http.Request) {
 }
 
 // Push products as requested from endpoint as JSON
-func pushHandler(w http.ResponseWriter, r *http.Request) {
+func pushHandler(w http.ResponseWriter, _ *http.Request) {
 	_, err := fmt.Fprint(w, pushGenerator(w))
 
 	if err != nil {

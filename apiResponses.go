@@ -307,7 +307,7 @@ func pushGenerator(w http.ResponseWriter) any {
 	//Request Products Information From the DB
 	productsData, _ := db.Query("SELECT id, name, price, channel, quantity, sku, description FROM products") // WHERE id = ?", id)
 	//Display all the products in the database to .html page for inventory management
-	products := []bobSync{}
+	var products []bobSync
 
 	//Loop through products and get variants
 	for productsData.Next() {
@@ -331,13 +331,15 @@ func pushGenerator(w http.ResponseWriter) any {
 			}*/
 
 		products = append(products, product)
+
 	}
 	//add headers to the response
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(http.StatusOK)
 	w.WriteHeader(http.StatusCreated)
 	productsReadyPush := json.NewEncoder(w).Encode(products)
-	pushToParty(products)
+	log.Println(productsReadyPush)
+	pushToParty(productsReadyPush)
 	return productsReadyPush
 }
 
