@@ -20,9 +20,9 @@ func main() {
 
 	//TEMPLATES FOR THE FRONTEND
 	//TODO:: ADD TEMPLATES HERE
-	tmpl, platform, products, inventory, integration, searchEngine := templates()
+	tmpl, platform, products, inventory, integration, searchEngine, product := templates()
 
-	templateHandler(tmpl, platform, products, inventory, integration, searchEngine)
+	templateHandler(tmpl, platform, products, inventory, integration, searchEngine, product)
 
 	http.Handle("/", router)
 	port := openPort()

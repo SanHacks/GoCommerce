@@ -58,7 +58,7 @@ func platfomrRouter(router *mux.Router) {
 
 // Execute the templates functions and push the data to templates
 // Front End routes
-func templateHandler(tmpl, platform, products, inventory, integration, searchEngine *template.Template) {
+func templateHandler(tmpl, platform, products, inventory, integration, searchEngine, product *template.Template) {
 	//AIGEN HOMEPAGE ROUTER
 
 	//TODO:: Remove This Route From Project
@@ -302,12 +302,6 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 	})
 	http.HandleFunc("/search", func(w http.ResponseWriter, r *http.Request) {
 
-		//log.Println(r)
-		//Log and store request to mysql database
-		db, _ := startDB()
-		//Insert the request into the database
-		db.Exec("INSERT INTO PlatformLogs (request, timestamp) VALUES (?, ?)", r, time.Now())
-		log.Println("Request Logged")
 		if r.Method == http.MethodGet {
 
 			db, _ := startDB()
@@ -321,7 +315,8 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 				//Add The Pointed Data To Payload
 				products = append(products, product)
 			}
-
+			db.Exec("INSERT INTO PlatformLogs (request, timestamp) VALUES (?, ?)", r, time.Now())
+			log.Println("Request Logged")
 			//inventory.Execute(w, products)
 			log.Println("Inventory Page Loaded")
 			//log.Println("Products: ", products)
@@ -351,7 +346,7 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 
 			db, _ := startDB()
 
-			productsData, _ := db.Query("SELECT id, name, price, channel, quantity, sku, description FROM products limit 10") // WHERE id = ?", id)
+			productsData, _ := db.Query("SELECT id, name, price, channel, quantity, sku, description FROM products WHERE name LIKE ?", "%"+inputData+"%") // WHERE id = ?", id)
 			//Display all the products in the database to .html page for inventory management
 			var products []Product
 			for productsData.Next() {
@@ -384,7 +379,8 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 					Success     bool
 					Channel     any
 					ChannelData any
-				}{Success: false, Channel: GeneratePush, ChannelData: products})
+					Search      string
+				}{Success: false, Channel: GeneratePush, ChannelData: products, Search: inputData})
 			}
 			return
 		}
@@ -490,4 +486,28 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 		}
 
 	})
+	//Get Product from proudct id and display in template product.html page for inventory management
+	http.HandleFunc("/product", func(w http.ResponseWriter, r *http.Request) {
+		//Get Product ID from URL
+		id := r.URL.Query().Get("id")
+
+		//Get Product Data from Database
+		db, _ := startDB()
+		productsData, _ := db.Query("SELECT id, name, price, channel, quantity, sku, description, image FROM products WHERE id = ?", id)
+		//Display all the products in the database to .html page for inventory management
+		var products []Product
+		for productsData.Next() {
+			var product Product
+			productsData.Scan(&product.Id, &product.Name, &product.Price, &product.Channel, &product.Quantity, &product.Sku, &product.Description, &product.Image)
+			products = append(products, product)
+		}
+		log.Println("Product ID: ", id)
+		log.Println("Product Data: ", products)
+		product.Execute(w, struct {
+			Success     bool
+			ChannelData any
+		}{Success: false, ChannelData: products})
+		return
+	})
+
 }
