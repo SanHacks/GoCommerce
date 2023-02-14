@@ -6,6 +6,10 @@ import (
 	"time"
 )
 
+// Get Proucts from Shopify Store using API Key
+// Insert Product into database
+// Inserts our data into the users table and returns with the result and a possible error.
+// Check if product already exists. If it does, update it
 func pullProducts(products shopifyProducts) {
 	//Loop Through Products
 	for i := 0; i < len(products.Products); i++ {
@@ -14,9 +18,7 @@ func pullProducts(products shopifyProducts) {
 		if err != nil {
 			panic(err.Error())
 		}
-		//Instert Product into database
-		// Inserts our data into the users table and returns with the result and a possible error.
-		//Check if product already exists. If it does, update it
+
 		collection := db.QueryRow(`SELECT sku FROM products WHERE sku = ?`, products.Products[i].Id)
 		var sku string
 		// Defining t in UTC for Unix method
@@ -27,7 +29,7 @@ func pullProducts(products shopifyProducts) {
 			fmt.Println("Product already exists")
 			//Update product
 			_, err = db.Exec(`UPDATE products SET name = ?, price = ?, quantity = ?, weight = ?, description = ?, image = ?, updated_at = ? WHERE sku = ?`,
-				products.Products[i].Title, products.Products[i].Variants[0].Price, products.Products[i].Variants[0].InventoryQuantity, products.Products[i].Variants[0].Weight, products.Products[i].BodyHtml, products.Products[i].Image, currentTime, products.Products[i].Id)
+				products.Products[i].Title, products.Products[i].Variants[0].Price, products.Products[i].Variants[0].InventoryQuantity, products.Products[i].Variants[0].Weight, products.Products[i].BodyHtml, products.Products[i].Image.Src, currentTime, products.Products[i].Id)
 			//Update variants as well if they exist
 			if len(products.Products[i].Variants) > 1 {
 				//Loop through variants
@@ -41,24 +43,29 @@ func pullProducts(products shopifyProducts) {
 		} else {
 			//If product doesn't exist, insert it
 			_, err = db.Exec(`INSERT INTO products (name, sku, price, quantity, weight, description, image,url_key,channel ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-				products.Products[i].Title, products.Products[i].Id, products.Products[i].Variants[0].Price, products.Products[i].Variants[0].InventoryQuantity, products.Products[i].Variants[0].Weight, products.Products[i].BodyHtml, products.Products[i].Image, products.Products[i].Handle, "Shopify")
+				products.Products[i].Title, products.Products[i].Id, products.Products[i].Variants[0].Price, products.Products[i].Variants[0].InventoryQuantity, products.Products[i].Variants[0].Weight, products.Products[i].BodyHtml, products.Products[i].Image.Src, products.Products[i].Handle, "Shopify")
 		}
+
 		//If there are variants, insert them as well
 		for j := 0; j < len(products.Products[i].Variants); j++ {
 			fmt.Println(products.Products[i].Variants[j].Title)
 			fmt.Println(products.Products[i].Variants[j].Price)
 			_, err = db.Exec(`INSERT INTO products (name, sku, price, quantity, weight, description, image,url_key,channel, parent_sku ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-				products.Products[i].Variants[j].Title, products.Products[i].Variants[j].Id, products.Products[i].Variants[j].Price, products.Products[i].Variants[j].InventoryQuantity, products.Products[i].Variants[j].Weight, products.Products[i].BodyHtml, products.Products[i].Image, products.Products[i].Id, "Shopify", products.Products[i].Id)
+				products.Products[i].Variants[j].Title, products.Products[i].Variants[j].Id, products.Products[i].Variants[j].Price, products.Products[i].Variants[j].InventoryQuantity, products.Products[i].Variants[j].Weight, products.Products[i].BodyHtml, products.Products[i].Image.Src, products.Products[i].Id, "Shopify", products.Products[i].Id)
 		}
+
 	}
 }
 
+// Pull Magento Products from Magneto Through API and insert into database
+// PullMagento checks if the product already exists in the database
+// Check if the product already exists
+// If it does, update the product
+// If it doesn't, insert the product
 func pullMagento(products magentoProducts, db *sql.DB, err error) {
 	for i := 0; i < len(products.Items); i++ {
 		fmt.Println(products.Items[i].Name)
-		//Check if the product already exists
-		//If it does, update the product
-		//If it doesn't, insert the product
+
 		Stuff := db.QueryRow(`SELECT sku FROM products WHERE sku = ?`, products.Items[i].Sku)
 
 		var sku string
@@ -88,6 +95,7 @@ func pullMagento(products magentoProducts, db *sql.DB, err error) {
 	}
 }
 
+// Last Step of the Wix Oauth process
 func saveTokens(err error, Tokens WixOauth) error {
 	db, err := sql.Open("mysql", "root:root@tcp(127.0.0.1:8889)/goweb")
 	if err != nil {

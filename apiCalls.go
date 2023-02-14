@@ -192,7 +192,7 @@ func getMagentoProducts() string {
 		return ""
 	}
 	req.Header.Add("Accept-Encoding", "application/json")
-	req.Header.Add("Authorization", "Bearer zcww6pt1ujvgnpqfkocbav57plnj9u0e")
+	req.Header.Add("Authorization", MagentoStore)
 	req.Header.Add("Cookie", "PHPSESSID=71f3b72cec9017e350dd5b2230904443")
 
 	res, err := client.Do(req)
@@ -407,8 +407,9 @@ func getAccessToken(code string) []byte {
 //
 //}
 
+// Make call to Shopify to get products and return as JSON
 func getShopifyProducts() string {
-	url := "https://2b4dfe.myshopify.com/admin/api/2022-07/products.json"
+	url := "https://mulalo-6254.myshopify.com/admin/api/2022-07/products.json"
 	method := "GET"
 
 	client := &http.Client{}
@@ -418,7 +419,7 @@ func getShopifyProducts() string {
 		fmt.Println(err)
 		return ""
 	}
-	req.Header.Add("X-Shopify-Access-Token", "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")
+	req.Header.Add("X-Shopify-Access-Token", ShopifyAdminToken)
 
 	res, err := client.Do(req)
 	if err != nil {
@@ -500,4 +501,8 @@ func getWixTokens(wixCode string) string {
 	}
 
 	return string(body)
+}
+
+func getShopifyTokens(shopifyCode string) string {
+	return ""
 }

@@ -921,7 +921,19 @@ type shopifyProducts struct {
 			Values    []string `json:"values"`
 		} `json:"options"`
 		Images []interface{} `json:"images"`
-		Image  interface{}   `json:"image"`
+		Image  struct {
+			ProductId         int64         `json:"product_id"`
+			Id                int64         `json:"id"`
+			Position          int           `json:"position"`
+			CreatedAt         time.Time     `json:"created_at"`
+			UpdatedAt         time.Time     `json:"updated_at"`
+			Alt               interface{}   `json:"alt"`
+			Width             int           `json:"width"`
+			Height            int           `json:"height"`
+			Src               string        `json:"src"`
+			VariantIds        []interface{} `json:"variant_ids"`
+			AdminGraphqlApiId string        `json:"admin_graphql_api_id"`
+		} `json:"image"`
 	} `json:"products"`
 }
 

@@ -352,8 +352,12 @@
   <button class="navbar-toggler position-absolute d-md-none collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sidebarMenu" aria-controls="sidebarMenu" aria-expanded="false" aria-label="Toggle navigation">
     <span class="navbar-toggler-icon"></span>
   </button>
-  <input class="form-control form-control-dark w-100 rounded-0 border-0" type="text" placeholder="Search" aria-label="Search">
-  <div class="navbar-nav">
+
+  <form method="POST" action="/search" class="w-100">
+    <input class="form-control w-100 form-control-dark rounded-0 border-0" type="text" name="seachContext" placeholder="Search" aria-label="Search">
+  </form>
+
+    <div class="navbar-nav">
     <div class="nav-item text-nowrap">
       <a class="nav-link px-3" href="#">Sign out</a>
     </div>
@@ -482,16 +486,28 @@
 
           <input type="submit" class="btn btn-lg" value="Ecwid" name="channel" style=" width: 100%;background: linear-gradient(90deg, rgba(14,14,12,0.57), rgb(0,0,0), rgba(14,14,12,0.57), rgb(0,0,0));">
         </form>
+          <br>
         <form method="POST">
           <input type="submit" class="btn btn-lg" value="Magento" name="channel" style="width: 100%;background: linear-gradient(90deg, rgb(235,82,2), rgb(151,102,73), rgb(181,121,89), rgb(102,44,11));">
         </form>
+        <br>
         <form method="POST">
           <input type="submit" class="btn btn-lg" value="Wix" name="channel" style=" width: 100%;background: linear-gradient(90deg, rgba(14,14,12,0.57), rgb(0,0,0), rgba(14,14,12,0.57), rgb(0,0,0));">
         </form>
-        <form method="POST">
-          <input type="submit" class="btn btn-lg" value="Shopify" name="channel" style="width: 100%;background: linear-gradient(90deg, #4c9470 0%, #affa64 100%, rgba(44,249,78,0.41) 100%);">
-        </form>
+        <br>
+        <br>
+        <br>
+       <div class="card-body">
+         <form method="POST">
+           <!-- field to fill in the channel name followd by .shopify.com/ -->
 
+           <input type="text" name="storeName" placeholder="Shopify Store Name" style="width: 100%;background: linear-gradient(90deg, rgba(213,213,203,0.57), rgb(241,241,241), rgba(197,197,166,0.57), rgb(255,255,255));">
+           <comment>Example: gundo.shopify.com</comment>
+           <br>
+
+           <input type="submit" class="btn btn-lg" value="Shopify" name="channel" style="width: 100%;background: linear-gradient(90deg, #4c9470 0%, #affa64 100%, rgba(44,249,78,0.41) 100%);">
+         </form>
+       </div>
       </div>
     </div>
     <!--- Main Content -->

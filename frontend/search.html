@@ -351,7 +351,7 @@
     <button class="navbar-toggler position-absolute d-md-none collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sidebarMenu" aria-controls="sidebarMenu" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
     </button>
-   <form method="POST">
+   <form method="POST" action="/search" class="w-100">
     <input class="form-control w-100 form-control-dark rounded-0 border-0" type="text" name="seachContext" placeholder="Search" aria-label="Search">
    </form>
     <div class="navbar-nav">
@@ -698,7 +698,7 @@
                 <!--- EO Magento -->
             </div>
             {{else}}
-            <h1>Channel has not been synced</h1>
+            <h1>No results found for {{.Search}}</h1>
             {{end}}
 
         </div>

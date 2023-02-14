@@ -286,12 +286,16 @@ func getAccessTokens(code string) string {
 	return hisToken
 }
 
+// Get the products from the API and unmarshal them into the struct,
+// check if the product already exists,
+// if it does, update the product in the DB
 func shopifyGenerator() string {
 	var products shopifyProducts
 	err := json.Unmarshal([]byte(getShopifyProducts()), &products)
 	if err != nil {
 		fmt.Println(err)
 	}
+	//DB Connection
 	pullProducts(products)
 	return strconv.Itoa(len(products.Products))
 
