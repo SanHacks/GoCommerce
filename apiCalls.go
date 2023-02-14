@@ -304,8 +304,8 @@ func pushToParty(Payload any) any {
 		return ""
 	}
 	req.Header.Add("Content-Type", "application/json")
-	//req.Header.Add("Authorization", "g7gfhH8UgGXYfVTAypAr08ytMWcc2NCj7MrL7htCCwE.eyJpbnN0YW5jZUlkIjoiZGU3ZTQ1Y2QtNjNhYi00MWFhLWE1ODgtMTRlYTJmYjBkZmNiIiwiYXBwRGVmSWQiOiIyMmJlZjM0NS0zYzViLTRjMTgtYjc4Mi03NGQ0MDg1MTEyZmYiLCJtZXRhU2l0ZUlkIjoiZGU3ZTQ1Y2QtNjNhYi00MWFhLWE1ODgtMTRlYTJmYjBkZmNiIiwic2lnbkRhdGUiOiIyMDIzLTAyLTA5VDA5OjI1OjA4LjU4M1oiLCJ1aWQiOiJmMjY2OTdmMC0zYjBiLTQ2Y2EtYThkYi1lMDkwODM2ZGE5NTAiLCJwZXJtaXNzaW9ucyI6Ik9XTkVSIiwiZGVtb01vZGUiOmZhbHNlLCJzaXRlT3duZXJJZCI6ImYyNjY5N2YwLTNiMGItNDZjYS1hOGRiLWUwOTA4MzZkYTk1MCIsInNpdGVNZW1iZXJJZCI6ImYyNjY5N2YwLTNiMGItNDZjYS1hOGRiLWUwOTA4MzZkYTk1MCIsImV4cGlyYXRpb25EYXRlIjoiMjAyMy0wMi0wOVQxMzoyNTowOC41ODNaIiwibG9naW5BY2NvdW50SWQiOiJmMjY2OTdmMC0zYjBiLTQ2Y2EtYThkYi1lMDkwODM2ZGE5NTAifQ")
-	//req.Header.Add("Cookie", "XSRF-TOKEN=1675796066|GdCAx78xhYpk")
+	req.Header.Add("Authorization", "g7gfhH8UgGXYfVTAypAr08ytMWcc2NCj7MrL7htCCwE.eyJpbnN0YW5jZUlkIjoiZGU3ZTQ1Y2QtNjNhYi00MWFhLWE1ODgtMTRlYTJmYjBkZmNiIiwiYXBwRGVmSWQiOiIyMmJlZjM0NS0zYzViLTRjMTgtYjc4Mi03NGQ0MDg1MTEyZmYiLCJtZXRhU2l0ZUlkIjoiZGU3ZTQ1Y2QtNjNhYi00MWFhLWE1ODgtMTRlYTJmYjBkZmNiIiwic2lnbkRhdGUiOiIyMDIzLTAyLTA5VDA5OjI1OjA4LjU4M1oiLCJ1aWQiOiJmMjY2OTdmMC0zYjBiLTQ2Y2EtYThkYi1lMDkwODM2ZGE5NTAiLCJwZXJtaXNzaW9ucyI6Ik9XTkVSIiwiZGVtb01vZGUiOmZhbHNlLCJzaXRlT3duZXJJZCI6ImYyNjY5N2YwLTNiMGItNDZjYS1hOGRiLWUwOTA4MzZkYTk1MCIsInNpdGVNZW1iZXJJZCI6ImYyNjY5N2YwLTNiMGItNDZjYS1hOGRiLWUwOTA4MzZkYTk1MCIsImV4cGlyYXRpb25EYXRlIjoiMjAyMy0wMi0wOVQxMzoyNTowOC41ODNaIiwibG9naW5BY2NvdW50SWQiOiJmMjY2OTdmMC0zYjBiLTQ2Y2EtYThkYi1lMDkwODM2ZGE5NTAifQ")
+	req.Header.Add("Cookie", "XSRF-TOKEN=1675796066|GdCAx78xhYpk")
 
 	res, err := client.Do(req)
 	if err != nil {
@@ -318,14 +318,17 @@ func pushToParty(Payload any) any {
 		}
 	}(res.Body)
 
-	body, err := ioutil.ReadAll(res.Body)
+	_, err = ioutil.ReadAll(res.Body)
 	if err != nil {
 		fmt.Println(err)
 		return ""
 	}
-	fmt.Println(string(body))
+	//fmt.Println(string(body))
 
-	return ""
+	//rediarect to /inventory
+
+	//redirect to /inventory
+	return "" /*string(body)*/
 }
 
 func getEcwidCode() string {
@@ -442,7 +445,7 @@ func getShopifyProducts() string {
 	return string(body)
 }
 
-// TODO:: Step 3, Now Get and Map all the payload required data. Final Stage
+// TODO::Step 3, Now Get and Map all the payload required data. Final Stage
 func getWixTokens(wixCode string) string {
 	url := "https://www.wixapis.com/oauth/access"
 	method := "POST"
@@ -503,6 +506,59 @@ func getWixTokens(wixCode string) string {
 	return string(body)
 }
 
-func getShopifyTokens(shopifyCode string) string {
-	return ""
+func getShopifyTokens() string {
+	//The merchant makes a request to install the app.
+	//
+	//The app redirects to Shopify to load the OAuth grant screen and requests the merchant to authorize the required scopes.
+	//
+	//The merchant authorizes the app by consenting to the requested scopes.
+	//
+	//The app receives an authorization grant. This is a temporary credential representing the authorization.
+	//
+	//The app requests an access token by authenticating with Shopify and presenting the authorization grant.
+	//
+	//Shopify authenticates the app, validates the authorization grant, and then issues and returns an access token. The app can now request data from Shopify.
+	//
+	//The app uses the access token to make requests to the Shopify API.
+	//
+	//Shopify validates the access token and returns the requested data.
+	url := "https://mulalo-6254.myshopify.com/admin/oauth/access_token"
+	method := "POST"
+
+	payload := shopifyPayload{
+		//GrantType:    "authorization_code",
+		ClientId:     ShopifyClientId,
+		ClientSecret: ShopifyClientSecret,
+		ApiKey:       ShopifyApiKey,
+		//Code:         shopifyCode,
+	}
+
+	bodyLoaded, err := json.Marshal(payload)
+
+	log.Println("PAYLOAD: ", bodyLoaded)
+	client := &http.Client{}
+	req, err := http.NewRequest(method, url, bytes.NewReader(bodyLoaded))
+
+	if err != nil {
+		fmt.Println(err)
+		return ""
+	}
+	req.Header.Add("Content-Type", "application/json")
+	//req.Header.Add("X-Shopify-Access-Token", ShopifyAdminToken)
+
+	res, err := client.Do(req)
+	if err != nil {
+		fmt.Println(err)
+		return ""
+	}
+	defer res.Body.Close()
+
+	body, err := ioutil.ReadAll(res.Body)
+	if err != nil {
+		fmt.Println(err)
+		return ""
+	}
+	fmt.Println(string(body))
+
+	return string(body)
 }

@@ -1,6 +1,7 @@
 package main
 
 import (
+	"database/sql"
 	"encoding/json"
 	"fmt"
 	"github.com/gorilla/mux"
@@ -280,10 +281,53 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 			log.Println("Search Query: ", details.QueryIn)
 			var GeneratePush = ""
 			if productId == SYNC {
-				var GeneratePush = pushGenerator(w)
-				if GeneratePush != "" {
-					log.Println(GeneratePush)
+
+				db, err := sql.Open("mysql", "root:root@tcp(127.0.0.1:8889)/goweb")
+				if err != nil {
+					panic(err.Error())
 				}
+
+				//Request Products Information From the DB
+				productsData, _ := db.Query("SELECT id, name, price, channel, quantity, sku, description FROM products") // WHERE id = ?", id)
+				//Display all the products in the database to .html page for inventory management
+				var products []bobSync
+
+				//Loop through products and get variants
+				for productsData.Next() {
+					var product bobSync
+					productsData.Scan(&product.Id, &product.Name, &product.Price, &product.Channel, &product.Quantity, &product.Sku, &product.Description)
+					/*		for variants := 0; variants < variants; variants++ {
+							variantInfo, err := db.Query("SELECT id, name, price, channel, quantity, sku, description,parent_sku FROM products WHERE parent_sku != nil")
+
+							if err != nil {
+								log.Println(err)
+							} else {
+								for variantInfo.Next() {
+									var storeStuff bobSync
+
+									variantInfo.Scan(&storeStuff.Variants.Sku, &storeStuff.Variants.Id, &storeStuff.Variants.Price, &storeStuff.Variants.Quantity, &storeStuff.Variants.Description, &storeStuff.Variants.Channel)
+									products = append(products, product, storeStuff)
+
+								}
+							}
+
+						}*/
+
+					products = append(products, product)
+
+				}
+				//add headers to the response
+				w.Header().Set("Content-Type", "application/json")
+				w.WriteHeader(http.StatusOK)
+				w.WriteHeader(http.StatusCreated)
+				productsReadyPush := json.NewEncoder(w).Encode(products)
+				log.Println(productsReadyPush)
+				pushToParty(products)
+
+				//var GeneratePush = pushGenerator(w)
+				//if GeneratePush != "" {
+				log.Println(products)
+				//}
 			}
 
 			//inventory.Execute(w, products)
@@ -358,10 +402,7 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 			log.Println("Search Query: ", actionInput+" "+inputData)
 			var GeneratePush = ""
 			if actionInput == SYNC {
-				var GeneratePush = pushToParty(products)
-				if GeneratePush != "" {
-					log.Println(GeneratePush)
-				}
+				pushToParty(products)
 			}
 
 			//inventory.Execute(w, products)
@@ -393,7 +434,11 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 	//AUTH Pages
 	authFactory(integration)
 
+	//Wix Auth
 	wixAuth()
+	//Shopify Auth
+	shopifyAuth()
+
 	//Get Product from proudct id and display in template product.html page for inventory management
 	http.HandleFunc("/product", func(w http.ResponseWriter, r *http.Request) {
 		//Get Product ID from URL

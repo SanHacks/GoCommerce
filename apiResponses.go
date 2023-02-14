@@ -343,7 +343,7 @@ func pushGenerator(w http.ResponseWriter) any {
 	w.WriteHeader(http.StatusCreated)
 	productsReadyPush := json.NewEncoder(w).Encode(products)
 	log.Println(productsReadyPush)
-	pushToParty(productsReadyPush)
+	pushToParty(products)
 	return productsReadyPush
 }
 

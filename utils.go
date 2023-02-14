@@ -25,3 +25,15 @@ func currentTime() int64 {
 
 	return currentTime
 }
+
+func shopifySanitizer(details Products) any {
+	//Get the shop name from the user
+	//if shop is not empty then redirect to /integration
+	//get name from input field strip the .myshopify.com and anything that is not wanted
+	shop := strings.SplitAfterN(details.shopName, ".", 2)[0]
+	//redirect to the shopify url, remove https:// or http:// from the shop name
+	shop = strings.Replace(shop, "https://", "", -1)
+	shop = strings.Replace(shop, "http://", "", -1)
+	shop = strings.Replace(shop, "www.", "", -1)
+	return shop
+}

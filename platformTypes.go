@@ -862,6 +862,7 @@ type Products struct {
 	QueryIn  string
 	Products []Product
 	Action   string
+	shopName string
 }
 
 type WixOauth struct {
@@ -967,4 +968,11 @@ type bodyPayload struct {
 	ClientId     string `json:"client_id"`
 	Code         string `json:"code"`
 	ClientSecret string `json:"client_secret"`
+}
+
+type shopifyPayload struct {
+	ClientId     string
+	ClientSecret string
+	Code         string
+	ApiKey       string
 }
