@@ -106,9 +106,6 @@ func saveTokens(err error, Tokens WixOauth) error {
 		if err != nil {
 		}
 	}(db)
-
-	//Prepare statement for inserting data
-
 	_, err = db.Exec(`INSERT INTO access_tokens (access_token, refresh_token) VALUES (?, ?)`, Tokens.AccessToken, Tokens.RefreshToken)
 	return err
 }

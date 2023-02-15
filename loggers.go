@@ -5,6 +5,8 @@ import (
 	"net/http"
 )
 
+// WixLogger
+// Log wix auth request info
 func WixLogger(r *http.Request) {
 	log.Println("Wix Auth")
 	log.Println(r.URL.Query())
