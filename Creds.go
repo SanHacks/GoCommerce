@@ -12,4 +12,5 @@ const (
 	ShopifyClientSecret = "7c67e8b572198468af4efccb9b33d3cd"
 	ShopifyAdminToken   = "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"
 	ShopifyApiKey       = "04c90a80afaf93825470edda72a0cc6f"
+	EcwidToken          = "secret_SAcMg15QWLpdRHrCbgvtrngQPBvEMnME"
 )

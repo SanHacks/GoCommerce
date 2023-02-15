@@ -40,6 +40,7 @@ func platfomrRouter(router *mux.Router) {
 	*/
 	//ECWID
 	router.HandleFunc("/api/ecwid", EcwidHandler)
+	router.HandleFunc("/api/ecwid/orders", EcwidOrdersHandler)
 	//WOO
 	router.HandleFunc("/api/woocommerce", woocommerceHandler)
 

@@ -124,6 +124,57 @@ func EcwidGenerator() any {
 	return products.Count
 }
 
+// EcwidOrdersGenerator GET ORDERS FROM ECWID
+func EcwidOrdersGenerator() any {
+	var orders ecwidOrders
+	err := json.Unmarshal([]byte(getEcwidOrders()), &orders)
+	if err != nil {
+		fmt.Println(err)
+	}
+	db, err := sql.Open("mysql", "root:root@tcp(127.0.0.1:8889)/goweb")
+	if err != nil {
+		panic(err.Error())
+	}
+	defer func(db *sql.DB) {
+		err := db.Close()
+		if err != nil {
+		}
+	}(db)
+
+	for i := 0; i < len(orders.Items); i++ {
+		//Check if the order already exists
+		//If it does, update the order
+		//If it doesn't, insert the order
+		Stuff := db.QueryRow(`SELECT orderNumber FROM orders WHERE orderNumber = ?`, orders.Items[i].OrderNumber)
+
+		var orderNumber int
+		// Defining t in UTC for Unix method
+		t := time.Now().UTC()
+
+		// Calling Unix method
+		currentTime := t.Unix()
+
+		FoundStuff := Stuff.Scan(&orderNumber)
+
+		fmt.Println("FoundStuff", FoundStuff)
+
+		if FoundStuff == nil {
+			fmt.Println("Order already exists")
+
+			_, err = db.Exec(`UPDATE orders SET orderNumber = ?, orderStatus = ?, orderTotal = ?, orderDate = ?, updated_at = ? WHERE orderNumber = ?`,
+				orders.Items[i].OrderNumber, orders.Items[i].PaymentStatus, orders.Items[i].Total, orders.Items[i].CreateDate, currentTime, orders.Items[i].OrderNumber)
+
+		} else {
+			_, err = db.Exec(`INSERT INTO orders (orderNumber, orderStatus, orderTotal, orderDate, updated_at) VALUES (?, ?, ?, ?, ?)`,
+				orders.Items[i].OrderNumber, orders.Items[i].PaymentStatus, orders.Items[i].Total, orders.Items[i].CreateDate, currentTime)
+			fmt.Println("Order added", orders.Items[i].OrderNumber, " ", orders.Items[i].PaymentStatus, " ", orders.Items[i].Total, " ", orders.Items[i].CreateDate, " ", currentTime)
+		}
+
+	}
+
+	return orders.Count
+}
+
 // WixGenerator :Get products from Wix and insert them into the database
 // Get the products from the API and unmarshal them into the struct
 // check if the product already exists

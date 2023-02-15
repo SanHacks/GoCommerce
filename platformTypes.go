@@ -976,3 +976,145 @@ type shopifyPayload struct {
 	Code         string
 	ApiKey       string
 }
+type ecwidOrders struct {
+	Total  int `json:"total"`
+	Count  int `json:"count"`
+	Offset int `json:"offset"`
+	Limit  int `json:"limit"`
+	Items  []struct {
+		Id                              string        `json:"id"`
+		RefundedAmount                  int           `json:"refundedAmount"`
+		Subtotal                        float64       `json:"subtotal"`
+		SubtotalWithoutTax              float64       `json:"subtotalWithoutTax"`
+		Total                           float64       `json:"total"`
+		TotalWithoutTax                 float64       `json:"totalWithoutTax"`
+		GiftCardRedemption              int           `json:"giftCardRedemption"`
+		TotalBeforeGiftCardRedemption   float64       `json:"totalBeforeGiftCardRedemption"`
+		GiftCardDoubleSpending          bool          `json:"giftCardDoubleSpending"`
+		Email                           string        `json:"email"`
+		PaymentMethod                   string        `json:"paymentMethod,omitempty"`
+		Tax                             float64       `json:"tax"`
+		CustomerTaxExempt               bool          `json:"customerTaxExempt"`
+		CustomerTaxId                   string        `json:"customerTaxId,omitempty"`
+		CustomerTaxIdValid              bool          `json:"customerTaxIdValid"`
+		B2BB2C                          string        `json:"b2b_b2c"`
+		ReversedTaxApplied              bool          `json:"reversedTaxApplied"`
+		CustomerRequestedInvoice        bool          `json:"customerRequestedInvoice"`
+		CustomerFiscalCode              string        `json:"customerFiscalCode"`
+		ElectronicInvoicePecEmail       string        `json:"electronicInvoicePecEmail"`
+		ElectronicInvoiceSdiCode        string        `json:"electronicInvoiceSdiCode"`
+		IpAddress                       string        `json:"ipAddress,omitempty"`
+		CouponDiscount                  int           `json:"couponDiscount"`
+		PaymentStatus                   string        `json:"paymentStatus"`
+		FulfillmentStatus               string        `json:"fulfillmentStatus"`
+		OrderNumber                     int           `json:"orderNumber"`
+		VendorOrderNumber               string        `json:"vendorOrderNumber"`
+		PublicUid                       string        `json:"publicUid"`
+		RefererUrl                      string        `json:"refererUrl,omitempty"`
+		OrderComments                   string        `json:"orderComments,omitempty"`
+		VolumeDiscount                  int           `json:"volumeDiscount"`
+		CustomerId                      int           `json:"customerId,omitempty"`
+		MembershipBasedDiscount         int           `json:"membershipBasedDiscount"`
+		TotalAndMembershipBasedDiscount int           `json:"totalAndMembershipBasedDiscount"`
+		CustomSurcharges                []interface{} `json:"customSurcharges"`
+		Discount                        int           `json:"discount"`
+		UsdTotal                        float64       `json:"usdTotal"`
+		GlobalReferer                   string        `json:"globalReferer,omitempty"`
+		CreateDate                      string        `json:"createDate"`
+		UpdateDate                      string        `json:"updateDate"`
+		CreateTimestamp                 int           `json:"createTimestamp"`
+		UpdateTimestamp                 int           `json:"updateTimestamp"`
+		Items                           []struct {
+			Id                         int     `json:"id"`
+			ProductId                  int     `json:"productId"`
+			CategoryId                 int     `json:"categoryId"`
+			Price                      float64 `json:"price"`
+			PriceWithoutTax            float64 `json:"priceWithoutTax"`
+			ProductPrice               float64 `json:"productPrice"`
+			Sku                        string  `json:"sku"`
+			Quantity                   int     `json:"quantity"`
+			ShortDescription           string  `json:"shortDescription,omitempty"`
+			ShortDescriptionTranslated struct {
+				En string `json:"en"`
+			} `json:"shortDescriptionTranslated"`
+			Tax             float64 `json:"tax"`
+			Shipping        int     `json:"shipping"`
+			QuantityInStock int     `json:"quantityInStock"`
+			Name            string  `json:"name"`
+			NameTranslated  struct {
+				En string `json:"en"`
+			} `json:"nameTranslated"`
+			IsShippingRequired    bool   `json:"isShippingRequired"`
+			Weight                int    `json:"weight"`
+			TrackQuantity         bool   `json:"trackQuantity"`
+			FixedShippingRateOnly bool   `json:"fixedShippingRateOnly"`
+			ImageUrl              string `json:"imageUrl,omitempty"`
+			SmallThumbnailUrl     string `json:"smallThumbnailUrl,omitempty"`
+			HdThumbnailUrl        string `json:"hdThumbnailUrl,omitempty"`
+			FixedShippingRate     int    `json:"fixedShippingRate"`
+			Digital               bool   `json:"digital"`
+			ProductAvailable      bool   `json:"productAvailable"`
+			CouponApplied         bool   `json:"couponApplied"`
+			SelectedOptions       []struct {
+				Name           string `json:"name"`
+				NameTranslated struct {
+					En string `json:"en"`
+				} `json:"nameTranslated"`
+				Value           string `json:"value"`
+				ValueTranslated struct {
+					En string `json:"en"`
+				} `json:"valueTranslated"`
+				ValuesArray []string `json:"valuesArray"`
+				Selections  []struct {
+					SelectionTitle        string `json:"selectionTitle"`
+					SelectionModifier     int    `json:"selectionModifier"`
+					SelectionModifierType string `json:"selectionModifierType"`
+				} `json:"selections"`
+				Type string `json:"type"`
+			} `json:"selectedOptions,omitempty"`
+			Taxes []struct {
+				Name                    string  `json:"name"`
+				Value                   int     `json:"value"`
+				Total                   float64 `json:"total"`
+				TaxOnDiscountedSubtotal float64 `json:"taxOnDiscountedSubtotal"`
+				TaxOnShipping           int     `json:"taxOnShipping"`
+				IncludeInPrice          bool    `json:"includeInPrice"`
+				SourceTaxRateId         int     `json:"sourceTaxRateId"`
+				SourceTaxRateType       string  `json:"sourceTaxRateType"`
+			} `json:"taxes,omitempty"`
+			Dimensions struct {
+				Length int `json:"length"`
+				Width  int `json:"width"`
+				Height int `json:"height"`
+			} `json:"dimensions,omitempty"`
+			DiscountsAllowed   bool `json:"discountsAllowed,omitempty"`
+			Taxable            bool `json:"taxable"`
+			GiftCard           bool `json:"giftCard,omitempty"`
+			IsCustomerSetPrice bool `json:"isCustomerSetPrice"`
+			CombinationId      int  `json:"combinationId,omitempty"`
+		} `json:"items"`
+		Refunds          []interface{} `json:"refunds"`
+		PredictedPackage []interface{} `json:"predictedPackage"`
+		Shipments        []interface{} `json:"shipments"`
+		AdditionalInfo   struct {
+		} `json:"additionalInfo"`
+		PaymentParams struct {
+		} `json:"paymentParams"`
+		ExtraFields struct {
+		} `json:"extraFields"`
+		Ticket                          int           `json:"ticket"`
+		Hidden                          bool          `json:"hidden"`
+		TaxesOnShipping                 []interface{} `json:"taxesOnShipping,omitempty"`
+		DisableAllCustomerNotifications bool          `json:"disableAllCustomerNotifications"`
+		ExternalFulfillment             bool          `json:"externalFulfillment"`
+		UtmDataSets                     []interface{} `json:"utmDataSets,omitempty"`
+		Invoices                        []struct {
+			InternalId int    `json:"internalId"`
+			Id         string `json:"id"`
+			Created    string `json:"created"`
+			Link       string `json:"link"`
+			Type       string `json:"type"`
+		} `json:"invoices"`
+		PricesIncludeTax bool `json:"pricesIncludeTax"`
+	} `json:"items"`
+}

@@ -15,10 +15,6 @@ func main() {
 	//testUtils()
 	router := mux.NewRouter()
 	platfomrRouter(router)
-	fs := http.FileServer(http.Dir("frontend/css/"))
-	http.Handle("/static/", http.StripPrefix("/static/", fs))
-
-	//TEMPLATES FOR THE FRONTEND
 	//TODO:: ADD TEMPLATES HERE
 	tmpl, platform, products, inventory, integration, searchEngine, product := templates()
 

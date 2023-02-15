@@ -155,7 +155,42 @@ func getEcwidProducts() string {
 		fmt.Println(err)
 		return ""
 	}
-	req.Header.Add("Authorization", "Bearer secret_SAcMg15QWLpdRHrCbgvtrngQPBvEMnME")
+	req.Header.Add("Authorization", "Bearer "+EcwidToken)
+
+	res, err := client.Do(req)
+	if err != nil {
+		fmt.Println(err)
+		return ""
+	}
+	defer func(Body io.ReadCloser) {
+		err := Body.Close()
+		if err != nil {
+
+		}
+	}(res.Body)
+
+	body, err := ioutil.ReadAll(res.Body)
+	if err != nil {
+		fmt.Println(err)
+		return ""
+	}
+	fmt.Println(string(body))
+	return string(body)
+}
+
+func getEcwidOrders() string {
+
+	url := "https://app.ecwid.com/api/v3/82110252/orders"
+	method := "GET"
+
+	client := &http.Client{}
+	req, err := http.NewRequest(method, url, nil)
+
+	if err != nil {
+		fmt.Println(err)
+		return ""
+	}
+	req.Header.Add("Authorization", "Bearer "+EcwidToken)
 
 	res, err := client.Do(req)
 	if err != nil {
