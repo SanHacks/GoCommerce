@@ -82,6 +82,13 @@ func EcwidHandler(w http.ResponseWriter, _ *http.Request) {
 	}
 }
 
+func EcwidOrdersHandler(w http.ResponseWriter, _ *http.Request) {
+	_, err := fmt.Fprint(w, EcwidOrdersGenerator())
+	if err != nil {
+		w.WriteHeader(http.StatusInternalServerError)
+	}
+}
+
 func magentoHandler(w http.ResponseWriter, _ *http.Request) {
 	_, err := fmt.Fprint(w, MagentoGenerator())
 	if err != nil {
@@ -95,60 +102,6 @@ func woocommerceHandler(w http.ResponseWriter, _ *http.Request) {
 		w.WriteHeader(http.StatusInternalServerError)
 	}
 }
-
-//func listenerHandler(w http.ResponseWriter, r *http.Request) {
-//	_, err := fmt.Fprint(w, ListenerGenerator())
-//	if err != nil {
-//		w.WriteHeader(http.StatusInternalServerError)
-//	}
-//}
-
-//func ListenerGenerator() any {
-//	http.HandleFunc("/echo", func(w http.ResponseWriter, r *http.Request) {
-//		conn, _ := upgrader.Upgrade(w, r, nil) // error ignored for sake of simplicity
-//
-//		for {
-//			// Read message from browser
-//			msgType, msg, err := conn.ReadMessage()
-//			if err != nil {
-//				return
-//			}
-//
-//			// Print the message to the console
-//			fmt.Printf("%s sent: %s\n", conn.RemoteAddr(), string(msg))
-//
-//			// Write message back to browser
-//			if err = conn.WriteMessage(msgType, msg); err != nil {
-//				return
-//			}
-//		}
-//	})
-//	http.HandleFunc("/echo", func(w http.ResponseWriter, r *http.Request) {
-//		conn, _ := upgrader.Upgrade(w, r, nil) // error ignored for sake of simplicity
-//
-//		for {
-//			// Read message from browser
-//			msgType, msg, err := conn.ReadMessage()
-//			if err != nil {
-//				return
-//			}
-//
-//			// Print the message to the console
-//			fmt.Printf("%s sent: %s\n", conn.RemoteAddr(), string(msg))
-//
-//			// Write message back to browser
-//			if err = conn.WriteMessage(msgType, msg); err != nil {
-//				return
-//			}
-//		}
-//	})
-//
-//	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-//		http.ServeFile(w, r, "websockets.html")
-//	})
-//
-//	return nil
-//}
 
 func WoocommerceGenerator() any {
 	return nil

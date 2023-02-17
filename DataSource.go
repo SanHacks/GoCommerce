@@ -2,7 +2,6 @@ package main
 
 import (
 	"database/sql"
-	"fmt"
 )
 
 func connectDB() {
@@ -15,5 +14,4 @@ func connectDB() {
 		if err != nil {
 		}
 	}(db)
-	fmt.Println("Success!")
 }

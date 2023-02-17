@@ -441,4 +441,17 @@ CREATE TABLE IF NOT EXISTS `PlatformLogs`   (
     `request` text DEFAULT NULL,
     `timestamp` int(11) DEFAULT NULL,
     primary key (`id`)
-)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+CREATE TABLE IF NOT EXISTS `orders` (
+    `id` int(11) NOT NULL AUTO_INCREMENT,
+    `order_id` varchar(255) DEFAULT NULL,
+    `orderNumber` varchar(255) DEFAULT NULL,
+    `orderStatus` varchar(255) DEFAULT NULL,
+    `orderTotal` varchar(255) DEFAULT NULL,
+    `orderDate` varchar(255) DEFAULT NULL,
+    `updated_at` varchar(255) DEFAULT NULL,
+    `deleted_at` varchar(255) DEFAULT NULL,
+
+    primary key (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;

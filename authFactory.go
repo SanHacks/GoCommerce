@@ -81,8 +81,8 @@ func authFactory(integration *template.Template) {
 			}{Success: true, ChannelData: MagentoData})
 
 		} else if productId == "Wix" {
-			//TODO::Oauth Step 1, Trigger Flow to request access tokens
-			redirectURL := "https://www.wix.com/installer/install?appId=250142eb-051f-44c2-a209-43229b74c05e&redirectUrl=https://cbc78689981f.in.ngrok.io/wix/auth"
+			//TODO:Oauth Step 1, Trigger Flow to request access tokens
+			redirectURL := "https://www.wix.com/installer/install?appId=250142eb-051f-44c2-a209-43229b74c05e&redirectUrl=https://313ad44f11db.in.ngrok.io/wix/auth"
 			http.Redirect(w, r, redirectURL, http.StatusSeeOther)
 
 			integration.Execute(w, struct {
@@ -97,7 +97,7 @@ func authFactory(integration *template.Template) {
 }
 
 func wixAuth() {
-	//TODO:: Step 2, Oauth, Now Use The Code received to fetch Tokens
+	//TODO::Step 2, Oauth, Now Use The Code received to fetch Tokens
 	http.HandleFunc("/wix/auth", func(w http.ResponseWriter, r *http.Request) {
 		//Log request info
 		WixLogger(r)
@@ -107,7 +107,7 @@ func wixAuth() {
 
 		println("Wix Code: ", WixCode)
 
-		//Step 3, Use Code and redirect after storing to db
+		//TODO:Step 3, Use Code and redirect after storing to db
 		goGetTokens := getWixTokens(WixCode)
 		if goGetTokens != "" {
 			redirectURL := "/integration"
