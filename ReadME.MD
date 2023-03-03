@@ -1,5 +1,4 @@
 # GOLANG
-<img width="1491" alt="Screenshot 2023-02-06 at 01 32 20" src="https://user-images.githubusercontent.com/13138647/216852292-fe989458-5833-43c7-8631-762b19ca528b.png">
 
 Simple Golang Web Application with a MySQL Database
 
