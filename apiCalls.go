@@ -216,7 +216,7 @@ func getEcwidOrders() string {
 // GET PRODUCTS FROM MAGENTO
 func getMagentoProducts() string {
 
-	url := "https://bobgomagento.test/rest/default/V1/products?searchCriteria%5BpageSize%5D=1000"
+	url := "https://magento.test/rest/default/V1/products?searchCriteria%5BpageSize%5D=1000"
 	method := "GET"
 
 	client := &http.Client{}
@@ -253,7 +253,7 @@ func getMagentoProducts() string {
 
 func getMagentoOrders() string {
 
-	url := "https://bobgomagento.test/rest/default/V1/orders?searchCriteria%5BpageSize%5D=1000"
+	url := "https://magento.test/rest/default/V1/orders?searchCriteria%5BpageSize%5D=1000"
 	method := "GET"
 
 	client := &http.Client{}
@@ -264,7 +264,7 @@ func getMagentoOrders() string {
 		return ""
 	}
 	req.Header.Add("Accept-Encoding", "application/json")
-	req.Header.Add("Authorization", "Bearer lrdjqwvmumcihd6qoz2ws2pc9mcozuf4")
+	req.Header.Add("Authorization", "Bearer lkg06j8ufyvg82dba7tdpep3wacnoj07")
 
 	res, err := client.Do(req)
 	if err != nil {
