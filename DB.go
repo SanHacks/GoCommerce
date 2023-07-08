@@ -4,6 +4,6 @@ import "database/sql"
 
 // Mysql Database Connector
 func startDB() (*sql.DB, error) {
-	db, setup := sql.Open("mysql", "root:root@tcp(127.0.0.1:8889)/goweb")
+	db, setup := sql.Open("mysql", "root:gundo@tcp(127.0.0.1:3307)/goweb")
 	return db, setup
 }

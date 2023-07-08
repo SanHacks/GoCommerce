@@ -22,7 +22,7 @@ func apiResponse() string {
 	jokeType := joke.Type
 	setup := joke.Setup
 	punchline := joke.Punchl
-	db, err := sql.Open("mysql", "root:root@tcp(127.0.0.1:8889)/goweb")
+	db, err := sql.Open("mysql", "root:gundo@tcp(127.0.0.1:3307)/goweb")
 	if err != nil {
 		panic(err.Error())
 	}
@@ -44,7 +44,7 @@ func GeneratorResponse(Prompt string) any {
 	if err != nil {
 		//	fmt.Println(err)
 	}
-	db, err := sql.Open("mysql", "root:root@tcp(127.0.0.1:8889)/goweb")
+	db, err := sql.Open("mysql", "root:gundo@tcp(127.0.0.1:3307)/goweb")
 	if err != nil {
 		panic(err.Error())
 	}
@@ -76,7 +76,7 @@ func EcwidGenerator() any {
 	if err != nil {
 		fmt.Println(err)
 	}
-	db, connect := sql.Open("mysql", "root:root@tcp(127.0.0.1:8889)/goweb")
+	db, connect := sql.Open("mysql", "root:gundo@tcp(127.0.0.1:3307)/goweb")
 	defer func(db *sql.DB) {
 		err := db.Close()
 		if err != nil {
@@ -131,7 +131,7 @@ func EcwidOrdersGenerator() any {
 	if err != nil {
 		fmt.Println(err)
 	}
-	db, err := sql.Open("mysql", "root:root@tcp(127.0.0.1:8889)/goweb")
+	db, err := sql.Open("mysql", "root:gundo@tcp(127.0.0.1:3307)/goweb")
 	if err != nil {
 		panic(err.Error())
 	}
@@ -187,7 +187,7 @@ func WixGenerator() any {
 		fmt.Println(err)
 	}
 	//Insert products into database
-	db, err := sql.Open("mysql", "root:root@tcp(127.0.0.1:8889)/goweb")
+	db, err := sql.Open("mysql", "root:gundo@tcp(127.0.0.1:3307)/goweb")
 	defer func(db *sql.DB) {
 		err := db.Close()
 		if err != nil {
@@ -244,7 +244,7 @@ func MagentoGenerator() any {
 		fmt.Println(err)
 	}
 
-	db, err := sql.Open("mysql", "root:root@tcp(127.0.0.1:8889)/goweb")
+	db, err := sql.Open("mysql", "root:gundo@tcp(127.0.0.1:3307)/goweb")
 
 	defer func(db *sql.DB) {
 		err := db.Close()
@@ -288,7 +288,7 @@ func getValues() string {
 	if err != nil {
 		fmt.Println(err)
 	}
-	db, err := sql.Open("mysql", "root:root@tcp(127.0.0.1:8889)/goweb")
+	db, err := sql.Open("mysql", "root:gundo@tcp(127.0.0.1:3307)/goweb")
 	if err != nil {
 		panic(err.Error())
 	}
@@ -354,7 +354,7 @@ func shopifyGenerator() string {
 
 func pushGenerator(w http.ResponseWriter) any {
 
-	db, err := sql.Open("mysql", "root:root@tcp(127.0.0.1:8889)/goweb")
+	db, err := sql.Open("mysql", "root:gundo@tcp(127.0.0.1:3307)/goweb")
 	if err != nil {
 		panic(err.Error())
 	}
@@ -362,11 +362,11 @@ func pushGenerator(w http.ResponseWriter) any {
 	//Request Products Information From the DB
 	productsData, _ := db.Query("SELECT id, name, price, channel, quantity, sku, description FROM products") // WHERE id = ?", id)
 	//Display all the products in the database to .html page for inventory management
-	var products []bobSync
+	var products []openHouseSync
 
 	//Loop through products and get variants
 	for productsData.Next() {
-		var product bobSync
+		var product openHouseSync
 		productsData.Scan(&product.Id, &product.Name, &product.Price, &product.Channel, &product.Quantity, &product.Sku, &product.Description)
 		/*		for variants := 0; variants < variants; variants++ {
 				variantInfo, err := db.Query("SELECT id, name, price, channel, quantity, sku, description,parent_sku FROM products WHERE parent_sku != nil")
@@ -375,7 +375,7 @@ func pushGenerator(w http.ResponseWriter) any {
 					log.Println(err)
 				} else {
 					for variantInfo.Next() {
-						var storeStuff bobSync
+						var storeStuff openHouseSync
 
 						variantInfo.Scan(&storeStuff.Variants.Sku, &storeStuff.Variants.Id, &storeStuff.Variants.Price, &storeStuff.Variants.Quantity, &storeStuff.Variants.Description, &storeStuff.Variants.Channel)
 						products = append(products, product, storeStuff)
