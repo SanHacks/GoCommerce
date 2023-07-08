@@ -25,19 +25,19 @@ func platfomrRouter(router *mux.Router) {
 	router.HandleFunc("/webhooks", webhookHandler).Methods("POST")
 	router.HandleFunc("/api/push", pushHandler)
 	//TODO: Handle New Routes
-	/*	router.HandleFunc("/platform/login", mainHandler).Methods("POST")
-		router.HandleFunc("/platform/logout", mainHandler)
-		router.HandleFunc("/platform/home", mainHandler)
-		router.HandleFunc("/platform/channels", mainHandler)
-		router.HandleFunc("/platform/channel", mainHandler)
-		router.HandleFunc("/platform/settings", mainHandler)
-		router.HandleFunc("/platform/signup", mainHandler)
-		router.HandleFunc("/platform/channels/ecwid", mainHandler)
-		router.HandleFunc("/platform/channels/magento", mainHandler)
-		router.HandleFunc("/platform/channels/shopify", mainHandler)
-		router.HandleFunc("/platform/channels/wix", mainHandler)
-		router.HandleFunc("/platform/channels/template/{id}/{channel}", mainHandler)
-	*/
+	///*	router.HandleFunc("/platform/login", mainHandler).Methods("POST")
+	//	router.HandleFunc("/platform/logout", mainHandler)
+	//	router.HandleFunc("/platform/home", mainHandler)
+	//	router.HandleFunc("/platform/channels", mainHandler)
+	//	router.HandleFunc("/platform/channel", mainHandler)
+	//	router.HandleFunc("/platform/settings", mainHandler)
+	//	router.HandleFunc("/platform/signup", mainHandler)
+	//	router.HandleFunc("/platform/channels/ecwid", mainHandler)
+	//	router.HandleFunc("/platform/channels/magento", mainHandler)
+	//	router.HandleFunc("/platform/channels/shopify", mainHandler)
+	//	router.HandleFunc("/platform/channels/wix", mainHandler)
+	//	router.HandleFunc("/platform/channels/template/{id}/{channel}", mainHandler)
+	//*/
 	//ECWID
 	router.HandleFunc("/api/ecwid", EcwidHandler)
 	router.HandleFunc("/api/ecwid/orders", EcwidOrdersHandler)
@@ -87,17 +87,23 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 			log.Println("Error in Unmarshalling JSON")
 		}
 
-		tmpl.Execute(w, struct {
+		err := tmpl.Execute(w, struct {
 			Success  bool
 			ImageURL string
 		}{Success: true, ImageURL: imageOut.Data[0].Url})
+		if err != nil {
+			return
+		}
 		log.Println("Image URL: ", imageURL)
 
 	})
 
 	http.HandleFunc("/platform", func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodPost {
-			platform.Execute(w, nil)
+			err := platform.Execute(w, nil)
+			if err != nil {
+				return
+			}
 			return
 		}
 
@@ -135,10 +141,13 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 				log.Println("Number Of Products Synced: ", shopifyData)
 			}
 
-			integration.Execute(w, struct {
+			err := integration.Execute(w, struct {
 				Success     bool
 				ChannelData any
 			}{Success: true, ChannelData: shopifyData})
+			if err != nil {
+				return
+			}
 		} else if platformId == "Magento" {
 			var MagentoData = MagentoGenerator()
 			if MagentoData != "" {
@@ -283,19 +292,19 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 			var GeneratePush = ""
 			if productId == SYNC {
 
-				db, err := sql.Open("mysql", "root:root@tcp(127.0.0.1:8889)/goweb")
+				db, err := sql.Open("mysql", "root:gundo@tcp(127.0.0.1:3307)/goweb")
 				if err != nil {
-					panic(err.Error())
+					log.Println(err.Error())
 				}
 
 				//Request Products Information From the DB
 				productsData, _ := db.Query("SELECT id, name, price, channel, quantity, sku, description FROM products") // WHERE id = ?", id)
 				//Display all the products in the database to .html page for inventory management
-				var products []bobSync
+				var products []openHouseSync
 
 				//Loop through products and get variants
 				for productsData.Next() {
-					var product bobSync
+					var product openHouseSync
 					productsData.Scan(&product.Id, &product.Name, &product.Price, &product.Channel, &product.Quantity, &product.Sku, &product.Description)
 					/*		for variants := 0; variants < variants; variants++ {
 							variantInfo, err := db.Query("SELECT id, name, price, channel, quantity, sku, description,parent_sku FROM products WHERE parent_sku != nil")
@@ -304,7 +313,7 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 								log.Println(err)
 							} else {
 								for variantInfo.Next() {
-									var storeStuff bobSync
+									var storeStuff openHouseSync
 
 									variantInfo.Scan(&storeStuff.Variants.Sku, &storeStuff.Variants.Id, &storeStuff.Variants.Price, &storeStuff.Variants.Quantity, &storeStuff.Variants.Description, &storeStuff.Variants.Channel)
 									products = append(products, product, storeStuff)
@@ -340,8 +349,6 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 				Channel     any
 				ChannelData any
 			}{Success: true, Channel: GeneratePush, ChannelData: products})
-
-			return
 		}
 
 	})
@@ -411,20 +418,26 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 			//log.Println("Products: ", products)
 			if actionInput == SYNC {
 
-				searchEngine.Execute(w, struct {
+				err := searchEngine.Execute(w, struct {
 					Success     bool
 					Channel     any
 					ChannelData any
 				}{Success: true, Channel: GeneratePush, ChannelData: products})
+				if err != nil {
+					return
+				}
 
 			} else {
 
-				searchEngine.Execute(w, struct {
+				err := searchEngine.Execute(w, struct {
 					Success     bool
 					Channel     any
 					ChannelData any
 					Search      string
 				}{Success: false, Channel: GeneratePush, ChannelData: products, Search: inputData})
+				if err != nil {
+					return
+				}
 
 			}
 			return
@@ -434,7 +447,6 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 
 	//AUTH Pages
 	authFactory(integration)
-
 	//Wix Auth
 	wixAuth()
 	//Shopify Auth

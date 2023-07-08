@@ -221,21 +221,28 @@ func getMagentoProducts() string {
 
 	client := &http.Client{}
 	req, err := http.NewRequest(method, url, nil)
+	log.Println(req)
 
 	if err != nil {
 		fmt.Println(err)
 		return ""
 	}
 	req.Header.Add("Accept-Encoding", "application/json")
-	req.Header.Add("Authorization", "Bearer 1vl7rgyt4zqzlxj4c6uis6rr3hc6tb7h")
+	req.Header.Add("Authorization", MagentoStore)
 	req.Header.Add("Cookie", "PHPSESSID=3c6b9b2352b30425294552115a69609e")
 
 	res, err := client.Do(req)
+	log.Println(res)
 	if err != nil {
 		fmt.Println(err)
 		return ""
 	}
-	defer res.Body.Close()
+	defer func(Body io.ReadCloser) {
+		err := Body.Close()
+		if err != nil {
+			log.Println(err)
+		}
+	}(res.Body)
 
 	body, err := ioutil.ReadAll(res.Body)
 	if err != nil {
@@ -248,7 +255,7 @@ func getMagentoProducts() string {
 
 func getMagentoOrders() string {
 
-	url := "https://magento.test/rest/default/V1/orders?searchCriteria%5BpageSize%5D=1000"
+	url := "http://magento.test/rest/default/V1/orders?searchCriteria%5BpageSize%5D=100"
 	method := "GET"
 
 	client := &http.Client{}
@@ -355,14 +362,11 @@ func pushToParty(Payload any) any {
 	}
 	//fmt.Println(string(body))
 
-	//rediarect to /inventory
-
-	//redirect to /inventory
 	return "" /*string(body)*/
 }
 
 func getEcwidCode() string {
-	url := "https://my.ecwid.com/api/oauth/authorize?client_id=custom-app-82110252-1&response_type=code&scope=update_catalog%20public_storefront%20read_catalog,%20update_orders%20create_catalog%20read_store_profile%20read_orders"
+	url := "https://my.ecwid.com/api/oauth/authorize?client_id=custom-app-89326591-1&response_type=code&scope=update_catalog%20public_storefront%20read_catalog,%20update_orders%20create_catalog%20read_store_profile%20read_orders"
 	method := "GET"
 
 	client := &http.Client{}
@@ -399,7 +403,7 @@ func getEcwidCode() string {
 // https://my.ecwid.com/api/oauth/token?client_id={client_id}&client_secret={client_secret}&code={code}&redirect_uri={redirect_uri}&grant_type=authorization_code
 func getAccessToken(code string) []byte {
 	//GET https://my.ecwid.com/api/oauth/token?client_id={client_id}&client_secret={client_secret}&code={code}&redirect_uri={redirect_uri}&grant_type=authorization_code
-	url := "https://my.ecwid.com/api/oauth/token?client_id=custom-app-82110252-1&client_secret=secret_SAcMg15QWLpdRHrCbgvtrngQPBvEMnME&code=" + code + "&redirect_uri=https://bobgoecwid.test&grant_type=authorization_code"
+	url := "https://my.ecwid.com/api/oauth/token?client_id=custom-app-89326591-1&client_secret=secret_SAcMg15QWLpdRHrCbgvtrngQPBvEMnME&code=" + code + "&redirect_uri=https://bobgoecwid.test&grant_type=authorization_code"
 	method := "GET"
 
 	client := &http.Client{}
@@ -436,10 +440,9 @@ func getAccessToken(code string) []byte {
 // appId: Your App ID, as defined in the Wix Developers Center.
 // redirectUrl: One of the redirect URLs you defined in the Wix Developers Center. You may define a separate redirect URL for each workflow (e.g., from the App Market and from your platform).
 // state (optional): You can add a unique string to identify users that were authenticated in the previous step. This is how you'll identify the user when we send them to your redirect URL.
-//func getWixGrantCode() {
+// func getWixGrantCode() {
 //
-//}
-
+// }
 // Make call to Shopify to get products and return as JSON
 func getShopifyProducts() string {
 	url := "https://mulalo-6254.myshopify.com/admin/api/2022-07/products.json"
@@ -581,7 +584,12 @@ func getShopifyTokens() string {
 		fmt.Println(err)
 		return ""
 	}
-	defer res.Body.Close()
+	defer func(Body io.ReadCloser) {
+		err := Body.Close()
+		if err != nil {
+			log.Println("ERROR: ", err)
+		}
+	}(res.Body)
 
 	body, err := ioutil.ReadAll(res.Body)
 	if err != nil {

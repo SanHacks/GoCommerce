@@ -938,7 +938,7 @@ type shopifyProducts struct {
 	} `json:"products"`
 }
 
-type bobSync struct {
+type openHouseSync struct {
 	Id          int
 	Name        string
 	Price       string
