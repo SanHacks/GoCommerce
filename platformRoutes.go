@@ -60,8 +60,7 @@ func platfomrRouter(router *mux.Router) {
 
 // Execute the templates functions and push the data to templates
 // Front End routes
-func templateHandler(tmpl, platform, products, inventory, integration, searchEngine, product,
-	channels, multiChannel, reports, businessRules, notifications, templatesDesign, templateSchedule *template.Template) {
+func templateHandler(tmpl, platform, products, inventory, integration, searchEngine, product, channels, multiChannel, reports, businessRules, notifications, templatesDesign, templateSchedule *template.Template) {
 	//AIGEN HOMEPAGE ROUTER
 
 	//TODO:: Remove This Route From Project
@@ -480,81 +479,35 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 	})
 
 	//TODO:: Handle requests for all below routes
-	http.HandleFunc("/channels", func(w http.ResponseWriter, r *http.Request) {
-		if r.Method != http.MethodPost {
-			//Template to display all the channels
-			channels.Execute(w, nil)
-		}
-	})
-
-	http.HandleFunc("/multi", func(w http.ResponseWriter, r *http.Request) {
-		if r.Method != http.MethodPost {
-			//Template to display all the channels
-			multiChannel.Execute(w, nil)
-		}
-	})
-	http.HandleFunc("/templates", func(w http.ResponseWriter, r *http.Request) {
-		if r.Method != http.MethodPost {
-			//Template to display all the channels
-			templatesDesign.Execute(w, nil)
-		}
-	})
-
-	http.HandleFunc("/reports", func(w http.ResponseWriter, r *http.Request) {
-		if r.Method != http.MethodPost {
-			//Template to display all the channels
-			reports.Execute(w, nil)
-		}
-	})
-
-	http.HandleFunc("/notifications", func(w http.ResponseWriter, r *http.Request) {
-		if r.Method != http.MethodPost {
-			//Template to display all the channels
-			notifications.Execute(w, nil)
-		}
-	})
-
-	http.HandleFunc("/settings", func(w http.ResponseWriter, r *http.Request) {
-		if r.Method != http.MethodPost {
-			//Template to display all the channels
-			templatesDesign.Execute(w, nil)
-		}
-	})
-
-	http.HandleFunc("/rules", func(w http.ResponseWriter, r *http.Request) {
-		if r.Method != http.MethodPost {
-			//Template to display all the channels
-			businessRules.Execute(w, nil)
-		}
-	})
+	pageRoutes("/channels", channels, http.MethodGet)
+	pageRoutes("/multi", multiChannel, http.MethodGet)
+	pageRoutes("/templates", templatesDesign, http.MethodGet)
+	pageRoutes("/reports", reports, http.MethodGet)
+	pageRoutes("/notifications", notifications, http.MethodGet)
+	pageRoutes("/settings", templatesDesign, http.MethodGet)
+	pageRoutes("/rules", businessRules, http.MethodGet)
 	//TODO: ADD Catalogue
-	http.HandleFunc("/catalog", func(w http.ResponseWriter, r *http.Request) {
-		if r.Method != http.MethodPost {
-			//Template to display all the channels
-			templatesDesign.Execute(w, nil)
-		}
-	})
+	pageRoutes("/catalog", templatesDesign, http.MethodGet)
 	//TODO: Add a new page for customers
-	http.HandleFunc("/orders", func(w http.ResponseWriter, r *http.Request) {
-		if r.Method != http.MethodPost {
-			//Template to display all the channels
-			templatesDesign.Execute(w, nil)
-		}
-	})
-	//TODO: Add Customers Page
-	http.HandleFunc("/customers", func(w http.ResponseWriter, r *http.Request) {
-		if r.Method != http.MethodPost {
-			//Template to display all the channels
-			templatesDesign.Execute(w, nil)
-		}
-	})
+	pageRoutes("/orders", templatesDesign, http.MethodGet)
 
-	//TODO: Handle Scheduler Requests
-	http.HandleFunc("/scheduler", func(w http.ResponseWriter, r *http.Request) {
-		if r.Method != http.MethodPost {
-			//Template to display all the channels
-			templateSchedule.Execute(w, nil)
+	pageRoutes("/customers", templatesDesign, http.MethodGet)
+
+	pageRoutes("/scheduler", templateSchedule, http.MethodGet)
+}
+
+// Function to handle all the page routes
+// Used to display the pages
+// Example: /home, /login, /signup etc are all page routes which are handled by this function
+// pageRoutes("/home", home, http.MethodGet)
+func pageRoutes(route string, template *template.Template, requestType string) {
+	http.HandleFunc(route, func(w http.ResponseWriter, r *http.Request) {
+		if r.Method == requestType {
+			// Template to display all the channels
+			template.Execute(w, nil)
+			log.Println("Page Route: ", route, " Loaded")
+			log.Println("Request Type: ", requestType)
+			log.Println("Request: ", r)
 		}
 	})
-
 }
