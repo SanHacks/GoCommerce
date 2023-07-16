@@ -120,7 +120,7 @@ CREATE TABLE IF NOT EXISTS `ecwid_products` (
 
 
     CREATE TABLE IF NOT EXISTS `productVariants` (
-     `id` int(11) DEFAULT NULL,
+     `id` int(11) NOT NULL AUTO_INCREMENT,
      `combinationNumber` int(11)  DEFAULT NULL,
      `options` text  DEFAULT NULL,
      `sku` varchar(255)  DEFAULT NULL,

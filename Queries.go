@@ -65,7 +65,7 @@ func pullProducts(products shopifyProducts) {
 func pullMagento(products magentoProducts, db *sql.DB, err error) {
 	for i := 0; i < len(products.Items); i++ {
 		fmt.Println(products.Items[i].Name)
-
+		//TODO:: REVISIT THIS LOGIC IN TERMS OF UPDATING EXISTING PRODUCTS
 		Stuff := db.QueryRow(`SELECT sku FROM products WHERE sku = ?`, products.Items[i].Sku)
 
 		var sku string
@@ -86,10 +86,12 @@ func pullMagento(products magentoProducts, db *sql.DB, err error) {
 				products.Items[i].Name, products.Items[i].Sku, products.Items[i].Price, products.Items[i].Status, products.Items[i].Weight, products.Items[i].Name, currentTime, products.Items[i].Sku)
 
 		} else {
+			//Image Downloader
+
 			MagentoID := "Magento"
 			_, err = db.Exec(`INSERT INTO products (name, sku, price, quantity, weight, description, image,url_key,channel ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
 				products.Items[i].Name, products.Items[i].Sku, products.Items[i].Price, products.Items[i].Price, products.Items[i].Weight, products.Items[i].Name, products.Items[i].CreatedAt, products.Items[i].Sku, MagentoID)
-			fmt.Println("Product added", products.Items[i].Name, " ", products.Items[i].Sku)
+			fmt.Println("Product added", products.Items[i].Name, "", products.Items[i].Sku)
 		}
 
 	}

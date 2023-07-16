@@ -7,6 +7,7 @@ import (
 	"github.com/gorilla/mux"
 	"html/template"
 	"log"
+	"main/pageRouter"
 	"net/http"
 	"time"
 )
@@ -28,15 +29,15 @@ func platfomrRouter(router *mux.Router) {
 	///*	router.HandleFunc("/platform/login", mainHandler).Methods("POST")
 	//	router.HandleFunc("/platform/logout", mainHandler)
 	//	router.HandleFunc("/platform/home", mainHandler)
-	//	router.HandleFunc("/platform/channels", mainHandler)
-	//	router.HandleFunc("/platform/channel", mainHandler)
-	//	router.HandleFunc("/platform/settings", mainHandler)
-	//	router.HandleFunc("/platform/signup", mainHandler)
-	//	router.HandleFunc("/platform/channels/ecwid", mainHandler)
-	//	router.HandleFunc("/platform/channels/magento", mainHandler)
-	//	router.HandleFunc("/platform/channels/shopify", mainHandler)
-	//	router.HandleFunc("/platform/channels/wix", mainHandler)
-	//	router.HandleFunc("/platform/channels/template/{id}/{channel}", mainHandler)
+	//router.HandleFunc("/channels", mainHandler)
+	//	router.HandleFunc("/channel", mainHandler)
+	//	router.HandleFunc("/settings", mainHandler)
+	//	router.HandleFunc("/signup", mainHandler)
+	//	router.HandleFunc("/channels/ecwid", mainHandler)
+	//	router.HandleFunc("/channels/magento", mainHandler)
+	//	router.HandleFunc("/channels/shopify", mainHandler)
+	//	router.HandleFunc("/channels/wix", mainHandler)
+	//	router.HandleFunc("/channels/template/{id}/{channel}", mainHandler)
 	//*/
 	//ECWID
 	router.HandleFunc("/api/ecwid", EcwidHandler)
@@ -60,7 +61,7 @@ func platfomrRouter(router *mux.Router) {
 
 // Execute the templates functions and push the data to templates
 // Front End routes
-func templateHandler(tmpl, platform, products, inventory, integration, searchEngine, product *template.Template) {
+func templateHandler(tmpl, platform, products, inventory, integration, searchEngine, product, channels, multiChannel, reports, businessRules, notifications, templatesDesign, templateSchedule *template.Template) {
 	//AIGEN HOMEPAGE ROUTER
 
 	//TODO:: Remove This Route From Project
@@ -148,6 +149,7 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 			if err != nil {
 				return
 			}
+
 		} else if platformId == "Magento" {
 			var MagentoData = MagentoGenerator()
 			if MagentoData != "" {
@@ -243,27 +245,7 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 
 	http.HandleFunc("/inventory", func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodPost {
-
-			db, _ := startDB()
-
-			productsData, _ := db.Query("SELECT id, name, price, channel, quantity, sku, description FROM products") // WHERE id = ?", id)
-			//Display all the products in the database to .html page for inventory management
-			var products []Product
-			for productsData.Next() {
-				var product Product
-				productsData.Scan(&product.Id, &product.Name, &product.Price, &product.Channel, &product.Quantity, &product.Sku, &product.Description)
-				products = append(products, product)
-			}
-
-			//inventory.Execute(w, products)
-			log.Println("Inventory Page Loaded")
-			//log.Println("Products: ", products)
-
-			inventory.Execute(w, struct {
-				Success     bool
-				ChannelData any
-			}{Success: false, ChannelData: products})
-
+			getProducts(w, inventory)
 			return
 		}
 
@@ -352,6 +334,7 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 		}
 
 	})
+
 	http.HandleFunc("/search", func(w http.ResponseWriter, r *http.Request) {
 
 		if r.Method == http.MethodGet {
@@ -475,5 +458,48 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 		}{Success: false, ChannelData: products})
 		return
 	})
+	//Use pageRouter to handle all the page routes
+	//NOTICE::product := pageRouter.PageRoutes("/product", product, http.MethodGet)
 
+	//TODO:: Handle requests for all below routes
+	pageRouter.PageRoutes("/channels", channels, http.MethodGet)
+	pageRouter.PageRoutes("/multi", multiChannel, http.MethodGet)
+	pageRouter.PageRoutes("/templates", templatesDesign, http.MethodGet)
+	pageRouter.PageRoutes("/reports", reports, http.MethodGet)
+	pageRouter.PageRoutes("/notifications", notifications, http.MethodGet)
+	pageRouter.PageRoutes("/settings", templatesDesign, http.MethodGet)
+	pageRouter.PageRoutes("/rules", businessRules, http.MethodGet)
+	//TODO: ADD Catalogue
+	pageRouter.PageRoutes("/catalog", templatesDesign, http.MethodGet)
+	//TODO: Add a new page for customers
+	pageRouter.PageRoutes("/orders", templatesDesign, http.MethodGet)
+
+	pageRouter.PageRoutes("/customers", templatesDesign, http.MethodGet)
+
+	pageRouter.PageRoutes("/scheduler", templateSchedule, http.MethodGet)
+}
+
+// getProducts gets all the products from the database
+func getProducts(w http.ResponseWriter, inventory *template.Template) {
+	db, _ := startDB()
+
+	productsData, _ := db.Query("SELECT id, name, price, channel, quantity, sku, description FROM products") // WHERE id = ?", id)
+	//Display all the products in the database to .html page for inventory management
+	var products []Product
+	for productsData.Next() {
+		var product Product
+		productsData.Scan(&product.Id, &product.Name, &product.Price, &product.Channel, &product.Quantity, &product.Sku, &product.Description)
+		products = append(products, product)
+	}
+
+	//inventory.Execute(w, products)
+	log.Println("Inventory Page Loaded")
+	//log.Println("Products: ", products)
+
+	inventory.Execute(w, struct {
+		Success     bool
+		ChannelData any
+	}{Success: false, ChannelData: products})
+
+	return
 }
