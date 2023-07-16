@@ -6,7 +6,7 @@ import (
 
 func templates() (*template.Template, *template.Template, *template.Template, *template.Template, *template.Template,
 	*template.Template, *template.Template, *template.Template, *template.Template, *template.Template,
-	*template.Template, *template.Template, *template.Template) {
+	*template.Template, *template.Template, *template.Template, *template.Template) {
 	tmpl := template.Must(template.ParseFiles("frontend/index.html"))
 
 	platform := template.Must(template.ParseFiles("frontend/channels.html"))
@@ -33,5 +33,8 @@ func templates() (*template.Template, *template.Template, *template.Template, *t
 
 	templatesDesign := template.Must(template.ParseFiles("frontend/templates.html"))
 
-	return tmpl, platform, products, inventory, integration, searchEngine, product, channels, multiChannel, reports, businessRules, notifications, templatesDesign
+	templateScheduler := template.Must(template.ParseFiles("frontend/scheduler.html"))
+
+	return tmpl, platform, products, inventory, integration, searchEngine, product, channels, multiChannel, reports,
+		businessRules, notifications, templatesDesign, templateScheduler
 }

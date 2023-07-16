@@ -61,7 +61,7 @@ func platfomrRouter(router *mux.Router) {
 // Execute the templates functions and push the data to templates
 // Front End routes
 func templateHandler(tmpl, platform, products, inventory, integration, searchEngine, product,
-	channels, multiChannel, reports, businessRules, notifications, templatesDesign *template.Template) {
+	channels, multiChannel, reports, businessRules, notifications, templatesDesign, templateSchedule *template.Template) {
 	//AIGEN HOMEPAGE ROUTER
 
 	//TODO:: Remove This Route From Project
@@ -546,6 +546,14 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 		if r.Method != http.MethodPost {
 			//Template to display all the channels
 			templatesDesign.Execute(w, nil)
+		}
+	})
+
+	//TODO: Handle Scheduler Requests
+	http.HandleFunc("/scheduler", func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodPost {
+			//Template to display all the channels
+			templateSchedule.Execute(w, nil)
 		}
 	})
 

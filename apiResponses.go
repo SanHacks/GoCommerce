@@ -273,7 +273,7 @@ func MagentoOrderGen() any {
 		fmt.Printf("\n")
 
 		for i := 0; i < len(ShippingMethod); i++ {
-			toStrip := removeBob(ShippingMethod[i].Shipping.Method)
+			toStrip := removeStrip(ShippingMethod[i].Shipping.Method)
 			fmt.Println(toStrip)
 
 		}

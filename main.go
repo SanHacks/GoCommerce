@@ -17,10 +17,10 @@ func main() {
 	platfomrRouter(router)
 	//TODO:: ADD TEMPLATES HERE
 	tmpl, platform, products, inventory, integration, searchEngine, product, channels, multiChannel, reports,
-		businessRules, notifications, templatesDesign := templates()
+		businessRules, notifications, templatesDesign, templateScheduler := templates()
 
 	templateHandler(tmpl, platform, products, inventory, integration, searchEngine, product, channels, multiChannel,
-		reports, businessRules, notifications, templatesDesign)
+		reports, businessRules, notifications, templatesDesign, templateScheduler)
 
 	http.Handle("/", router)
 	port := openPort()

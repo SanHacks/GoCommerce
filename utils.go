@@ -6,13 +6,13 @@ import (
 	"time"
 )
 
-func removeBob(Bob string) string {
+func removeStrip(Bob string) string {
 	return strings.TrimPrefix(Bob, "Bob_")
 }
 
 func testUtils() {
 	var removesBob = "Bob_5352_21"
-	var stripped = removeBob(removesBob)
+	var stripped = removeStrip(removesBob)
 
 	fmt.Println("Str" + stripped)
 }
