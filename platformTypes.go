@@ -951,6 +951,8 @@ type openHouseSync struct {
 	Variants    pushVariants
 }
 
+// Product struct From DB
+// Renders the product from the DB
 type Product struct {
 	Id          int
 	Name        string
