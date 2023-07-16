@@ -216,7 +216,8 @@ func getEcwidOrders() string {
 // GET PRODUCTS FROM MAGENTO
 func getMagentoProducts() string {
 
-	url := "https://magento.test/rest/default/V1/products?searchCriteria[pageSize]=100"
+	url := "http://127.0.0.1:84/malastyres/pub/rest/V1/products?searchCriteria[sortOrders][][direction]=" +
+		"desc&searchCriteria[pageSize]=1000"
 	method := "GET"
 
 	client := &http.Client{}
@@ -229,7 +230,6 @@ func getMagentoProducts() string {
 	}
 	req.Header.Add("Accept-Encoding", "application/json")
 	req.Header.Add("Authorization", MagentoStore)
-	req.Header.Add("Cookie", "PHPSESSID=3c6b9b2352b30425294552115a69609e")
 
 	res, err := client.Do(req)
 	log.Println(res)
