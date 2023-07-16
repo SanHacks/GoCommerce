@@ -16,9 +16,11 @@ func main() {
 	router := mux.NewRouter()
 	platfomrRouter(router)
 	//TODO:: ADD TEMPLATES HERE
-	tmpl, platform, products, inventory, integration, searchEngine, product := templates()
+	tmpl, platform, products, inventory, integration, searchEngine, product, channels, multiChannel, reports,
+		businessRules, notifications, templatesDesign := templates()
 
-	templateHandler(tmpl, platform, products, inventory, integration, searchEngine, product)
+	templateHandler(tmpl, platform, products, inventory, integration, searchEngine, product, channels, multiChannel,
+		reports, businessRules, notifications, templatesDesign)
 
 	http.Handle("/", router)
 	port := openPort()

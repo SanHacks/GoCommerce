@@ -28,15 +28,15 @@ func platfomrRouter(router *mux.Router) {
 	///*	router.HandleFunc("/platform/login", mainHandler).Methods("POST")
 	//	router.HandleFunc("/platform/logout", mainHandler)
 	//	router.HandleFunc("/platform/home", mainHandler)
-	//	router.HandleFunc("/platform/channels", mainHandler)
-	//	router.HandleFunc("/platform/channel", mainHandler)
-	//	router.HandleFunc("/platform/settings", mainHandler)
-	//	router.HandleFunc("/platform/signup", mainHandler)
-	//	router.HandleFunc("/platform/channels/ecwid", mainHandler)
-	//	router.HandleFunc("/platform/channels/magento", mainHandler)
-	//	router.HandleFunc("/platform/channels/shopify", mainHandler)
-	//	router.HandleFunc("/platform/channels/wix", mainHandler)
-	//	router.HandleFunc("/platform/channels/template/{id}/{channel}", mainHandler)
+	//router.HandleFunc("/channels", mainHandler)
+	//	router.HandleFunc("/channel", mainHandler)
+	//	router.HandleFunc("/settings", mainHandler)
+	//	router.HandleFunc("/signup", mainHandler)
+	//	router.HandleFunc("/channels/ecwid", mainHandler)
+	//	router.HandleFunc("/channels/magento", mainHandler)
+	//	router.HandleFunc("/channels/shopify", mainHandler)
+	//	router.HandleFunc("/channels/wix", mainHandler)
+	//	router.HandleFunc("/channels/template/{id}/{channel}", mainHandler)
 	//*/
 	//ECWID
 	router.HandleFunc("/api/ecwid", EcwidHandler)
@@ -60,7 +60,8 @@ func platfomrRouter(router *mux.Router) {
 
 // Execute the templates functions and push the data to templates
 // Front End routes
-func templateHandler(tmpl, platform, products, inventory, integration, searchEngine, product *template.Template) {
+func templateHandler(tmpl, platform, products, inventory, integration, searchEngine, product,
+	channels, multiChannel, reports, businessRules, notifications, templatesDesign *template.Template) {
 	//AIGEN HOMEPAGE ROUTER
 
 	//TODO:: Remove This Route From Project
@@ -148,6 +149,7 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 			if err != nil {
 				return
 			}
+
 		} else if platformId == "Magento" {
 			var MagentoData = MagentoGenerator()
 			if MagentoData != "" {
@@ -352,6 +354,7 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 		}
 
 	})
+
 	http.HandleFunc("/search", func(w http.ResponseWriter, r *http.Request) {
 
 		if r.Method == http.MethodGet {
@@ -474,6 +477,76 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 			ChannelData any
 		}{Success: false, ChannelData: products})
 		return
+	})
+
+	//TODO:: Handle requests for all below routes
+	http.HandleFunc("/channels", func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodPost {
+			//Template to display all the channels
+			channels.Execute(w, nil)
+		}
+	})
+
+	http.HandleFunc("/multi", func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodPost {
+			//Template to display all the channels
+			multiChannel.Execute(w, nil)
+		}
+	})
+	http.HandleFunc("/templates", func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodPost {
+			//Template to display all the channels
+			templatesDesign.Execute(w, nil)
+		}
+	})
+
+	http.HandleFunc("/reports", func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodPost {
+			//Template to display all the channels
+			reports.Execute(w, nil)
+		}
+	})
+
+	http.HandleFunc("/notifications", func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodPost {
+			//Template to display all the channels
+			notifications.Execute(w, nil)
+		}
+	})
+
+	http.HandleFunc("/settings", func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodPost {
+			//Template to display all the channels
+			templatesDesign.Execute(w, nil)
+		}
+	})
+
+	http.HandleFunc("/rules", func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodPost {
+			//Template to display all the channels
+			businessRules.Execute(w, nil)
+		}
+	})
+	//TODO: ADD Catalogue
+	http.HandleFunc("/catalog", func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodPost {
+			//Template to display all the channels
+			templatesDesign.Execute(w, nil)
+		}
+	})
+	//TODO: Add a new page for customers
+	http.HandleFunc("/orders", func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodPost {
+			//Template to display all the channels
+			templatesDesign.Execute(w, nil)
+		}
+	})
+	//TODO: Add Customers Page
+	http.HandleFunc("/customers", func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodPost {
+			//Template to display all the channels
+			templatesDesign.Execute(w, nil)
+		}
 	})
 
 }

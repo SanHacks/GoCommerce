@@ -145,7 +145,7 @@ func ronSwanson() string {
 
 func getEcwidProducts() string {
 
-	url := "https://app.ecwid.com/api/v3/82110252/products"
+	url := "https://app.ecwid.com/api/v3/89333371/products"
 	method := "GET"
 
 	client := &http.Client{}
@@ -180,9 +180,9 @@ func getEcwidProducts() string {
 
 func getEcwidOrders() string {
 
-	url := "https://app.ecwid.com/api/v3/82110252/orders"
+	url := "https://app.ecwid.com/api/v3/89333371/orders"
 	method := "GET"
-
+	//
 	client := &http.Client{}
 	req, err := http.NewRequest(method, url, nil)
 
@@ -216,7 +216,8 @@ func getEcwidOrders() string {
 // GET PRODUCTS FROM MAGENTO
 func getMagentoProducts() string {
 
-	url := "https://magento.test/rest/default/V1/products?searchCriteria[pageSize]=100"
+	url := "http://127.0.0.1:84/malastyres/pub/rest/V1/products?searchCriteria[sortOrders][][direction]=" +
+		"desc&searchCriteria[pageSize]=1000"
 	method := "GET"
 
 	client := &http.Client{}
@@ -229,7 +230,6 @@ func getMagentoProducts() string {
 	}
 	req.Header.Add("Accept-Encoding", "application/json")
 	req.Header.Add("Authorization", MagentoStore)
-	req.Header.Add("Cookie", "PHPSESSID=3c6b9b2352b30425294552115a69609e")
 
 	res, err := client.Do(req)
 	log.Println(res)
@@ -366,7 +366,7 @@ func pushToParty(Payload any) any {
 }
 
 func getEcwidCode() string {
-	url := "https://my.ecwid.com/api/oauth/authorize?client_id=custom-app-89326591-1&response_type=code&scope=update_catalog%20public_storefront%20read_catalog,%20update_orders%20create_catalog%20read_store_profile%20read_orders"
+	url := "https://my.ecwid.com/api/oauth/authorize?client_id=custom-app-89333371-1&response_type=code&scope=update_catalog%20public_storefront%20read_catalog,%20update_orders%20create_catalog%20read_store_profile%20read_orders"
 	method := "GET"
 
 	client := &http.Client{}
@@ -403,7 +403,7 @@ func getEcwidCode() string {
 // https://my.ecwid.com/api/oauth/token?client_id={client_id}&client_secret={client_secret}&code={code}&redirect_uri={redirect_uri}&grant_type=authorization_code
 func getAccessToken(code string) []byte {
 	//GET https://my.ecwid.com/api/oauth/token?client_id={client_id}&client_secret={client_secret}&code={code}&redirect_uri={redirect_uri}&grant_type=authorization_code
-	url := "https://my.ecwid.com/api/oauth/token?client_id=custom-app-89326591-1&client_secret=secret_SAcMg15QWLpdRHrCbgvtrngQPBvEMnME&code=" + code + "&redirect_uri=https://bobgoecwid.test&grant_type=authorization_code"
+	url := "https://my.ecwid.com/api/oauth/token?client_id=custom-app-89333371-1&client_secret=secret_SAcMg15QWLpdRHrCbgvtrngQPBvEMnME&code=" + code + "&redirect_uri=https://magentoecwid.test&grant_type=authorization_code"
 	method := "GET"
 
 	client := &http.Client{}
