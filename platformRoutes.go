@@ -7,6 +7,7 @@ import (
 	"github.com/gorilla/mux"
 	"html/template"
 	"log"
+	"main/pageRouter"
 	"net/http"
 	"time"
 )
@@ -244,27 +245,7 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 
 	http.HandleFunc("/inventory", func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodPost {
-
-			db, _ := startDB()
-
-			productsData, _ := db.Query("SELECT id, name, price, channel, quantity, sku, description FROM products") // WHERE id = ?", id)
-			//Display all the products in the database to .html page for inventory management
-			var products []Product
-			for productsData.Next() {
-				var product Product
-				productsData.Scan(&product.Id, &product.Name, &product.Price, &product.Channel, &product.Quantity, &product.Sku, &product.Description)
-				products = append(products, product)
-			}
-
-			//inventory.Execute(w, products)
-			log.Println("Inventory Page Loaded")
-			//log.Println("Products: ", products)
-
-			inventory.Execute(w, struct {
-				Success     bool
-				ChannelData any
-			}{Success: false, ChannelData: products})
-
+			getProducts(w, inventory)
 			return
 		}
 
@@ -477,37 +458,48 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 		}{Success: false, ChannelData: products})
 		return
 	})
+	//Use pageRouter to handle all the page routes
+	//NOTICE::product := pageRouter.PageRoutes("/product", product, http.MethodGet)
 
 	//TODO:: Handle requests for all below routes
-	pageRoutes("/channels", channels, http.MethodGet)
-	pageRoutes("/multi", multiChannel, http.MethodGet)
-	pageRoutes("/templates", templatesDesign, http.MethodGet)
-	pageRoutes("/reports", reports, http.MethodGet)
-	pageRoutes("/notifications", notifications, http.MethodGet)
-	pageRoutes("/settings", templatesDesign, http.MethodGet)
-	pageRoutes("/rules", businessRules, http.MethodGet)
+	pageRouter.PageRoutes("/channels", channels, http.MethodGet)
+	pageRouter.PageRoutes("/multi", multiChannel, http.MethodGet)
+	pageRouter.PageRoutes("/templates", templatesDesign, http.MethodGet)
+	pageRouter.PageRoutes("/reports", reports, http.MethodGet)
+	pageRouter.PageRoutes("/notifications", notifications, http.MethodGet)
+	pageRouter.PageRoutes("/settings", templatesDesign, http.MethodGet)
+	pageRouter.PageRoutes("/rules", businessRules, http.MethodGet)
 	//TODO: ADD Catalogue
-	pageRoutes("/catalog", templatesDesign, http.MethodGet)
+	pageRouter.PageRoutes("/catalog", templatesDesign, http.MethodGet)
 	//TODO: Add a new page for customers
-	pageRoutes("/orders", templatesDesign, http.MethodGet)
+	pageRouter.PageRoutes("/orders", templatesDesign, http.MethodGet)
 
-	pageRoutes("/customers", templatesDesign, http.MethodGet)
+	pageRouter.PageRoutes("/customers", templatesDesign, http.MethodGet)
 
-	pageRoutes("/scheduler", templateSchedule, http.MethodGet)
+	pageRouter.PageRoutes("/scheduler", templateSchedule, http.MethodGet)
 }
 
-// Function to handle all the page routes
-// Used to display the pages
-// Example: /home, /login, /signup etc are all page routes which are handled by this function
-// pageRoutes("/home", home, http.MethodGet)
-func pageRoutes(route string, template *template.Template, requestType string) {
-	http.HandleFunc(route, func(w http.ResponseWriter, r *http.Request) {
-		if r.Method == requestType {
-			// Template to display all the channels
-			template.Execute(w, nil)
-			log.Println("Page Route: ", route, " Loaded")
-			log.Println("Request Type: ", requestType)
-			log.Println("Request: ", r)
-		}
-	})
+// getProducts gets all the products from the database
+func getProducts(w http.ResponseWriter, inventory *template.Template) {
+	db, _ := startDB()
+
+	productsData, _ := db.Query("SELECT id, name, price, channel, quantity, sku, description FROM products") // WHERE id = ?", id)
+	//Display all the products in the database to .html page for inventory management
+	var products []Product
+	for productsData.Next() {
+		var product Product
+		productsData.Scan(&product.Id, &product.Name, &product.Price, &product.Channel, &product.Quantity, &product.Sku, &product.Description)
+		products = append(products, product)
+	}
+
+	//inventory.Execute(w, products)
+	log.Println("Inventory Page Loaded")
+	//log.Println("Products: ", products)
+
+	inventory.Execute(w, struct {
+		Success     bool
+		ChannelData any
+	}{Success: false, ChannelData: products})
+
+	return
 }
