@@ -6,7 +6,7 @@ import (
 	"time"
 )
 
-// Get Proucts from Shopify Store using API Key
+// Get Products from Shopify Store using API Key
 // Insert Product into database
 // Inserts our data into the users table and returns with the result and a possible error.
 // Check if product already exists. If it does, update it
@@ -28,30 +28,43 @@ func pullProducts(products shopifyProducts) {
 		if FoundProducts == nil {
 			fmt.Println("Product already exists")
 			//Update product
-			_, err = db.Exec(`UPDATE products SET name = ?, price = ?, quantity = ?, weight = ?, description = ?, image = ?, updated_at = ? WHERE sku = ?`,
-				products.Products[i].Title, products.Products[i].Variants[0].Price, products.Products[i].Variants[0].InventoryQuantity, products.Products[i].Variants[0].Weight, products.Products[i].BodyHtml, products.Products[i].Image.Src, currentTime, products.Products[i].Id)
+			_, err = db.Exec(`UPDATE products SET name = ?, price = ?, quantity = ?, weight = ?, description = ?,
+                    image = ?, updated_at = ? WHERE sku = ?`,
+				products.Products[i].Title, products.Products[i].Variants[0].Price,
+				products.Products[i].Variants[0].InventoryQuantity, products.Products[i].Variants[0].Weight,
+				products.Products[i].BodyHtml, products.Products[i].Image.Src, currentTime, products.Products[i].Id)
 			//Update variants as well if they exist
 			if len(products.Products[i].Variants) > 1 {
 				//Loop through variants
 				for j := 0; j < len(products.Products[i].Variants); j++ {
 					//if product already exists with variant, update it
-					_, err = db.Exec(`UPDATE products SET name = ?, price = ?, quantity = ?, weight = ?, updated_at = ? WHERE sku = ?`,
-						products.Products[i].Variants[j].Title, products.Products[i].Variants[j].Price, products.Products[i].Variants[j].InventoryQuantity, products.Products[i].Variants[j].Weight, currentTime, products.Products[i].Variants[j].Id)
+					_, err = db.Exec(`UPDATE products SET name = ?, price = ?, quantity = ?, 
+                    weight = ?, updated_at = ? WHERE sku = ?`,
+						products.Products[i].Variants[j].Title, products.Products[i].Variants[j].Price,
+						products.Products[i].Variants[j].InventoryQuantity, products.Products[i].Variants[j].Weight,
+						currentTime, products.Products[i].Variants[j].Id)
 				}
 			}
 
 		} else {
 			//If product doesn't exist, insert it
-			_, err = db.Exec(`INSERT INTO products (name, sku, price, quantity, weight, description, image,url_key,channel ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-				products.Products[i].Title, products.Products[i].Id, products.Products[i].Variants[0].Price, products.Products[i].Variants[0].InventoryQuantity, products.Products[i].Variants[0].Weight, products.Products[i].BodyHtml, products.Products[i].Image.Src, products.Products[i].Handle, "Shopify")
+			_, err = db.Exec(`INSERT INTO products (name, sku, price, quantity, weight, description,
+                      image,url_key,channel ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+				products.Products[i].Title, products.Products[i].Id, products.Products[i].Variants[0].Price,
+				products.Products[i].Variants[0].InventoryQuantity, products.Products[i].Variants[0].Weight,
+				products.Products[i].BodyHtml, products.Products[i].Image.Src, products.Products[i].Handle, "Shopify")
 		}
 
 		//If there are variants, insert them as well
 		for j := 0; j < len(products.Products[i].Variants); j++ {
 			fmt.Println(products.Products[i].Variants[j].Title)
 			fmt.Println(products.Products[i].Variants[j].Price)
-			_, err = db.Exec(`INSERT INTO products (name, sku, price, quantity, weight, description, image,url_key,channel, parent_sku ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-				products.Products[i].Variants[j].Title, products.Products[i].Variants[j].Id, products.Products[i].Variants[j].Price, products.Products[i].Variants[j].InventoryQuantity, products.Products[i].Variants[j].Weight, products.Products[i].BodyHtml, products.Products[i].Image.Src, products.Products[i].Id, "Shopify", products.Products[i].Id)
+			_, err = db.Exec(`INSERT INTO products (name, sku, price, quantity, weight, description,
+				image,url_key,channel, parent_sku ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+				products.Products[i].Variants[j].Title, products.Products[i].Variants[j].Id,
+				products.Products[i].Variants[j].Price, products.Products[i].Variants[j].InventoryQuantity,
+				products.Products[i].Variants[j].Weight, products.Products[i].BodyHtml, products.Products[i].Image.Src,
+				products.Products[i].Id, "Shopify", products.Products[i].Id)
 		}
 
 	}
@@ -82,15 +95,23 @@ func pullMagento(products magentoProducts, db *sql.DB, err error) {
 		if FoundStuff == nil {
 			fmt.Println("Product already exists")
 
-			_, err = db.Exec(`UPDATE products SET name = ?, sku = ?, price = ?, quantity = ?, weight = ?, description = ?, updated_at = ? WHERE sku = ?`,
-				products.Items[i].Name, products.Items[i].Sku, products.Items[i].Price, products.Items[i].Status, products.Items[i].Weight, products.Items[i].Name, currentTime, products.Items[i].Sku)
+			_, err = db.Exec(`UPDATE products SET name = ?, sku = ?, price = ?, quantity = ?, weight = ?, 
+                    description = ?, updated_at = ? WHERE sku = ?`,
+				products.Items[i].Name, products.Items[i].Sku, products.Items[i].Price, products.Items[i].Status,
+				products.Items[i].Weight, products.Items[i].Name, currentTime, products.Items[i].Sku)
 
 		} else {
-			//Image Downloader
-
+			//TODO::Inject Image Downloader
 			MagentoID := "Magento"
-			_, err = db.Exec(`INSERT INTO products (name, sku, price, quantity, weight, description, image,url_key,channel ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-				products.Items[i].Name, products.Items[i].Sku, products.Items[i].Price, products.Items[i].Price, products.Items[i].Weight, products.Items[i].Name, products.Items[i].CreatedAt, products.Items[i].Sku, MagentoID)
+
+			_, err = db.Exec(`INSERT INTO products (name, sku, price, quantity, weight, description,
+                      image,url_key,channel ) 
+						VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+
+				products.Items[i].Name, products.Items[i].Sku, products.Items[i].Price, products.Items[i].Price,
+				products.Items[i].Weight, products.Items[i].Name, products.Items[i].CreatedAt,
+				products.Items[i].Sku, MagentoID)
+
 			fmt.Println("Product added", products.Items[i].Name, "", products.Items[i].Sku)
 		}
 
@@ -108,6 +129,7 @@ func saveTokens(err error, Tokens WixOauth) error {
 		if err != nil {
 		}
 	}(db)
-	_, err = db.Exec(`INSERT INTO access_tokens (access_token, refresh_token) VALUES (?, ?)`, Tokens.AccessToken, Tokens.RefreshToken)
+	_, err = db.Exec(`INSERT INTO access_tokens (access_token, refresh_token) VALUES (?, ?)`, Tokens.AccessToken,
+		Tokens.RefreshToken)
 	return err
 }

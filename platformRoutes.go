@@ -202,7 +202,8 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 
 		//getAllProducts := GetProducts(platformId)
 		//Check For Platform ID and pull products from the platform
-		if productId == "Ecwid" {
+		switch productId {
+		case "Ecwid":
 			//fmt.Println(EcwidGenerator())
 			var ecwidURL = EcwidGenerator()
 			if ecwidURL != "" {
@@ -213,11 +214,9 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 				Success     bool
 				ChannelData any
 			}{Success: true, ChannelData: ecwidURL})
-
-		} else if productId == "woocommerce" {
+		case "woocommerce":
 			WoocommerceGenerator()
-
-		} else if productId == "Shopify" {
+		case "Shopify":
 			var shopifyData = shopifyGenerator()
 			if shopifyData != "" {
 				//log count and store id
@@ -228,8 +227,7 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 				Success     bool
 				ChannelData any
 			}{Success: true, ChannelData: shopifyData})
-
-		} else if productId == "Magento" {
+		case "Magento":
 			var MagentoData = MagentoGenerator()
 			if MagentoData != "" {
 				//log count and store id
@@ -241,6 +239,7 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 				ChannelData any
 			}{Success: true, ChannelData: MagentoData})
 		}
+
 	})
 
 	http.HandleFunc("/inventory", func(w http.ResponseWriter, r *http.Request) {
@@ -288,22 +287,22 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 				for productsData.Next() {
 					var product openHouseSync
 					productsData.Scan(&product.Id, &product.Name, &product.Price, &product.Channel, &product.Quantity, &product.Sku, &product.Description)
-					/*		for variants := 0; variants < variants; variants++ {
-							variantInfo, err := db.Query("SELECT id, name, price, channel, quantity, sku, description,parent_sku FROM products WHERE parent_sku != nil")
+					for variants := 0; variants < variants; variants++ {
+						variantInfo, err := db.Query("SELECT id, name, price, channel, quantity, sku, description,parent_sku FROM products WHERE parent_sku != nil")
 
-							if err != nil {
-								log.Println(err)
-							} else {
-								for variantInfo.Next() {
-									var storeStuff openHouseSync
+						if err != nil {
+							log.Println(err)
+						} else {
+							for variantInfo.Next() {
+								var storeStuff openHouseSync
 
-									variantInfo.Scan(&storeStuff.Variants.Sku, &storeStuff.Variants.Id, &storeStuff.Variants.Price, &storeStuff.Variants.Quantity, &storeStuff.Variants.Description, &storeStuff.Variants.Channel)
-									products = append(products, product, storeStuff)
+								variantInfo.Scan(&storeStuff.Variants.Sku, &storeStuff.Variants.Id, &storeStuff.Variants.Price, &storeStuff.Variants.Quantity, &storeStuff.Variants.Description, &storeStuff.Variants.Channel)
+								products = append(products, product, storeStuff)
 
-								}
 							}
+						}
 
-						}*/
+					}
 
 					products = append(products, product)
 
