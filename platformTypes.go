@@ -489,6 +489,12 @@ type User struct {
 	Age       int
 }
 
+type responseAPI struct {
+	Status int
+	Body   string
+	Count  int
+}
+
 type AccessCode struct {
 	AccessCode string
 }

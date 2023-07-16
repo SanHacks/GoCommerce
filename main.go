@@ -27,7 +27,7 @@ func main() {
 
 	log.Printf("Listening on port %s", port)
 	log.Printf("🚀🚀🚀🚀Gundo🚀🚀🚀🚀")
-	log.Printf("Open http://localhost:%s in the browser", port)
+	log.Printf("Open http://localhost:%s/platform in the browser", port)
 	log.Fatal(http.ListenAndServe(fmt.Sprintf(":%s", port), nil))
 
 }

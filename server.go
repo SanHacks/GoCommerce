@@ -40,7 +40,7 @@ func mainHandler(w http.ResponseWriter, r *http.Request) {
 
 func searchHandler(w http.ResponseWriter, _ *http.Request) {
 	_, err := fmt.Fprint(w, searchResponse())
-	apiOut(w)
+	apiOut(w, 200, 1)
 	if err != nil {
 		w.WriteHeader(http.StatusInternalServerError)
 	}
@@ -49,7 +49,7 @@ func searchHandler(w http.ResponseWriter, _ *http.Request) {
 func apiHandler(w http.ResponseWriter, _ *http.Request) {
 	_, err := fmt.Fprint(w, apiResponse())
 	//Send Requested Data As JSON
-	apiOut(w)
+	apiOut(w, 200, 1)
 	if err != nil {
 		w.WriteHeader(http.StatusInternalServerError)
 	}
@@ -143,6 +143,8 @@ func MagentoOrderHandler(w http.ResponseWriter, _ *http.Request) {
 	if err != nil {
 		w.WriteHeader(http.StatusInternalServerError)
 	}
+	//Send Requested Data As JSON
+	apiOut(w, 200, 1)
 }
 
 func AccessTokenHandler(w http.ResponseWriter, r *http.Request) {

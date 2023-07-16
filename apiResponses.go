@@ -258,6 +258,7 @@ func MagentoGenerator() any {
 	return products.TotalCount
 }
 
+// MagentoOrderGen :Get orders from Magento and insert them into the database
 func MagentoOrderGen() any {
 	var Order MagentoOrders
 	magentoOrders := json.Unmarshal([]byte(getMagentoOrders()), &Order)
@@ -398,12 +399,12 @@ func pushGenerator(w http.ResponseWriter) any {
 	return productsReadyPush
 }
 
-func apiOut(w http.ResponseWriter) {
+func apiOut(w http.ResponseWriter, status int, count int) {
 
-	inStuff := User{
-		Firstname: "API",
-		Lastname:  "Testing",
-		Age:       27,
+	inStuff := responseAPI{
+		Count:  count,
+		Status: status,
+		Body:   getMagentoProducts(),
 	}
 
 	json.NewEncoder(w).Encode(inStuff)

@@ -217,7 +217,7 @@ func getEcwidOrders() string {
 func getMagentoProducts() string {
 
 	url := "http://127.0.0.1:84/malastyres/pub/rest/V1/products?searchCriteria[sortOrders][][direction]=" +
-		"desc&searchCriteria[pageSize]=1000"
+		"desc&searchCriteria[pageSize]=100"
 	method := "GET"
 
 	client := &http.Client{}
@@ -252,10 +252,9 @@ func getMagentoProducts() string {
 	fmt.Println(string(body))
 	return string(body)
 }
-
 func getMagentoOrders() string {
 
-	url := "http://magento.test/rest/default/V1/orders?searchCriteria%5BpageSize%5D=100"
+	url := "http://127.0.0.1:84/malastyres/rest/V1/orders?searchCriteria[pageSize]=1000&searchCriteria[sortOrders][][direction]=desc"
 	method := "GET"
 
 	client := &http.Client{}
@@ -265,20 +264,15 @@ func getMagentoOrders() string {
 		fmt.Println(err)
 		return ""
 	}
-	req.Header.Add("Accept-Encoding", "application/json")
-	req.Header.Add("Authorization", MagentoStore)
+	req.Header.Add("Authorization", "Bearer pgxjykighgh9jnmw0mejttvckkjcavix")
+	req.Header.Add("Cookie", "PHPSESSID=04cccf07dbe1be91256afb527b60e4ea; private_content_version=dbf96efa6299120b90331f6c5ba1ce1f")
 
 	res, err := client.Do(req)
 	if err != nil {
 		fmt.Println(err)
 		return ""
 	}
-	defer func(Body io.ReadCloser) {
-		err := Body.Close()
-		if err != nil {
-
-		}
-	}(res.Body)
+	defer res.Body.Close()
 
 	body, err := ioutil.ReadAll(res.Body)
 	if err != nil {
@@ -289,6 +283,43 @@ func getMagentoOrders() string {
 	return string(body)
 }
 
+/*
+func getMagentoOrders() string {
+
+		url := "http://127.0.0.1:84/malastyres/pub/rest/V1/orders?searchCriteria%5BpageSize%5D=1000"
+		method := "GET"
+
+		client := &http.Client{}
+		req, err := http.NewRequest(method, url, nil)
+
+		if err != nil {
+			fmt.Println(err)
+			return ""
+		}
+		req.Header.Add("Accept-Encoding", "application/json")
+		req.Header.Add("Authorization", MagentoStore)
+
+		res, err := client.Do(req)
+		if err != nil {
+			fmt.Println(err)
+			return ""
+		}
+		defer func(Body io.ReadCloser) {
+			err := Body.Close()
+			if err != nil {
+
+			}
+		}(res.Body)
+
+		body, err := ioutil.ReadAll(res.Body)
+		if err != nil {
+			fmt.Println(err)
+			return ""
+		}
+		fmt.Println(string(body))
+		return string(body)
+	}
+*/
 func getWixInventory() string {
 	url := "https://www.wixapis.com/stores/v1/products/query"
 	method := "POST"
@@ -562,8 +593,7 @@ func getShopifyTokens() string {
 		//GrantType:    "authorization_code",
 		ClientId:     ShopifyClientId,
 		ClientSecret: ShopifyClientSecret,
-		ApiKey:       ShopifyApiKey,
-		//Code:         shopifyCode,
+		ApiKey:       ShopifyApiKey, //Code:         shopifyCode,
 	}
 
 	bodyLoaded, err := json.Marshal(payload)

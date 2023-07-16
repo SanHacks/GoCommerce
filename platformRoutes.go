@@ -122,7 +122,8 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 
 		//getAllProducts := GetProducts(platformId)
 		//Check For Platform ID and pull products from the platform
-		if platformId == "Ecwid" {
+		switch platformId {
+		case "Ecwid":
 			//fmt.Println(EcwidGenerator())
 			var ecwidURL = EcwidGenerator()
 			if ecwidURL != "" {
@@ -132,10 +133,20 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 				Success     bool
 				ChannelData any
 			}{Success: true, ChannelData: ecwidURL})
-
-		} else if platformId == "woocommerce" {
+		case "woocommerce":
 			WoocommerceGenerator()
-		} else if platformId == "Shopify" {
+		case "Wix":
+			var wixData = WixGenerator()
+			if wixData != "" {
+				//log count and store id
+				log.Println("Product Count: ", wixData)
+			}
+
+			platform.Execute(w, struct {
+				Success     bool
+				ChannelData any
+			}{Success: true, ChannelData: wixData})
+		case "Shopify":
 			var shopifyData = shopifyGenerator()
 			if shopifyData != "" {
 				//log count and store id
@@ -149,8 +160,7 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 			if err != nil {
 				return
 			}
-
-		} else if platformId == "Magento" {
+		case "Magento":
 			var MagentoData = MagentoGenerator()
 			if MagentoData != "" {
 				//log count and store id
@@ -161,20 +171,7 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 				Success     bool
 				ChannelData any
 			}{Success: true, ChannelData: MagentoData})
-
-		} else if platformId == "Wix" {
-			var wixData = WixGenerator()
-			if wixData != "" {
-				//log count and store id
-				log.Println("Product Count: ", wixData)
-			}
-
-			platform.Execute(w, struct {
-				Success     bool
-				ChannelData any
-			}{Success: true, ChannelData: wixData})
-
-		} else {
+		default:
 			log.Println("No Platform Selected")
 		}
 
@@ -338,22 +335,11 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 
 		if r.Method == http.MethodGet {
 
-			db, _ := startDB()
+			db, productsData := GetProductsSelection()
 
-			productsData, _ := db.Query("SELECT id, name, price, channel, quantity, sku, description FROM products limit 20") // WHERE id = ?", id)
-			//Display all the products in the database to .html page for inventory management
-			var products []Product
-			for productsData.Next() {
-				var product Product
-				productsData.Scan(&product.Id, &product.Name, &product.Price, &product.Channel, &product.Quantity, &product.Sku, &product.Description)
-				//Add The Pointed Data To Payload
-				products = append(products, product)
-			}
-			db.Exec("INSERT INTO PlatformLogs (request, timestamp) VALUES (?, ?)", r, time.Now())
-			log.Println("Request Logged")
-			//inventory.Execute(w, products)
-			log.Println("Inventory Page Loaded")
-			//log.Println("Products: ", products)
+			products := sortProductData(productsData)
+
+			platformRequestLogger(db, r)
 
 			searchEngine.Execute(w, struct {
 				Success     bool
@@ -362,6 +348,7 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 
 			return
 		}
+
 		//If Request is post, check for user input
 		if r.Method == http.MethodPost {
 			//Get Data From Form
@@ -427,6 +414,73 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 
 	})
 
+	//Order Page , Pull Orders from all the channels
+	http.HandleFunc("/orders", func(w http.ResponseWriter, r *http.Request) {
+
+		if r.Method == http.MethodGet {
+			err := reports.Execute(w, nil)
+			if err != nil {
+				return
+			}
+			return
+		}
+
+		details := Channels{
+			Time:    time.Time{},
+			QueryIn: r.FormValue("channel"),
+		}
+		// do something with details
+		_ = details
+		//generateImage from submitted form query
+		var platformId = details.QueryIn
+		//Log entry of all the search queries
+		log.Println("Search Query: ", details.QueryIn)
+		//get products from the platform
+
+		if r.Method == http.MethodPost {
+
+			switch platformId {
+			case "Wix":
+				//Get Orders from Wix
+				//orders := wixOrders()
+				break
+			case "shopify":
+				//Get Orders from Shopify
+				//orders := shopifyOrders()
+				break
+			case "bigcommerce":
+				//Get Orders from BigCommerce
+				//orders := bigcommerceOrders()
+				break
+			case "woocommerce":
+				//Get Orders from WooCommerce
+				//orders := woocommerceOrders()
+				break
+			case "magento":
+				//Get Orders from Magento
+				var MagentoData = MagentoGenerator()
+				if MagentoData != "" {
+					//log count and store id
+					log.Printf("Product Count: %s", MagentoData)
+				}
+
+				platform.Execute(w, struct {
+					Success     bool
+					ChannelData any
+				}{Success: true, ChannelData: MagentoData})
+				break
+
+			default:
+				//Get Orders from all the channels
+				log.Println("No Channel Selected")
+				break
+
+			}
+
+		}
+
+	})
+
 	//AUTH Pages
 	authFactory(integration)
 	//Wix Auth
@@ -471,11 +525,20 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 	//TODO: ADD Catalogue
 	pageRouter.PageRoutes("/catalog", templatesDesign, http.MethodGet)
 	//TODO: Add a new page for customers
-	pageRouter.PageRoutes("/orders", templatesDesign, http.MethodGet)
+	//pageRouter.PageRoutes("/orders", templatesDesign, http.MethodGet)
 
 	pageRouter.PageRoutes("/customers", templatesDesign, http.MethodGet)
 
 	pageRouter.PageRoutes("/scheduler", templateSchedule, http.MethodGet)
+}
+
+// platformRequestLogger logs all the requests made to the platform
+func platformRequestLogger(db *sql.DB, r *http.Request) {
+	db.Exec("INSERT INTO PlatformLogs (request, timestamp) VALUES (?, ?)", r, time.Now())
+	log.Println("Request Logged")
+	//inventory.Execute(w, products)
+	log.Println("Inventory Page Loaded")
+	//log.Println("Products: ", products)
 }
 
 // getProducts gets all the products from the database
