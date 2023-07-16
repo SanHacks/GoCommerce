@@ -251,12 +251,12 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 		if r.Method == http.MethodPost {
 			db, _ := startDB()
 
-			productsData, _ := db.Query("SELECT id, name, price, channel, quantity, sku, description FROM products") // WHERE id = ?", id)
+			productsData, _ := db.Query("SELECT id, name, price, channel, quantity, sku, description, COUNT(*) FROM products") // WHERE id = ?", id)
 			//Display all the products in the database to .html page for inventory management
 			var products []Product
 			for productsData.Next() {
 				var product Product
-				productsData.Scan(&product.Id, &product.Name, &product.Price, &product.Channel, &product.Quantity, &product.Sku, &product.Description)
+				productsData.Scan(&product.Id, &product.Name, &product.Price, &product.Channel, &product.Quantity, &product.Sku, &product.Description, &product.Count)
 				products = append(products, product)
 			}
 

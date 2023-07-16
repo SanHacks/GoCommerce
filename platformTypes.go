@@ -962,6 +962,7 @@ type Product struct {
 	Sku         string
 	Description string
 	Image       string
+	Count       any
 }
 
 // ACESS TOKEN STUFF:: WIX
