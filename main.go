@@ -7,6 +7,7 @@ import (
 	_ "go/ast"
 	_ "go/types"
 	"log"
+	"main/cronWorkers"
 	"net/http"
 	"os"
 )
@@ -24,6 +25,8 @@ func main() {
 
 	http.Handle("/", router)
 	port := openPort()
+	//TODO:: ADD CRON JOBS HERE
+	cronWorkers.RunCron()
 
 	log.Printf("Listening on port %s", port)
 	log.Printf("🚀🚀🚀🚀Gundo🚀🚀🚀🚀")
