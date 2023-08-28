@@ -18,7 +18,7 @@ import (
 // it is run mainly
 // id, job_id, name, trigger, store, user_id
 func main() {
-	runCron()
+	RunCron()
 }
 
 type CronJob struct {
