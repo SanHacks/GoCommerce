@@ -32,18 +32,18 @@ type CronJob struct {
 
 func RunCron() {
 	//Select from db where trigger is true
-	db := dbConnection()
+	//db := dbConnection()
 	//Get all cron jobs
-	cronJobs, err := db.Query(`SELECT * FROM cron_jobs WHERE trigger = ?`, true)
-	if err != nil {
-		log.Println(err.Error())
-	}
-	//Loop through cron jobs
-	for cronJobs.Next() {
-		var cronJob CronJob
-		cronJobs.Scan(&cronJob.Id, &cronJob.JobId, &cronJob.Name, &cronJob.Trigger, &cronJob.Store, &cronJob.UserId)
-
-	}
+	//cronJobs, err := db.Query(`SELECT * FROM cron_jobs WHERE trigger = ?`, true)
+	//if err != nil {
+	//	log.Println(err.Error())
+	//}
+	////Loop through cron jobs
+	//for cronJobs.Next() {
+	//	var cronJob CronJob
+	//	cronJobs.Scan(&cronJob.Id, &cronJob.JobId, &cronJob.Name, &cronJob.Trigger, &cronJob.Store, &cronJob.UserId)
+	//
+	//}
 }
 
 func dbConnection() *sql.DB {

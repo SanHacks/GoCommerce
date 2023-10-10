@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2023.
+ */
+
 package main
 
 import (
@@ -328,19 +332,14 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 				ChannelData any
 			}{Success: true, Channel: GeneratePush, ChannelData: products})
 		}
-
 	})
 
 	http.HandleFunc("/search", func(w http.ResponseWriter, r *http.Request) {
 
 		if r.Method == http.MethodGet {
-
 			db, productsData := GetProductsSelection()
-
 			products := sortProductData(productsData)
-
 			platformRequestLogger(db, r)
-
 			searchEngine.Execute(w, struct {
 				Success     bool
 				ChannelData any
@@ -374,19 +373,16 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 				productsData.Scan(&product.Id, &product.Name, &product.Price, &product.Channel, &product.Quantity, &product.Sku, &product.Description)
 				products = append(products, product)
 			}
-
 			//Log entry of all the search queries
 			log.Println("Search Query: ", actionInput+" "+inputData)
 			var GeneratePush = ""
 			if actionInput == SYNC {
 				pushToParty(products)
 			}
-
 			//inventory.Execute(w, products)
 			log.Println("Search Query for " + inputData + " Loaded")
 			//log.Println("Products: ", products)
 			if actionInput == SYNC {
-
 				err := searchEngine.Execute(w, struct {
 					Success     bool
 					Channel     any
@@ -395,9 +391,8 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 				if err != nil {
 					return
 				}
-
+				log.Println("Search Query for " + inputData + " Loaded")
 			} else {
-
 				err := searchEngine.Execute(w, struct {
 					Success     bool
 					Channel     any
@@ -407,11 +402,9 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 				if err != nil {
 					return
 				}
-
 			}
 			return
 		}
-
 	})
 
 	//Order Page , Pull Orders from all the channels
@@ -438,7 +431,6 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 		//get products from the platform
 
 		if r.Method == http.MethodPost {
-
 			switch platformId {
 			case "Wix":
 				//Get Orders from Wix
@@ -469,30 +461,18 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 					ChannelData any
 				}{Success: true, ChannelData: MagentoData})
 				break
-
 			default:
 				//Get Orders from all the channels
 				log.Println("No Channel Selected")
 				break
-
 			}
-
 		}
-
 	})
-
-	//AUTH Pages
-	authFactory(integration)
-	//Wix Auth
-	wixAuth()
-	//Shopify Auth
-	shopifyAuth()
-
+	AuthCollectionEntryPoints(integration)
 	//Get Product from proudct id and display in template product.html page for inventory management
 	http.HandleFunc("/product", func(w http.ResponseWriter, r *http.Request) {
 		//Get Product ID from URL
 		id := r.URL.Query().Get("id")
-
 		//Get Product Data from Database
 		db, _ := startDB()
 		productsData, _ := db.Query("SELECT id, name, price, channel, quantity, sku, description, image FROM products WHERE id = ?", id)
@@ -513,7 +493,6 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 	})
 	//Use pageRouter to handle all the page routes
 	//NOTICE::product := pageRouter.PageRoutes("/product", product, http.MethodGet)
-
 	//TODO:: Handle requests for all below routes
 	pageRouter.PageRoutes("/channels", channels, http.MethodGet)
 	pageRouter.PageRoutes("/multi", multiChannel, http.MethodGet)
@@ -526,10 +505,17 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 	pageRouter.PageRoutes("/catalog", templatesDesign, http.MethodGet)
 	//TODO: Add a new page for customers
 	//pageRouter.PageRoutes("/orders", templatesDesign, http.MethodGet)
-
 	pageRouter.PageRoutes("/customers", templatesDesign, http.MethodGet)
-
 	pageRouter.PageRoutes("/scheduler", templateSchedule, http.MethodGet)
+}
+
+func AuthCollectionEntryPoints(integration *template.Template) {
+	//AUTH Pages
+	authFactory(integration)
+	//Wix Auth
+	wixAuth()
+	//Shopify Auth
+	shopifyAuth()
 }
 
 // platformRequestLogger logs all the requests made to the platform
@@ -553,15 +539,12 @@ func getProducts(w http.ResponseWriter, inventory *template.Template) {
 		productsData.Scan(&product.Id, &product.Name, &product.Price, &product.Channel, &product.Quantity, &product.Sku, &product.Description)
 		products = append(products, product)
 	}
-
 	//inventory.Execute(w, products)
 	log.Println("Inventory Page Loaded")
 	//log.Println("Products: ", products)
-
 	inventory.Execute(w, struct {
 		Success     bool
 		ChannelData any
 	}{Success: false, ChannelData: products})
-
 	return
 }

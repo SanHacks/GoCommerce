@@ -32,7 +32,7 @@ func authFactory(integration *template.Template) {
 		var shop = details.shopName
 		//Log entry of all the search queries
 		log.Println("Search Query: ", details.QueryIn)
-		//Get Authoization Code from 3rd Party Platform based on the platform selected from the form
+		//Get Authorization Code from 3rd Party Platform based on the platform selected from the form
 
 		//Check For Platform ID and pull products from the platform
 		if productId == "Ecwid" {
