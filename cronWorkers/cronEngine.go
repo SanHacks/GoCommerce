@@ -21,15 +21,6 @@ func main() {
 	RunCron()
 }
 
-type CronJob struct {
-	Id      int
-	JobId   int
-	Name    string
-	Trigger bool
-	Store   string
-	UserId  int
-}
-
 func RunCron() {
 	//Select from db where trigger is true
 	//db := dbConnection()

@@ -34,7 +34,6 @@ func main() {
 	cronWorkers.RunCron()
 	//Check if DB exists if not create it and run migrations
 	//run bash script to prompt user to enter db credentials if they don't exist
-
 	log.Printf("Listening on port %s", port)
 	log.Printf("🚀🚀🚀🚀Gundo🚀🚀🚀🚀")
 	log.Printf("Open http://localhost:%s/platform in the browser", port)
@@ -58,12 +57,10 @@ func RunBashScript() {
 
 // Opens Up The Port 8085, although it can get changed by the PORT env variable
 func openPort() string {
-
 	port := os.Getenv("PORT")
 	if port == "" {
 		port = "8085"
 		log.Printf("Enojy! %s", port)
 	}
-
 	return port
 }
