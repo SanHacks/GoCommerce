@@ -3,6 +3,7 @@ package main
 import (
 	"database/sql"
 	"fmt"
+	"log"
 	"time"
 )
 
@@ -116,6 +117,8 @@ func pullMagento(products magentoProducts, db *sql.DB, err error) {
 		}
 
 	}
+	log.Println("Pushing Products to RabbitMQ")
+	PushToRabbitQueue()
 }
 
 // Last Step of the Wix Oauth process

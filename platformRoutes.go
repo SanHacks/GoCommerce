@@ -224,10 +224,14 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 				fmt.Println("Number Of Products Synced: ", shopifyData)
 			}
 
-			products.Execute(w, struct {
+			err := products.Execute(w, struct {
 				Success     bool
 				ChannelData any
 			}{Success: true, ChannelData: shopifyData})
+			if err != nil {
+
+				return
+			}
 		case "Magento":
 			var MagentoData = MagentoGenerator()
 			if MagentoData != "" {
@@ -255,6 +259,7 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 			productsData, _ := db.Query("SELECT id, name, price, channel, quantity, sku, description, COUNT(*) FROM products") // WHERE id = ?", id)
 			//Display all the products in the database to .html page for inventory management
 			var products []Product
+			log.Println(products)
 			for productsData.Next() {
 				var product Product
 				productsData.Scan(&product.Id, &product.Name, &product.Price, &product.Channel, &product.Quantity, &product.Sku, &product.Description, &product.Count)
@@ -319,6 +324,7 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 				//var GeneratePush = pushGenerator(w)
 				//if GeneratePush != "" {
 				log.Println(products)
+
 				//}
 			}
 

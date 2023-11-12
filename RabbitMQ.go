@@ -15,6 +15,7 @@ import (
 
 // PushToRabbitQueue represents the structure of a product
 func PushToRabbitQueue() {
+	log.Println("Starting up rabbit MQ queue process")
 	// Connect to the MySQL database
 	db, err := startDB()
 	if err != nil {
@@ -47,7 +48,7 @@ func PushToRabbitQueue() {
 	}(ch)
 
 	// Ensure the RabbitMQ queue exists
-	queueName := "product_queue"
+	queueName := "gundo_product_queue"
 	_, err = ch.QueueDeclare(
 		queueName, // queue name
 		true,      // durable
@@ -112,7 +113,7 @@ func publishProductToQueue(ch *amqp.Channel, queueName string, product Product) 
 		"",        // exchange
 		queueName, // routing key
 		false,     // mandatory
-		false,     // immediate
+		true,      // immediate
 		amqp.Publishing{
 			DeliveryMode: amqp.Persistent,
 			ContentType:  "application/json",
