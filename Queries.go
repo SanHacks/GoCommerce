@@ -14,7 +14,7 @@ func pullProducts(products shopifyProducts) {
 	//Loop Through Products
 	for i := 0; i < len(products.Products); i++ {
 		fmt.Println(products.Products[i].Title)
-		db, err := sql.Open("mysql", "root:gundo@tcp(127.0.0.1:3307)/goweb")
+		db, err := startDB()
 		if err != nil {
 			panic(err.Error())
 		}
@@ -120,7 +120,7 @@ func pullMagento(products magentoProducts, db *sql.DB, err error) {
 
 // Last Step of the Wix Oauth process
 func saveTokens(err error, Tokens WixOauth) error {
-	db, err := sql.Open("mysql", "root:gundo@tcp(127.0.0.1:3307)/goweb")
+	db, err := startDB()
 	if err != nil {
 		panic(err.Error())
 	}

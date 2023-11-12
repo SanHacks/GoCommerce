@@ -136,7 +136,7 @@ func shopifyAuth() {
 		log.Println("Shopify Tokens: ", goGetTokens)
 		if goGetTokens != "" {
 			redirectURL := "/integration"
-			//Readirect to platform after successfull oAuth
+			//Redirect to platform after successful oAuth
 			http.Redirect(w, r, redirectURL, http.StatusSeeOther)
 
 		} else {

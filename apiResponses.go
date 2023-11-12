@@ -22,7 +22,7 @@ func apiResponse() string {
 	jokeType := joke.Type
 	setup := joke.Setup
 	punchline := joke.Punchl
-	db, err := sql.Open("mysql", "root:gundo@tcp(127.0.0.1:3307)/goweb")
+	db, err := startDB()
 	if err != nil {
 		panic(err.Error())
 	}
@@ -44,7 +44,7 @@ func GeneratorResponse(Prompt string) any {
 	if err != nil {
 		//	fmt.Println(err)
 	}
-	db, err := sql.Open("mysql", "root:gundo@tcp(127.0.0.1:3307)/goweb")
+	db, err := startDB()
 	if err != nil {
 		panic(err.Error())
 	}
@@ -76,7 +76,7 @@ func EcwidGenerator() any {
 	if err != nil {
 		fmt.Println(err)
 	}
-	db, connect := sql.Open("mysql", "root:gundo@tcp(127.0.0.1:3307)/goweb")
+	db, connect := startDB()
 	defer func(db *sql.DB) {
 		err := db.Close()
 		if err != nil {
@@ -131,7 +131,7 @@ func EcwidOrdersGenerator() any {
 	if err != nil {
 		fmt.Println(err)
 	}
-	db, err := sql.Open("mysql", "root:gundo@tcp(127.0.0.1:3307)/goweb")
+	db, err := startDB()
 	if err != nil {
 		panic(err.Error())
 	}
@@ -187,7 +187,7 @@ func WixGenerator() any {
 		fmt.Println(err)
 	}
 	//Insert products into database
-	db, err := sql.Open("mysql", "root:gundo@tcp(127.0.0.1:3307)/goweb")
+	db, err := startDB()
 	defer func(db *sql.DB) {
 		err := db.Close()
 		if err != nil {
@@ -244,7 +244,7 @@ func MagentoGenerator() any {
 		fmt.Println(err)
 	}
 
-	db, err := sql.Open("mysql", "root:gundo@tcp(127.0.0.1:3307)/goweb")
+	db, err := startDB()
 
 	defer func(db *sql.DB) {
 		err := db.Close()
@@ -289,7 +289,7 @@ func getValues() string {
 	if err != nil {
 		fmt.Println(err)
 	}
-	db, err := sql.Open("mysql", "root:gundo@tcp(127.0.0.1:3307)/goweb")
+	db, err := startDB()
 	if err != nil {
 		panic(err.Error())
 	}
@@ -355,7 +355,7 @@ func shopifyGenerator() string {
 
 func pushGenerator(w http.ResponseWriter) any {
 
-	db, err := sql.Open("mysql", "root:gundo@tcp(127.0.0.1:3307)/goweb")
+	db, err := startDB()
 	if err != nil {
 		panic(err.Error())
 	}

@@ -274,7 +274,7 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 			var GeneratePush = ""
 			if productId == SYNC {
 
-				db, err := sql.Open("mysql", "root:gundo@tcp(127.0.0.1:3307)/goweb")
+				db, err := startDB()
 				if err != nil {
 					log.Println(err.Error())
 				}
