@@ -48,10 +48,10 @@ func PushToRabbitQueue() {
 	}(ch)
 
 	// Ensure the RabbitMQ queue exists
-	queueName := "gundo_product_queue"
+	queueName := "san_product_queue"
 	_, err = ch.QueueDeclare(
 		queueName, // queue name
-		true,      // durable
+		false,     // durable
 		false,     // delete when unused
 		false,     // exclusive
 		false,     // no-wait
@@ -113,7 +113,7 @@ func publishProductToQueue(ch *amqp.Channel, queueName string, product Product) 
 		"",        // exchange
 		queueName, // routing key
 		false,     // mandatory
-		true,      // immediate
+		false,     // immediate
 		amqp.Publishing{
 			DeliveryMode: amqp.Persistent,
 			ContentType:  "application/json",

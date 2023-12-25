@@ -957,8 +957,7 @@ type openHouseSync struct {
 	Variants    pushVariants
 }
 
-// Product struct From DB
-// Renders the product from the DB
+// Product /* Product struct From DB
 type Product struct {
 	Id          int
 	Name        string
@@ -971,7 +970,7 @@ type Product struct {
 	Count       any
 }
 
-// ACESS TOKEN STUFF:: WIX
+// ACCESS TOKEN STUFF:: WIX
 type bodyPayload struct {
 	GrantType    string `json:"grant_type"`
 	ClientId     string `json:"client_id"`

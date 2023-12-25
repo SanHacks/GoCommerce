@@ -118,6 +118,8 @@ func pullMagento(products magentoProducts, db *sql.DB, err error) {
 
 	}
 	log.Println("Pushing Products to RabbitMQ")
+	//This is just a test for this functionality if it is even going to work when applied this way
+	//still need to find a better place to put this :(
 	PushToRabbitQueue()
 }
 
