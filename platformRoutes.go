@@ -474,6 +474,7 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 			}
 		}
 	})
+
 	AuthCollectionEntryPoints(integration)
 	//Get Product from proudct id and display in template product.html page for inventory management
 	http.HandleFunc("/product", func(w http.ResponseWriter, r *http.Request) {

@@ -16,7 +16,11 @@ import (
 func authFactory(integration *template.Template) {
 	http.HandleFunc("/integration", func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodPost {
-			integration.Execute(w, nil)
+			err := integration.Execute(w, nil)
+			if err != nil {
+				log.Println(err)
+				return
+			}
 			return
 		}
 

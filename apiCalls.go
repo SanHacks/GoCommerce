@@ -216,7 +216,7 @@ func getEcwidOrders() string {
 // GET PRODUCTS FROM MAGENTO
 func getMagentoProducts() string {
 
-	url := "http://127.0.0.1:84/malastyres/pub/rest/V1/products?searchCriteria[sortOrders][][direction]=" +
+	url := "http://127.0.0.1:91/leroy-merlin-m2/pub/rest/V1/products?searchCriteria[sortOrders][][direction]=" +
 		"desc&searchCriteria[pageSize]=100"
 	method := "GET"
 
@@ -270,6 +270,7 @@ func getMagentoOrders() string {
 	res, err := client.Do(req)
 	if err != nil {
 		fmt.Println(err)
+		log.Println("this is wehere everything is supposed to go and this....")
 		return ""
 	}
 	defer res.Body.Close()
