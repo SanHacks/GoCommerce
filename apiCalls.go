@@ -216,7 +216,7 @@ func getEcwidOrders() string {
 // GET PRODUCTS FROM MAGENTO
 func getMagentoProducts() string {
 
-	url := "http://127.0.0.1:91/leroy-merlin-m2/pub/rest/V1/products?searchCriteria[sortOrders][][direction]=" +
+	url := magentoBaseUrl + "/pub/rest/V1/products?searchCriteria[sortOrders][][direction]=" +
 		"desc&searchCriteria[pageSize]=100"
 	method := "GET"
 

@@ -13,4 +13,5 @@ const (
 	ShopifyAdminToken   = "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"
 	ShopifyApiKey       = "04c90a80afaf93825470edda72a0cc6f"
 	EcwidToken          = "secret_SAcMg15QWLpdRHrCbgvtrngQPBvEMnME"
+	magentoBaseUrl      = "https://app.sa-candle.test"
 )
