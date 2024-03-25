@@ -8,12 +8,13 @@ import (
 	"database/sql"
 	"encoding/json"
 	"fmt"
-	"github.com/gorilla/mux"
 	"html/template"
 	"log"
 	"main/pageRouter"
 	"net/http"
 	"time"
+
+	"github.com/gorilla/mux"
 )
 
 // ROUTES FOR PLATFORMS
@@ -57,6 +58,7 @@ func platfomrRouter(router *mux.Router) {
 	router.HandleFunc("/tokenhandler", AccessTokenHandler).Methods("POST")
 	router.HandleFunc("/api/magento", magentoHandler)
 	router.HandleFunc("/api/magento/orders", MagentoOrderHandler)
+	router.HandleFunc("api/rates", RatesAtCheckout)
 
 	//WIX
 	router.HandleFunc("/api/wix", wixHandler)
@@ -161,6 +163,18 @@ func templateHandler(tmpl, platform, products, inventory, integration, searchEng
 				Success     bool
 				ChannelData any
 			}{Success: true, ChannelData: shopifyData})
+			if err != nil {
+				return
+			}
+		case "Akeneo":
+			var AkeneoData = AkeneoGenerator()
+			if AkeneoData != "" {
+				log.Print("Product Count: %s", AkeneoData)
+			}
+			err := integration.Execute(w, struct {
+				Success     bool
+				ChannelData any
+			}{Success: true, ChannelData: AkeneoData})
 			if err != nil {
 				return
 			}

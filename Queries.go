@@ -123,6 +123,83 @@ func pullMagento(products magentoProducts, db *sql.DB, err error) {
 	PushToRabbitQueue()
 }
 
+func pullAkeneo(products AkeneoProducts, db *sql.DB, err error) {
+	for _, item := range products.Embedded.Items {
+		// Get the product's SKU (identifier)
+		sku := item.Identifier
+
+		// Check if the product already exists in the database
+		var existingProduct string
+		err = db.QueryRow(`SELECT identifier FROM products WHERE identifier = ?`, sku).Scan(&existingProduct)
+		if err != nil && err != sql.ErrNoRows {
+			// Handle the database error
+			log.Println("Error checking for existing product:", err)
+			continue
+		}
+
+		if existingProduct != "" {
+			// Product already exists, update it
+			fmt.Println("Updating product:", item.Identifier)
+			_, err = db.Exec(`UPDATE products SET
+                                  created = ?,
+                                  updated = ?,
+                                  enabled = ?,
+                                  family = ?,
+                                  categories = ?,
+                                  values = ?,
+                                  associations = ?,
+                                  metadata = ?
+                              WHERE identifier = ?`,
+				item.Created,
+				item.Updated,
+				item.Enabled,
+				item.Family,
+				item.Values,
+				item.Associations,
+				item.Metadata,
+				item.Identifier)
+			if err != nil {
+				log.Println("Error updating product:", err)
+			}
+		} else {
+			// Product doesn't exist, insert it
+			fmt.Println("Inserting new product:", item.Identifier)
+			_, err = db.Exec(`INSERT INTO products (
+                                  identifier,
+                                  created,
+                                  updated,
+                                  enabled,
+                                  family,
+                                  categories,
+                                  groups,
+                                  parent,
+                                  values,
+                                  associations,
+                                  quantified_associations,
+                                  metadata
+                              ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+				item.Identifier,
+				item.Created,
+				item.Updated,
+				item.Enabled,
+				item.Family,
+				item.Parent,
+				item.Values,
+				item.Associations,
+				item.QuantifiedAssociations,
+				item.Metadata)
+			if err != nil {
+				log.Println("Error inserting new product:", err)
+			}
+		}
+	}
+
+	log.Println("Pushing Products to RabbitMQ")
+	// This is just a test for this functionality if it is even going to work when applied this way
+	// still need to find a better place to put this :(
+	PushToRabbitQueue()
+}
+
 // Last Step of the Wix Oauth process
 func saveTokens(err error, Tokens WixOauth) error {
 	db, err := startDB()

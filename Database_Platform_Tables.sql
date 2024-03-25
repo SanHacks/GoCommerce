@@ -9,7 +9,7 @@ PRIMARY KEY (`id`)
 CREATE TABLE IF NOT EXISTS `jokes` (
     `id` int(11) NOT NULL AUTO_INCREMENT,
     `type` varchar(255)  DEFAULT NULL,
-    `setup` varchar(255)  DEFAULT NULL,
+    `setup` varchar(256)  DEFAULT NULL,
     `punchline` varchar(255)  DEFAULT NULL,
     PRIMARY KEY (`id`)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;

@@ -2,6 +2,8 @@
 
 Simple Golang Web Application with a MySQL Database
 
+NOTE: This was built as part of my learnings, there is still a lot to add and explore, API wise.
+
 ### External Libraries Used:
 * bootstrap 5
 * fontawesome 5

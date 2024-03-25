@@ -2,8 +2,9 @@ package main
 
 import (
 	"fmt"
-	_ "github.com/gorilla/websocket"
 	"net/http"
+
+	_ "github.com/gorilla/websocket"
 )
 
 /*
@@ -151,6 +152,60 @@ func AccessTokenHandler(w http.ResponseWriter, r *http.Request) {
 	_, err := fmt.Fprint(w, "Requested URL IS :"+r.URL.Path)
 	if err != nil {
 		w.WriteHeader(http.StatusInternalServerError)
+	}
+}
+
+func RatesAtCheckout(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Content-Type", "application/json")
+	_, err := fmt.Fprintf(w, `{
+        "rates": [
+            {
+                "id": 339,
+                "service_name": "Express shipping",
+                "service_code": "bobgo_339_4_0",
+                "total_price": 700,
+                "description": "Default express shipping",
+                "currency": "ZAR",
+                "min_delivery_date": "2024-05-23",
+                "max_delivery_date": "2024-05-24",
+                "base_rate": 700,
+                "liability_cover": {
+                    "declared_value": 0,
+                    "price": 0,
+                    "provider_liability_cover": false
+                },
+                "surcharges": [],
+                "type": "door",
+                "service_level_priority": 1,
+                "provider_slug": "sandbox",
+                "service_level_code": "LSX"
+            },
+            {
+                "id": 334,
+                "service_name": "Standard shipping",
+                "service_code": "bobgo_334_34_1",
+                "total_price": 107,
+                "description": "Default standard shipping",
+                "currency": "ZAR",
+                "min_delivery_date": "2024-05-24",
+                "max_delivery_date": "2024-05-27",
+                "base_rate": 106.25,
+                "liability_cover": {
+                    "declared_value": 0,
+                    "price": 0,
+                    "provider_liability_cover": false
+                },
+                "surcharges": [],
+                "type": "door",
+                "service_level_priority": 2,
+                "provider_slug": "sandbox",
+                "service_level_code": "ECO"
+            }
+        ],
+        "count": 2
+    }`)
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
 	}
 }
 

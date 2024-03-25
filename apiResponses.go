@@ -258,6 +258,27 @@ func MagentoGenerator() any {
 	return products.TotalCount
 }
 
+func AkeneoGenerator() any {
+	var akeneoProducts AkeneoProducts
+	err := json.Unmarshal([]byte(getAkeneoProducts()), &akeneoProducts)
+	if err != nil {
+		fmt.Println(err)
+	}
+
+	db, err := startDB()
+
+	defer func(db *sql.DB) {
+		err := db.Close()
+		if err != nil {
+
+		}
+	}(db)
+
+	pullAkeneo(akeneoProducts, db, err)
+	//save and account for 1 or more products
+	return akeneoProducts
+}
+
 // MagentoOrderGen :Get orders from Magento and insert them into the database
 func MagentoOrderGen() any {
 	var Order MagentoOrders

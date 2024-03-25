@@ -1126,3 +1126,61 @@ type ecwidOrders struct {
 		PricesIncludeTax bool `json:"pricesIncludeTax"`
 	} `json:"items"`
 }
+type AkeneoProducts struct {
+	Links struct {
+		Self struct {
+			Href string `json:"href"`
+		} `json:"self"`
+		First struct {
+			Href string `json:"href"`
+		} `json:"first"`
+	} `json:"_links"`
+	CurrentPage int `json:"current_page"`
+	Embedded    struct {
+		Items []struct {
+			Links struct {
+				Self struct {
+					Href string `json:"href"`
+				} `json:"self"`
+			} `json:"_links"`
+			UUID                   string                 `json:"uuid"`
+			Identifier             string                 `json:"identifier"`
+			Enabled                bool                   `json:"enabled"`
+			Family                 string                 `json:"family"`
+			Categories             []string               `json:"categories"`
+			Groups                 []interface{}          `json:"groups"`
+			Parent                 interface{}            `json:"parent"`
+			Values                 map[string][]ValueData `json:"values"`
+			Created                string                 `json:"created"`
+			Updated                string                 `json:"updated"`
+			Associations           Associations           `json:"associations"`
+			QuantifiedAssociations map[string]interface{} `json:"quantified_associations"`
+			Metadata               Metadata               `json:"metadata"`
+		} `json:"items"`
+	} `json:"_embedded"`
+}
+
+type ValueData struct {
+	Locale interface{} `json:"locale"`
+	Scope  interface{} `json:"scope"`
+	Data   interface{} `json:"data"`
+}
+
+type Associations struct {
+	UPSELL       AssociationData `json:"UPSELL"`
+	X_SELL       AssociationData `json:"X_SELL"`
+	Pktype       AssociationData `json:"pktype"`
+	RELATED      AssociationData `json:"RELATED"`
+	SUBSTITUTION AssociationData `json:"SUBSTITUTION"`
+	V6TESTASSYPE AssociationData `json:"V6TESTASSYPE"`
+}
+
+type AssociationData struct {
+	Products      []interface{} `json:"products"`
+	ProductModels []interface{} `json:"product_models"`
+	Groups        []interface{} `json:"groups"`
+}
+
+type Metadata struct {
+	WorkflowStatus string `json:"workflow_status"`
+}

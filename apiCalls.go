@@ -143,6 +143,37 @@ func ronSwanson() string {
 	return string(body)
 }
 
+func GetAkeneoProducts() {
+
+	url := "https://buco-steinhoff.cloud.akeneo.com/api/rest/v1/products?page=3&limit=20"
+	method := "GET"
+
+	client := &http.Client{}
+	req, err := http.NewRequest(method, url, nil)
+
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
+	req.Header.Add("Content-Type", "application/json")
+	req.Header.Add("Authorization", "Bearer MDM5Nzk3YzVmM2VlYzA0ODU5OGIwMjkxNzgxZTExNzE5NzhjOWIzZjk0MzkyYzIyM2RhMDJjZjM3NzUwODk3NQ")
+	req.Header.Add("Cookie", "")
+
+	res, err := client.Do(req)
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
+	defer res.Body.Close()
+
+	body, err := ioutil.ReadAll(res.Body)
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
+	fmt.Println(string(body))
+}
+
 func getEcwidProducts() string {
 
 	url := "https://app.ecwid.com/api/v3/89333371/products"
@@ -165,7 +196,7 @@ func getEcwidProducts() string {
 	defer func(Body io.ReadCloser) {
 		err := Body.Close()
 		if err != nil {
-
+			fmt.Println(err)
 		}
 	}(res.Body)
 
@@ -216,7 +247,7 @@ func getEcwidOrders() string {
 // GET PRODUCTS FROM MAGENTO
 func getMagentoProducts() string {
 
-	url := magentoBaseUrl + "/pub/rest/V1/products?searchCriteria[sortOrders][][direction]=" +
+	url := magentoBaseUrl + "/default/rest/V1/products?searchCriteria[sortOrders][][direction]=" +
 		"desc&searchCriteria[pageSize]=100"
 	method := "GET"
 
@@ -252,6 +283,46 @@ func getMagentoProducts() string {
 	fmt.Println(string(body))
 	return string(body)
 }
+
+func getAkeneoProducts() string {
+
+	url := magentoBaseUrl + "/default/rest/V1/products?searchCriteria[sortOrders][][direction]=" +
+		"desc&searchCriteria[pageSize]=100"
+	method := "GET"
+
+	client := &http.Client{}
+	req, err := http.NewRequest(method, url, nil)
+	log.Println(req)
+
+	if err != nil {
+		fmt.Println(err)
+		return ""
+	}
+	req.Header.Add("Accept-Encoding", "application/json")
+	req.Header.Add("Authorization", MagentoStore)
+
+	res, err := client.Do(req)
+	log.Println(res)
+	if err != nil {
+		fmt.Println(err)
+		return ""
+	}
+	defer func(Body io.ReadCloser) {
+		err := Body.Close()
+		if err != nil {
+			log.Println(err)
+		}
+	}(res.Body)
+
+	body, err := ioutil.ReadAll(res.Body)
+	if err != nil {
+		fmt.Println(err)
+		return ""
+	}
+	fmt.Println(string(body))
+	return string(body)
+}
+
 func getMagentoOrders() string {
 
 	url := "http://127.0.0.1:84/malastyres/rest/V1/orders?searchCriteria[pageSize]=1000&searchCriteria[sortOrders][][direction]=desc"
@@ -265,8 +336,6 @@ func getMagentoOrders() string {
 		return ""
 	}
 	req.Header.Add("Authorization", "Bearer pgxjykighgh9jnmw0mejttvckkjcavix")
-	req.Header.Add("Cookie", "PHPSESSID=04cccf07dbe1be91256afb527b60e4ea; private_content_version=dbf96efa6299120b90331f6c5ba1ce1f")
-
 	res, err := client.Do(req)
 	if err != nil {
 		fmt.Println(err)
@@ -418,7 +487,7 @@ func getEcwidCode() string {
 	defer func(Body io.ReadCloser) {
 		err := Body.Close()
 		if err != nil {
-
+			fmt.Println(err)
 		}
 	}(res.Body)
 
